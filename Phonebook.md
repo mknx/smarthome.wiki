@@ -15,7 +15,7 @@ She just has to send an email with a vcf attachment to phonebook@mydomain.com.
 #
 
 if not trigger['source'].endswith('@mydomain.com'):  # ignore mails from third party domains
-    exit()                                           # for security reasons you should (if you are able)
+    exit()                                           # for security reasons you should (if you are able to)
                                                      # restrict clients sending your domain (mydomain.com)
 
 def parse_vcf(vcf):
