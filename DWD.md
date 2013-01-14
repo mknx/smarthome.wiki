@@ -2,7 +2,7 @@ This logic uses the DWD plugin to receive weather warnings and forecast from Deu
 Therefore I'm not going to translate the item and variable names and describe the logic in german.
 
 Eine Warnung vorweg: das ist mit Abstand das kompliziertete Plugin bzw. liefert es sehr viele Information die man verarbeiten kann/muss.
-Deswegen ist die item conf dafür etwas länger...
+Deswegen ist die item conf und die entsprechenden Logiken dafür etwas länger...
 
 <pre># items/wetter.conf
 [wetter]
