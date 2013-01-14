@@ -218,6 +218,7 @@ forecast = sh.dwd.forecast('Mitte', u'Würzburg')
 uvi = sh.dwd.uvi(u'Würzburg')
 sh.dwd.ftp_quit()
 
+# Datum für die einzelne Tage berechnen
 d0 = sh.now().date()
 d1 = (sh.now() + dateutil.relativedelta.relativedelta(days=1)).date()
 d2 = (sh.now() + dateutil.relativedelta.relativedelta(days=2)).date()
@@ -268,7 +269,7 @@ def forecaststring(day, forecast, images):
     for date in sorted(forecast):
         if date.strftime("%Y%m%d") == day:
             if forecast[date][0] != '':
-                fc += u'<img src="/img/weather/{1}"> {0} °C '.format(forecast[date][0], images[forecast[date][1]])
+                fc += u'&lt;img src="/img/weather/{1}"&gt; {0} °C '.format(forecast[date][0], images[forecast[date][1]])
     return fc
 
 # Zusammenfassung für die Startseite
@@ -277,16 +278,16 @@ sh.morgen.wetter(forecaststring(sh.morgen.datum(), forecast, images))
 
 # Ausführlich für die Wetterseite
 for date in sorted(forecast):
-    if date.date() > d1:
+    if date.date() &gt; d1:
         continue
     if date.strftime("%A") != day:
-        vorhersage.append('<li data-role="list-divider">{0:%A}<p class="ui-li-aside">{0:%d.%m.%Y}</p></li>'.format(date))
+        vorhersage.append('&lt;li data-role="list-divider"&gt;{0:%A}&lt;p class="ui-li-aside"&gt;{0:%d.%m.%Y}&lt;/p&gt;&lt;/li&gt;'.format(date))
         day = date.strftime("%A")
     if forecast[date][0] != '':
         if forecast[date][1] in images:
-            vorhersage.append(u'<li><img src="/img/weather/{1}"> {0} °C {2} {3}</li>'.format(forecast[date][0], images[forecast[date][1]], forecast[date][1], forecast[date][2]))
+            vorhersage.append(u'&lt;li&gt;&lt;img src="/img/weather/{1}"&gt; {0} °C {2} {3}&lt;/li&gt;'.format(forecast[date][0], images[forecast[date][1]], forecast[date][1], forecast[date][2]))
         else:
-            vorhersage.append(u'<li>{0} °C {1} {2}</li>'.format(forecast[date][0], forecast[date][1], forecast[date][2]))
+            vorhersage.append(u'&lt;li&gt;{0} °C {1} {2}&lt;/li&gt;'.format(forecast[date][0], forecast[date][1], forecast[date][2]))
 sh.wetter.vorhersage(vorhersage)
 
 # UV Index
@@ -325,7 +326,7 @@ warnungen = []
 for warning in warnings:
     if warning['kind'] in types:
         types[warning['kind']]['flag'] = True
-    warnungen.append(u'<li><p style="font-weight:bold;">{2}</p><p>{3}</p><p class="ui-li-aside">{0:%a %H:%M}<br />{1:%a %H:%M}</p></li>'.format(warning['start'], warning['end'], warning['kind'], warning['desc']))
+    warnungen.append(u'&lt;li&gt;&lt;p style="font-weight:bold;"&gt;{2}&lt;/p&gt;&lt;p&gt;{3}&lt;/p&gt;&lt;p class="ui-li-aside"&gt;{0:%a %H:%M}&lt;br /&gt;{1:%a %H:%M}&lt;/p&gt;&lt;/li&gt;'.format(warning['start'], warning['end'], warning['kind'], warning['desc']))
 sh.wetter.warnungen(warnungen)
 for typ in types:
     types[typ]['item'](types[typ]['flag'])
