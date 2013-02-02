@@ -1,12 +1,12 @@
 
-# SmartHome.pi
+# SmartHome.Pi
 
 ## Requirements
    * Raspberry Pi
    * 1 GB SD card (2 GB Class 6 SD card or faster recommended)
 
 ### Optional
-   * busware.de ROT Extention
+   * [busware.de ROT Extention](http://busware.de/tiki-index.php?page=ROT)
    * a good usb hub e.g. EXSYS
 
 ## Installation
@@ -39,7 +39,7 @@ We provide a simple script to update both projects: `smartupdate.sh`.
 
 ## Startup / Configuration
 
-See the documentation of SmartHome.py and smartVISU for a guide to configure your System.
+See the documentation of [SmartHome.py](http://mknx.github.com/smarthome/) and [smartVISU](http://code.google.com/p/smartvisu/) for a guide to configure your system.
 
 There are init scripts for `eibd`, `owserver` and `smarthome.py`. They are started at boot time.
 If you want to star/stop them: `/etc/init.d/SERVICE {start|stop|restart}`
