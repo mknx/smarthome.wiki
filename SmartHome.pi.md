@@ -57,7 +57,7 @@ EIB_IF="tpuarts:/dev/ttyAMA0"
 ### owserver
 The defaults for the owserver are:
 <pre>
-# /etc/default/eibd
+# /etc/default/owserver
 OW_ARGS="--usb=ALL --i2c=ALL:ALL"
 </pre>
 
