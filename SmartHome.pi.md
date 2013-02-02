@@ -42,7 +42,7 @@ We provide a simple script to update both projects: `smartupdate.sh`.
 See the documentation of SmartHome.py and smartVISU for a guide to configure your System.
 
 There are init scripts for `eibd`, `owserver` and `smarthome.py`. They are started at boot time.
-If you want to star/stop them: `/etc/init.de/SERVICE {start|stop|restart}`
+If you want to star/stop them: `/etc/init.d/SERVICE {start|stop|restart}`
 
 ### eibd
 You could adapt the configuration in the `/etc/default/eibd` file.
