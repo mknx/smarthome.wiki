@@ -1,1 +1,1 @@
-Welcome to the smarthome wiki!
+Welcome to the SmartHome.py wiki!
