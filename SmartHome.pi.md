@@ -53,6 +53,11 @@ EIB_ARGS="--daemon --Server --Tunnelling --Discovery --GroupCache --listen-tcp"
 EIB_ADDR="0.0.1"
 EIB_IF="tpuarts:/dev/ttyAMA0"
 </pre>
+If you want to KNX over a IP tunneling server:
+<pre>
+EIB_IF="ipt:<ROUTER-IP>"
+</pre>
+e.g. EIB_IF="ipt:23.23.23.23"
 
 ### owserver
 The defaults for the owserver are:
