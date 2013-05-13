@@ -12,7 +12,9 @@
 ## Installation
    * Fetch the latest image zip file from https://sourceforge.net/projects/smarthome/files/
    * Unzip the image.
-   * Write the image to your SD card (e.g. dd bs=1M if=IMGFILE of=/dev/BLOCKDEVICESDCARD)
+   * Write the image to your SD card
+      * Linux/Mac OS dd bs=1M if=IMGFILE of=/dev/BLOCKDEVICESDCARD
+      * Windows: <a href="http://sourceforge.net/projects/win32diskimager/">http://sourceforge.net/projects/win32diskimager/</a>
    * Optional: Increase the size of the root partitions.
 
 ## Visualisation
