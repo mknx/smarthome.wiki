@@ -70,7 +70,7 @@ If you want to change the startup settings of these services change the configur
 </pre>
 For example if you want to connect to KNX over a IP tunneling server:
 <pre>
-EIB_IF="ipt:<ROUTER-IP>"
+EIB_IF="ipt:&lt;ROUTER-IP&gt;"
 </pre>
 e.g. EIB_IF="ipt:23.23.23.23"
 
