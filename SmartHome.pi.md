@@ -1,70 +1,88 @@
 
-# SmartHome.Pi
+# SmartHome.Pi 2.0
 
 ## Requirements
    * Raspberry Pi
-   * 1 GB SD card (2 GB Class 6 SD card or faster recommended)
+   * 2 GB SD card (2 GB, Class 6 or faster recommended)
 
 ### Optional
    * [busware.de ROT Extention](http://busware.de/tiki-index.php?page=ROT)
    * a good usb hub e.g. EXSYS
 
-## Installation
+## Installation and First Boot
    * Fetch the latest image zip file from https://sourceforge.net/projects/smarthome/files/
    * Unzip the image.
    * Write the image to your SD card
       * Linux/Mac OS dd bs=1M if=IMGFILE of=/dev/BLOCKDEVICESDCARD
       * Windows: <a href="http://sourceforge.net/projects/win32diskimager/">http://sourceforge.net/projects/win32diskimager/</a>
-   * Optional: Increase the size of the root partitions.
+   * Boot the image: At the first time you start it will generate some keys and increase the root partition to use the whole SD card and reboots the system.
 
-## Visualisation
-You could choose beetween two visualisations:
-   * the default SmartHome.py visu: http://smarthome.local/
-   * and the sophisticated smartVISU: http://smartvisu.local/
+## Access
 
-## Commandline
-There are two usernames/passwords:
-   * User: smarthome PW: asdf
-   * User: root PW: asdf
+By default there is a `user: admin` with the `password: admin`.
 
-At the first login you should change the password with `passwd`.
+### Web Interface
 
-## SSH
-You could use SSH to access your Pi. `ssh smarthome@smarthome.local` or `ssh root@smarthome.local`
+You could reach the smartVISU by browsing to [http://smartvisu.local/](http://smartvisu.local/).
 
-## Installing Packages / Updating your system.
-To update your system run `sudo apt-get update && apt-get dist-upgrade`.
-And to install packages `sudo apt-get install PACKAGENAME`
+At [https://smartcontrol.local/](https://smartcontrol.local/) you could find a password protected (admin:admin) interface to:
+   * fetch system information like disk and memory usage
+   * check services and restart them
+   * backup and restore your configuration settings
+   * reboot your system
+You could import the the [root ca cert](http://smartcontrol.local/certs/RootCA.crt) to trust the certificates used by the webserver.
 
-## Updating smartVISU and SmartHome.py
-We provide a simple script to update both projects: `smartupdate.sh`.
+If you cannot use the local addresses because you are using a vpn use the IP of your Pi:
+   * http://IP/smartvisu/ instead of http://smartvisu.local/
+   * https://IP:8080/ instead of https://smartcontrol.local/
+
+### Windows Share
+There are two shares provided by smarthome.local: SmartHome.py and smartVISU. Use the default user to log in.
+
+### Commandline
+If you have connected a monitor and keyboard you could log in using the default user. Or use use SSH to connect to the Pi `ssh admin@smarthome.local`.
+
+The first steps you should do:
+   * change your password: `passwd`
+   * update your system: `update.sh`
 
 ## Startup / Configuration
 
-See the documentation of [SmartHome.py](http://mknx.github.com/smarthome/) and [smartVISU](http://code.google.com/p/smartvisu/) for a guide to configure your system.
+See the documentation of [SmartHome.py](http://mknx.github.com/smarthome/) and [smartVISU](http://code.google.com/p/smartvisu/) to adapt the configuration to your needs.
 
-There are init scripts for `eibd`, `owserver` and `smarthome.py`. They are started at boot time.
-If you want to star/stop them: `/etc/init.d/SERVICE {start|stop|restart}`
+## Services
+The image provides the following services:
+   * eibd
+   * owhttpd
+   * owserver
+   * smarthome.py
+
+These are started at boot time. If you want to start/stop them: `/etc/init.d/SERVICE {start|stop|restart}`
+
+If you want to change the startup settings of these services change the configuration files in the `/etc/default/` directory.
 
 ### eibd
-You could adapt the configuration in the `/etc/default/eibd` file.
-By default the following values would be used:
 <pre>
 # /etc/default/eibd
-EIB_ARGS="--daemon --Server --Tunnelling --Discovery --GroupCache --listen-tcp"
-EIB_ADDR="0.0.1"
-EIB_IF="tpuarts:/dev/ttyAMA0"
+#EIB_ARGS="--daemon --Server --Tunnelling --Discovery --GroupCache --listen-tcp"
+#EIB_ADDR="0.0.1"
+#EIB_IF="tpuarts:/dev/ttyAMA0"
 </pre>
-If you want to KNX over a IP tunneling server:
+For example if you want to connect to KNX over a IP tunneling server:
 <pre>
 EIB_IF="ipt:<ROUTER-IP>"
 </pre>
 e.g. EIB_IF="ipt:23.23.23.23"
 
+### owhttpd
+[http://smarthome.local:3001](http://smarthome.local:3001/)
+<pre># /etc/default/owhttpd
+#OW_ARGS="--server=127.0.0.1:4304 -p 3001 --readonly"
+</pre>
+
 ### owserver
 The defaults for the owserver are:
 <pre>
 # /etc/default/owserver
-OW_ARGS="--usb=ALL --i2c=ALL:ALL"
+#OW_ARGS="--usb=ALL --i2c=ALL:ALL"
 </pre>
-
