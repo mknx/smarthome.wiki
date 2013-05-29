@@ -1,4 +1,3 @@
-
 # SmartHome.Pi 2.0
 
 ## Requirements
@@ -42,9 +41,8 @@ There are two shares provided by smarthome.local: SmartHome.py and smartVISU. Us
 ### Commandline
 If you have connected a monitor and keyboard you could log in using the default user. Or use use SSH to connect to the Pi `ssh admin@smarthome.local`.
 
-The first steps you should do:
+As the first step you should do:
    * change your password: `passwd`
-   * update your system: `update.sh`
 
 ## Startup / Configuration
 
