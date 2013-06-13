@@ -2,7 +2,10 @@
 
 ## Requirements
    * Raspberry Pi
-   * 2 GB SD card (2 GB, Class 6 or faster recommended)
+   * 2 GB SD card - we recommend:
+      * 20MB/s Class 10
+      * SLC Flash
+      * 4 or 8 GB
 
 ### Optional
    * [busware.de ROT Extention](http://busware.de/tiki-index.php?page=ROT)
