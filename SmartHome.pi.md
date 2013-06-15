@@ -30,6 +30,7 @@ You could reach the smartVISU by browsing to [http://smartvisu.local/](http://sm
 At [https://smartcontrol.local/](https://smartcontrol.local/) you could find a password protected (admin:admin) interface to:
    * fetch system information like disk and memory usage
    * check services and restart them
+   * update SmartHome.py and smartVISU
    * backup and restore your configuration settings
    * reboot your system
 You could import the the [root ca cert](http://smartcontrol.local/certs/RootCA.crt) to trust the certificates used by the webserver.
