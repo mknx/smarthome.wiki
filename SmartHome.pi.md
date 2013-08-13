@@ -1,6 +1,11 @@
 # SmartHome.Pi 2.0
 
 ## Requirements
+   * Basic Linux knowledge
+      * Editor: vi, nano, ...
+      * Process control: ps, kill, /etc/init.d
+      * User access: ssh, passwd
+      * and so forth
    * Raspberry Pi
    * 2 GB SD card - we recommend:
       * 20MB/s Class 10
