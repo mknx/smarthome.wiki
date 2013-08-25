@@ -4,6 +4,6 @@ SmartHome.py wiki!
 
 [Installation und Inbetriebnahme auf einem Standard Debian System](https://github.com/mknx/smarthome/wiki/install_debian)
 
-[FAQ](faq)
+[FAQ](wiki/faq)
 
-[Howtos, Logiken, etc.](logik_howtos)
+[Howtos, Logiken, etc.](wiki/logik_howtos)
