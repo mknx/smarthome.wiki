@@ -1,0 +1,25 @@
+# Installation auf einem Standard Debian
+## Voerbereitung/Download
+
+Folgende Schritte werden im nachfolgenden Code getan,für copy und paste bleibt der Codeblock zusammen und die Erläuterung erfolgt Zeile für Zeile:
+###Code
+apt-get install openntpd python-configobj python-dateutil python-pip python-dev git rrdtool  
+adduser smarthome  
+mkdir -p /usr/local/smarthome/  
+chown smarthome /usr/local/smarthome/  
+cd /usr/local  
+git clone git://github.com/mknx/smarthome.git  
+cd /usr/local/smarthome  
+git pull  
+  
+###Erklärung
+- zuerst besorgen wir uns die notwendigen Pakete von denen smarthome.py und desse Funktionen abhängen
+- Benutzer "smarthome" hinzufügen
+- Benutzerverzeichnis erstellen
+- Rechte des Verzeichnisses anpassen
+- Navigation nach /usr/local
+- Jetzt wird dem Verzeichnis mitgeteilt dass wir uns smarthome.py aus dem git laden wollen
+- Navigation ins smarthome-Verzeichnis
+- "git pull" zieht die aktuelle Version aus dem git auf die lokale Festplatte
+
+Damit ist der erste Schritt getan. smarthome.py lässt sich theoretisch schon starten und befindet sich auf unserer Festplatte.
