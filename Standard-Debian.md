@@ -1,5 +1,5 @@
 # Installation auf einem Standard Debian
-## Voerbereitung/Download
+## Vorbereitung/Download
 
 Folgende Schritte werden im nachfolgenden Code getan,für copy und paste bleibt der Codeblock zusammen und die Erläuterung erfolgt Zeile für Zeile:
 ###Code
