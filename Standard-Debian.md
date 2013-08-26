@@ -2,7 +2,8 @@
 ## Vorbereitung/Download
 
 Folgende Schritte werden im nachfolgenden Code getan,für copy und paste bleibt der Codeblock zusammen und die Erläuterung erfolgt Zeile für Zeile:
-###Code
+###Code 
+<pre>
 apt-get install openntpd python-configobj python-dateutil python-pip python-dev git rrdtool  
 adduser smarthome  
 mkdir -p /usr/local/smarthome/  
@@ -10,7 +11,8 @@ chown smarthome /usr/local/smarthome/
 cd /usr/local  
 git clone git://github.com/mknx/smarthome.git  
 cd /usr/local/smarthome  
-git pull  
+git pull 
+</pre>
   
 ###Erklärung
 - zuerst besorgen wir uns die notwendigen Pakete von denen smarthome.py und desse Funktionen abhängen
