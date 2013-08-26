@@ -15,7 +15,9 @@ git pull
 </pre>
   
 ### Code (Entwicklerversion)
-???
+<pre>
+git clone -b develop git://github.com/mknx/smarthome.git
+</pre>
 
 ###Erklärung
 - zuerst besorgen wir uns die notwendigen Pakete von denen smarthome.py und desse Funktionen abhängen
