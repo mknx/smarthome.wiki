@@ -2,7 +2,7 @@
 ## Vorbereitung/Download
 
 Folgende Schritte werden im nachfolgenden Code getan,für copy und paste bleibt der Codeblock zusammen und die Erläuterung erfolgt Zeile für Zeile:
-###Code 
+### Code (stabile Version)
 <pre>
 apt-get install openntpd python-configobj python-dateutil python-pip python-dev git rrdtool  
 adduser smarthome  
@@ -14,6 +14,9 @@ cd /usr/local/smarthome
 git pull 
 </pre>
   
+### Code (Entwicklerversion)
+???
+
 ###Erklärung
 - zuerst besorgen wir uns die notwendigen Pakete von denen smarthome.py und desse Funktionen abhängen
 - Benutzer "smarthome" hinzufügen
