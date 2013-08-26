@@ -25,3 +25,25 @@ git pull
 - "git pull" zieht die aktuelle Version aus dem git auf die lokale Festplatte
 
 Damit ist der erste Schritt getan. smarthome.py lässt sich theoretisch schon starten und befindet sich auf unserer Festplatte.
+
+###Autostart
+<pre>
+sudo -i
+cd /etc/init.d
+wget https://github.com/mknx/smarthome/blob/master/examples/etc/smarthome.py
+chmod +x smarthome.py
+update-rc.d smarthome.py
+</pre>
+
+###Erklärung
+- Rootrechte
+- Navigation nach /etc/init.d
+- Autostartscript herunterladen
+- Ausführungsrechte setzen
+- Script als Dienst dem System bekannt machen
+
+Smarthome.py kann jetzt mit den Befehlen
+<pre>
+service smarthome.py start/stop/restart
+</pre>
+kontrolliert werden, ausserdem wird es beim Systemstart automatisch gestartet.
