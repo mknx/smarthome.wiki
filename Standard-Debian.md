@@ -1,7 +1,12 @@
 # Installation auf einem Standard Debian
 ## Vorbereitung/Download
+Zum Betrieb von SmartHome.py werden je nach Anwendung zusätzliche Komponenten benötigt:
+* eibd
+* owfs
+* ...
+* ...
+(Beschreibung verlinken? Gibt es schon sinnvolle Beschreibungen für Debian dafür)?
 
-Folgende Schritte werden im nachfolgenden Code getan,für copy und paste bleibt der Codeblock zusammen und die Erläuterung erfolgt Zeile für Zeile:
 ### Code (stabile Version)
 SmartHome.py benötigt einige zusätzliche Debian Pakete, welche ggf. noch installiert werden müssen. Dazu sollte als root auf dem System folgender Befehl ausgeführt werden.
 <pre>
