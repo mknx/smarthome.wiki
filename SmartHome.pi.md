@@ -81,6 +81,9 @@ EIB_IF="ipt:&lt;ROUTER-IP&gt;"
 </pre>
 e.g. EIB_IF="ipt:23.23.23.23"
 
+
+if you want to connect via ROT just remove the **#** in the default _etc/default/eibd_
+
 ### owhttpd
 [http://smarthome.local:3001](http://smarthome.local:3001/)
 <pre># /etc/default/owhttpd
