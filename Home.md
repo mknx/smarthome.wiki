@@ -6,4 +6,4 @@ SmartHome.py wiki!
 
 [FAQ](wiki/faq)
 
-[Howtos, Logiken, etc.](wiki/Logik_howtos)
+[Howtos, Logiken, etc.](wiki/Logik-howtos)
