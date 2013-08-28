@@ -1,6 +1,8 @@
 SmartHome.py wiki!
 
-[Installation und Inbetriebnahme auf einem Rasbperry Pi](wiki/SmartHome.pi)
+[Installation und Inbetriebnahme auf einem Rasbperry Pi (english)](wiki/SmartHome.pi)
+
+[Installation und Inbetriebnahme auf einem Rasbperry Pi](wiki/SmartHome_de.pi)
 
 [Installation und Inbetriebnahme auf einem Standard Debian System](wiki/Standard-Debian)
 
