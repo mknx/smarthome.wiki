@@ -6,6 +6,8 @@ SmartHome.py wiki!
 
 [Installation und Inbetriebnahme auf einem Standard Debian System](wiki/Standard-Debian)
 
+[Smarthome.pi für Dummies Deutsch] (wiki/Smarthome.pi für Dummies Deutsch) 
+
 [FAQ](wiki/faq)
 
 [Howtos, Logiken, etc.](wiki/Logik-howtos)
