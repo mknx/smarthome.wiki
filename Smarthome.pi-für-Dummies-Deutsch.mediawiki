@@ -106,9 +106,7 @@ Für eine Anbindung des Wiregates  '''owserver '''und '''owhttpd '''[http://owfs
 
 Die nachfolgende Grafik fasst nochmal alles sehr schön in einem Überblick zusammen: 
 
-[[image:Picture 1|606x422px]]
-
-'''Source : ''''''[http://mknx.github.io/smarthome/img/big_picture.pdf http://mknx.github.io/smarthome/img/big_picture.pdf''']'''  Author&nbsp;:''' [http://knx-user-forum.de/members/sipple.html Martin]
+[http://mknx.github.io/smarthome/img/big_picture.pdf http://mknx.github.io/smarthome/img/big_picture.pdf]
 
 ==Inbetriebnahme==
 
