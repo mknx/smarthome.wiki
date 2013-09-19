@@ -39,3 +39,5 @@ Folgende Items werden in der items.conf benötigt.
         ebus_type = "set"
         comment = WW Betriebsmodus
 ```
+### Zusammenfassung ###
+Kurze Erklärung der Logk folgt.
