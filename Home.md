@@ -8,4 +8,4 @@ SmartHome.py wiki!
 
 [FAQ](wiki/faq)
 
-[Howtos, Logiken, etc.](wiki/Logik-howtos)
+[Howtos, Logiken, etc.](wiki/Logiken-und-Howtos)
