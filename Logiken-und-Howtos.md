@@ -7,4 +7,4 @@ Beispiele wären:
 * Steuerung der Zirkulationspumpe
 * Steuerung von Jalousien
 
-* [Warmwasserbereitung bei Ab-/Anwesenheit auf Aus/Automatik stellen](wiki/logik_ww_abwesenheit) von Jumi2006
+* [Warmwasserbereitung bei Ab-/Anwesenheit auf Aus/Automatik stellen](logik_ww_abwesenheit) von Jumi2006
