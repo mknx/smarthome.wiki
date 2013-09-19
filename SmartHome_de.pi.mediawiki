@@ -2,15 +2,14 @@
 
 ==Umfang <nowiki>smarthome.py</nowiki>==
 
-Auf Basis des <nowiki>Raspberry.pi</nowiki> bietet das hier besprochenenn Image <nowiki>smarthome.py</nowiki> ein Framework zur Hausautomation, welches als Basis die Möglichkeit von Logiken bietet und mittes Plugins weitere Funktionen einbindet.
+Auf Basis des <nowiki>Raspberry.pi</nowiki> bietet das hier besprochenenn Image <nowiki>smarthome.py</nowiki> ein Framework zur Hausautomation. Dieses bietet von Haus aus die Möglichkeit verschiedene Logiken zu realisieren. Zusätzlich ist es mittels Plugins möglich, weitere Funktionen hinzuzufügen.
 
-Eine detaillierte Aufstellung der vorhandenen plugins gibt es auf [http://mknx.github.io/smarthome/plugins/ http://mknx.github.io/smarthome/plugins/].
+Eine detaillierte Aufstellung der vorhandenen plugins findet sich auf [http://mknx.github.io/smarthome/plugins/ http://mknx.github.io/smarthome/plugins/].
+Im Text werden hauptsächlich folgende Plugins eingesetzt:
 
-
-
-* Im Rahmen eines KNX Smarthomes ist das wesentliche und unverzichtbare Plugin [http://mknx.github.io/smarthome/plugins/knx/ KNX], welches die Interaktion mit dem KNX Bus durch '''eibd''' ermöglicht, auf welchem hier auch das Hauptaugenmerk liegen soll. 
-* Das visu Plugin bindet die smartvisu [https://code.google.com/p/smartvisu/ https://code.google.com/p/smartvisu/] für eine Visualisierung mit ein. Das dazugehörige Plugin wird hier beschrieben [http://mknx.github.io/smarthome/plugins/visu/ Visu]
-* Desweiteren soll im Rahmen dieser Beschreibung  der Zugriff auf den Pro 1-Wire Bus mit integriert werden, da dieser eine köstengünstige Einbindung verschiedener Sensoren ermöglicht.
+* Das Plugin [http://mknx.github.io/smarthome/plugins/knx/ KNX], welches die Interaktion mit dem KNX Bus mit Hilfe des '''eibd''' ermöglicht, welcher im Folgenden noch näher beschrieben wird. 
+* Das Plugin [http://mknx.github.io/smarthome/plugins/visu/ Visu], welches die smartvisu [https://code.google.com/p/smartvisu/ https://code.google.com/p/smartvisu/] für eine Visualisierung mit einbindet.
+* Zusätzlich das Plugin [http://mknx.github.io/smarthome/plugins/onewire/ 1-Wire], welches den Zufriff auf den 1-wire Bus ermöglicht. Damit lassen sich kostengünstige Sensoren nutzen.
 
 
 
@@ -490,4 +489,3 @@ Hint: instead of this function you could use the plugin attribute 'send_time' as
 =Konfiguration smartvisu=
 
 Bevor irgend etwas gemacht wird. Lohnt sich ein Blick auf [http://smartvisu.de/ http://smartvisu.de] . Von Hier aus gibt es neben einer demo online-Dokumentation mit Beschreibung über alle widgets, auch direkt aufrufbar über [http://smartvisu.de/docu/2.5/index.php http://smartvisu.de/docu/2.5/index.php] . Unter [https://code.google.com/p/smartvisu/wiki/GettingStarted https://code.google.com/p/smartvisu/wiki/GettingStarted]  eine kurzanleitung. Ebenso bitte das <nowiki>Readme.tx</nowiki>t durchlesen /var/www/smartvisu<nowiki>/readme.tx</nowiki>t mit einer 10-Punkte-Anleitung.
-
