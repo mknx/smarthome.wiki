@@ -48,9 +48,9 @@ Damit ist der erste Schritt getan. SmartHome.py kann nun gestartet werden. Um na
 <pre>
 sudo -i
 cd /etc/init.d
-wget https://github.com/mknx/smarthome/blob/master/examples/etc/smarthome.py
+wget https://github.com/mknx/smarthome/raw/master/examples/etc/smarthome.py
 chmod +x smarthome.py
-update-rc.d smarthome.py
+update-rc.d smarthome.py defaults
 </pre>
 
 Auch manuell kann SmartHome.py gestartet werden.
