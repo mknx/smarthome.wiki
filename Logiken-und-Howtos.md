@@ -2,6 +2,8 @@ Hier soll es um Beispiellogiken gehen.
 Auch die Migration von linknx oder wiregate Plugins sollte mit dieser Seite unterstützt werden.
 
 * [Warmwasserbereitung bei Ab-/Anwesenheit auf Aus/Automatik stellen](Logik-Warmwasser-An--Abwesenheit) von Jumi2006
+* [Zirkulation bei Abwesenheit auf Aus, Anwesenheit auf Pulsweite und bei WW-Bereitung durchgängig](Logik-Zirkulation-Anwesend-Warmwasser-Pulsweite) von mknx/Jumi2006
+
 
 Weitere Beispiele wären:
 
