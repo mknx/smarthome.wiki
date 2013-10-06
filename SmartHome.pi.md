@@ -13,7 +13,7 @@
       * 4 or 8 GB
 
 ### Optional
-   * [busware.de ROT Extention](http://busware.de/tiki-index.php?page=ROT)
+   * For a KNX Connection a IP router (recommended) or [busware.de ROT Extention](http://busware.de/tiki-index.php?page=ROT)
    * a good usb hub e.g. EXSYS
 
 ## Installation and First Boot
