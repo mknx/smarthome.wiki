@@ -3,7 +3,7 @@ Auch die Migration von linknx oder wiregate Plugins sollte mit dieser Seite unte
 
 * [Warmwasserbereitung bei Ab-/Anwesenheit auf Aus/Automatik stellen](Logik-Warmwasser-An--Abwesenheit) von Jumi2006
 * [Zirkulation bei Abwesenheit auf Aus, Anwesenheit auf Pulsweite und bei WW-Bereitung durchgängig](Logik-Zirkulation-Anwesend-Warmwasser-Pulsweite) von mknx/Jumi2006
-* [Max-/Min-Werte von Temperaturen](Max-/Min-Werte von Temperaturen)
+* [Max-/Min-Werte von Temperaturen](Max---Min-Werte-von-Temperaturen)
 
 Weitere Beispiele wären:
 
