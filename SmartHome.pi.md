@@ -1,4 +1,4 @@
-# SmartHome.Pi 2.0
+# SmartHome.Pi 2.1
 
 ## Requirements
    * Basic Linux knowledge
