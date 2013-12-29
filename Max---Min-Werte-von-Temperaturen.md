@@ -12,16 +12,14 @@ Das ganze sieht dann in etwa wie folgt aus:
 ['sensor']
     [['carport']]
         [[['temp']]]
-            visu = yes   
             type = num   
             knx_dpt = 9  
             knx_send = 3/4/11  
             knx_reply = 3/4/11
             ow_addr = 28.52F1AA030000 
             ow_sensor = T 
-            sqlite = yes  # Aufzeichnung der Daten aktivieren
+            sqlite = init  # Aufzeichnung der Daten aktivieren
             [[[['min']]]]
-                visu = yes
                 type = num
                 knx_dpt = 9
                 knx_send = 3/4/14
@@ -29,7 +27,6 @@ Das ganze sieht dann in etwa wie folgt aus:
                 eval = "sh.sensor.carport.temp.db('min', '28h')"  # Mimium über die letzten 28h berechnen
                 eval_trigger = sensor.carport.temp  # Änderungen der Temperatur triggern die Neuberechnung
             [[[['max']]]]
-                visu = yes
                 type = num
                 knx_dpt = 9
                 knx_send = 3/4/15
