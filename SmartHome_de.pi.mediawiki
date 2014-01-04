@@ -191,35 +191,23 @@ Folgende Schnittstellen werden von eibd unterstützt: [http://sourceforge.net/ap
 
 ===Anpassen der /etc/default/<nowiki>eib.co</nowiki>nf===
 
-# Bei Verwendung eines IP-Interfaces:
-
-EIB_ARGS="--daemon --Server --Tunnelling --Discovery --GroupCache --listen-tcp"
-
+Bei Verwendung eines 'IP-Interfaces'
+<pre>EIB_ARGS="--daemon --Server --Tunnelling --Discovery --GroupCache --listen-tcp"
 #EIB_ADDR="0.0.0"
-
 EIB_IF="ipt:192.168.1.190"
+EIB_UID="1000"</pre>
 
-EIB_UID="1000"
-
-# Bei Verwendung einer USB-Schnittstelle sollte folgendes drin stehen. Wobei ich dies selber noch nicht getestet habe. 
-
-EIB_ARGS="--daemon --Server --Tunnelling --Discovery --GroupCache --listen-tcp"
-
+Bei Verwendung einer 'USB-Schnittstelle' sollte folgendes drin stehen. Wobei ich dies selber noch nicht getestet habe
+<pre>EIB_ARGS="--daemon --Server --Tunnelling --Discovery --GroupCache --listen-tcp"
 EIB_ADDR="0.0.1"
-
 USBID=$(findknxusb | grep device: | cut -d' ' -f2)
+EIB_IF="usb:$USBID"</pre>
 
-EIB_IF="usb:$USBID"
-
-# Bei Verwendung der ROT Erweiterung
-
-EIB_ARGS="--daemon --Server --Tunnelling --Discovery --GroupCache --listen-tcp"
-
+Bei Verwendung der 'ROT Erweiterung'
+<pre>EIB_ARGS="--daemon --Server --Tunnelling --Discovery --GroupCache --listen-tcp"
 EIB_ADDR="0.0.1"
-
-EIB_IF="tpuarts:/dev/ttyAMA0"
-
-Speichern der Datei.
+EIB_IF="tpuarts:/dev/ttyAMA0"</pre>
+Dann jeweils Speichern der Datei.
 
 ===Start des Services===
 
