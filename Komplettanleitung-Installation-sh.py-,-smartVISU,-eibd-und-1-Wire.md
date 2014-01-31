@@ -63,7 +63,8 @@ touch logic.conf
 Folgende Kommandos immer von der "cat" Zeile an bis zur Zeile unter "EOL" auswählen und an einem Stück in's ssh pasten.
 Alternativ die Dateien mit "nano" oder sonst einem Editor erstellen.
 Die smarthome.conf ist natürlich anzupassen. Diese lat / lon Werte werden gebraucht um unter anderem Sonnenaufgang / -untergang zu berechnen.
-Der [knx] Teil kann weggelassen werden falls kein KNX / EIB benutzt wird.
+Der [knx] Teil kann weggelassen werden falls kein KNX / EIB benutzt wird.  
+Der [ow] Teil kann weggelassen werden falls kein 1-Wire benutzt wird.
 ```
 cat >smarthome.conf <<EOL
 # smarthome.conf
@@ -84,6 +85,9 @@ cat >plugin.conf <<EOL
 #   send_time = 600 # update date/time every 600 seconds, default none
 #   time_ga = 1/1/1 # default none
 #   date_ga = 1/1/2 # default none
+[ow]
+    class_name = OneWire
+    class_path = plugins.onewire
 [visu]
     class_name = WebSocket
     class_path = plugins.visu
@@ -363,4 +367,19 @@ Daemon starten
 ```
 /etc/init.d/eibd start
 ```
+#Installation 1-Wire
+1-Wire Packete installieren. Damit diese von smarthome.py erkannt werden müsst ihr natürlich in der plugin.conf den Paragraphen für [ow] eingefügt haben (siehe weiter oben in dieser Anleitung)
+```
+apt-get -y install owhttpd owserver
+```
+Dienste starten
+```
+/etc/init.d/owserver start
+/etc/init.d/owhttpd start
+```
+Smarthome.py neustarten
+```
+/etc/init.d/smarthome restart
+```
+
 Jetzt müsste alles installiert sein und alles funktionieren.
