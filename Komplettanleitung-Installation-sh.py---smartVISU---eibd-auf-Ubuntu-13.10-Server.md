@@ -36,15 +36,14 @@ sudo usermod -G www-data,sudo -a smarthome
 ```
 Verzeichnis für smarthome.py anlegen
 ```
-cd /usr
+cd /usr/local
 sudo git clone git://github.com/mknx/smarthome.git
-sudo mkdir -p /usr/smarthome/var/run
-sudo chown -R smarthome:smarthome /usr/smarthome
+sudo chown -R smarthome:smarthome /usr/local/smarthome
 ```
 Zu smarthome Benutzer wechseln und smarthome.py configurieren
 ```
 su smarthome
-cd /usr/smarthome/etc
+cd /usr/local/smarthome/etc
 touch logic.conf
 ```
 Folgende Kommandos immer von der "cat" Zeile an bis zur Zeile unter "EOL" auswählen und an einem Stück in's ssh pasten.
@@ -112,9 +111,9 @@ SH_ARGS="-q"
 SH_UID='smarthome'
 
 PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
-DAEMON=/usr/smarthome/bin/$NAME
+DAEMON=/usr/local/smarthome/bin/$NAME
 SCRIPTNAME=/etc/init.d/$NAME
-PIDFILE=/usr/smarthome/var/run/smarthome.pid
+PIDFILE=/var/run/smarthome.pid
 
 [ -x "$DAEMON" ] || exit 0
 [ -r /etc/default/$NAME ] && . /etc/default/$NAME
@@ -124,12 +123,12 @@ DAEMON_ARGS="$SH_ARGS"
 do_start()
 {
     sudo -u $SH_UID $DAEMON $DAEMON_ARGS
-    ps ax | grep $DAEMON | grep -v grep | awk '{print $1}' > $PIDFILE
+    #ps ax | grep $DAEMON | grep -v grep | awk '{print $1}' > $PIDFILE
 }
 do_stop()
 {
     sudo -u $SH_UID $DAEMON --stop
-    rm -f $PIDFILE
+    #rm -f $PIDFILE
 }
 
 do_reload() {
@@ -196,7 +195,7 @@ Dann smarthome starten mit
 Im Log schauen ob keine Fehlermeldung beim starten geschrieben wurde.
 Die einzige die erscheinen darf ist ein Verbindungsproblem mit eibd falls du das aktiviert hast da wir eibd noch nicht installiert haben.
 ```
-tail /usr/smarthome/var/log/smarthome.log
+tail /usr/local/smarthome/var/log/smarthome.log
 ```
 Dann versuchen mit einem Browser von einem anderen Rechner aus aus auf SmartVISU zuzugreifen.
 <ip-des-servers> natürlich mit der IP oder dem Name deines SmartVISU Servers ersetzen: `http://<ip-des-servers>/smartVISU`
@@ -233,7 +232,7 @@ sudo nano /etc/default/eibd
 Folgenden Inhalt reinpasten und mit ctrl-x speichern. Natürlich <ip-des-knx-ip-modules> durch die IP des KNX IP Busadapters tauschen.
 ```
 EIB_ARGS="--daemon --Server --Tunnelling --Discovery --GroupCache --listen-tcp"
-#EIB_ADDR="0.0.0"
+EIB_ADDR="0.0.1"
 EIB_IF="ipt:<ip-des-knx-ip-modules>"
 EIB_UID="smarthome"
 ```
@@ -257,8 +256,6 @@ Folgenden Inhalt in das Script pasten
 DESC="EIB daemon"
 NAME=eibd
 EIB_ARGS="--daemon --Server --Tunnelling --Discovery --GroupCache --listen-tcp"
-EIB_ADDR="0.0.1"
-EIB_IF="tpuarts:/dev/ttyAMA0"
 EIB_UID="smarthome"
 
 PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
