@@ -12,12 +12,15 @@ Ich werde diese Anleitung dann nach und nach anpassen. Ich wusste nicht wohin mi
 Alle nötigen Packete für smarthome.py installieren
 ```bash
 sudo apt-get update
-sudo apt-get install openssh-server openntpd python3 python3-dev python3-setuptools git unzip
+sudo apt-get -y install openssh-server openntpd python3 python3-dev python3-setuptools git unzip
 sudo easy_install3 pip
 sudo pip install ephem
 ```
 
-Ab hier hat man am besten sich mit `ssh <ip_des_servers>` auf dem SmartHome Server einzuloggen und die folgenden Befehle per copy & paste einzuspielen.
+Ab hier hat man am besten sich mit einem SSH Client auf dem SmartHome Server einzuloggen und die folgenden Befehle per copy & paste einzuspielen.
+Unter OSX dazu einfach eine Kommandozeile öffnen und folgendes eintippen: `ssh <ip_des_servers>`
+Unter Linux genau das gleiche, Kommandozeile öffnen und folgendes eintippen: `ssh <ip_des_servers>`
+Unter Windows empfehle ich Putty als SSH Client, [download hier](http://the.earth.li/~sgtatham/putty/latest/x86/putty.exe).
 Natürlich <ip_des_servers> ersetzen durch die IP Adresse oder den DNS Namen deines Servers.
 Einfach den User benutzen den ihr während der Linux Installation angelegt habt.
 
