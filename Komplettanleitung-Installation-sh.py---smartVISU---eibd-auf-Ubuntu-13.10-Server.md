@@ -17,11 +17,11 @@ sudo easy_install3 pip
 sudo pip install ephem
 ```
 
-Ab hier hat man am besten sich mit einem SSH Client auf dem SmartHome Server einzuloggen und die folgenden Befehle per copy & paste einzuspielen.
-Unter OSX dazu einfach eine Kommandozeile öffnen und folgendes eintippen: `ssh <ip_des_servers>`  
-Unter Linux genau das gleiche, Kommandozeile öffnen und folgendes eintippen: `ssh <ip_des_servers>`  
-Unter Windows empfehle ich Putty als SSH Client, [download hier](http://the.earth.li/~sgtatham/putty/latest/x86/putty.exe).
-Natürlich <ip_des_servers> ersetzen durch die IP Adresse oder den DNS Namen deines Servers.
+Ab hier hat man am besten sich mit einem SSH Client auf dem SmartHome Server einzuloggen und die folgenden Befehle per copy & paste einzuspielen.  
+Unter OSX dazu einfach eine Kommandozeile öffnen und folgendes eintippen: `ssh <ip_des_servers>`.  
+Unter Linux genau das gleiche, Kommandozeile öffnen und folgendes eintippen: `ssh <ip_des_servers>`.  
+Unter Windows empfehle ich Putty als SSH Client, [download hier](http://the.earth.li/~sgtatham/putty/latest/x86/putty.exe).  
+Natürlich `<ip_des_servers>` ersetzen durch die IP Adresse oder den DNS Namen deines Servers.
 Einfach den User benutzen den ihr während der Linux Installation angelegt habt.
 
 Die folgende Zeile wird für neuere Linux Distributionen benötigt. Solltest du mir einer älteren arbeiten bekommst du wahrscheinlich eine Fehlermeldung.
