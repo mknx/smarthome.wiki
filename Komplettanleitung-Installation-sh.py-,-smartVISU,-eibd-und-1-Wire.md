@@ -14,6 +14,9 @@ Unter Debian folgende Packete während der Installation auswählen
 Unter Ubuntu folgende Packete während der Installation auswählen
 * TODO
 
+## Netzwerk Konfiguration
+Es würde den Rahmen dieses Dokumentes sprengen jede mögliche Netzwerkkonfiguration hier zu erklären. Am besten während dem Installieren des Linux OS schon die richtigen Einstellungen vornehmen (DHCP, statische IP, ...).
+Als Referenz sei jedoch [auf diese Seite verwiesen](https://wiki.debian.org/NetworkConfiguration)
 ## Schreibfehler, Grammatikfehler oder "schlechtes Deutsch"
 Da Deutsch für mich eine Fremdsprache ist bin ich dankbar für jede Korrektur. Auch sonstige Anregungen oder Hinweise auf Fehler sind erwünscht. Gerne auch hier das Wiki direkt verbessern. Ich werde diese Anleitung nach und nach anpassen. 
 
