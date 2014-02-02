@@ -384,5 +384,34 @@ Smarthome.py neustarten
 ```
 /etc/init.d/smarthome restart
 ```
+#Samba einrichten
+Es macht Sinn SAMBA richtig einzurichten damit man von seinem Rechner auf die Configuration des Smarthome / SmartVISU zugreifen kann.
+Als root die smb.conf editieren
+```
+nano /etc/samba/smb.conf
+```
+In der Sektion [global] "workgroup" und "server string" nach belieben anpassen. Dann am Ende der Datei folgendes einfügen:
+```
+[SmartHome.py]
+    path = /usr/local/smarthome
+    comment = SmartHome.py Directories
+    available = yes
+    browseable = yes
+    writable = yes
+    force user = smarthome
+    force group = smarthome
+    create mask = 0664
+    directory mask = 0775
 
+[smartVISU]
+    path = /var/www/smartVISU
+    comment = smartVISU Directories
+    available = yes
+    browseable = yes
+    writable = yes
+    force user = www-data
+    force group = www-data
+    create mask = 0775
+    directory mask = 0775
+```
 Jetzt müsste alles installiert sein und alles funktionieren.
