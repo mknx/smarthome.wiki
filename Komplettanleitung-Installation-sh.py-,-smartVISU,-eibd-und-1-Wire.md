@@ -11,8 +11,11 @@ Unter Debian folgende Packete während der Installation auswählen
 * Standard system utilities
 
 ### Ubuntu
-Unter Ubuntu folgende Packete während der Installation auswählen
-* TODO
+Unter Ubuntu folgende Packete während der Installation auswählen:
+* Samba File Server
+* Open SSH Server (wird für SSH z.B. via PuTTY benötigt)
+* (noch was? apache2 wird weiter unten über apt-get installiert)
+
 
 ## Netzwerk Konfiguration
 Es würde den Rahmen dieses Dokumentes sprengen jede mögliche Netzwerkkonfiguration hier zu erklären. Am besten während dem Installieren des Linux OS schon die richtigen Einstellungen vornehmen (DHCP, statische IP, ...).
@@ -26,13 +29,19 @@ Unter OSX dazu einfach eine Kommandozeile öffnen und folgendes eintippen: `ssh 
 Unter Linux genau das gleiche, Kommandozeile öffnen und folgendes eintippen: `ssh <ip_des_servers>`.  
 Unter Windows empfehle ich Putty als SSH Client, [download hier](http://the.earth.li/~sgtatham/putty/latest/x86/putty.exe).  
 Natürlich `<ip_des_servers>` ersetzen durch die IP Adresse oder den DNS Namen deines Servers.
-Da diese Anleitung für Debian und Ubuntu funktionieren soll, und diese Anleitung so einfach wie möglich bleiben soll, werden wir auf `sudo` verzichten und unter root arbeiten. Under Debian müssten wir `sudo` ansonsten noch installieren und parametrieren.
+Da diese Anleitung für Debian und Ubuntu funktionieren soll, und diese Anleitung so einfach wie möglich bleiben soll, werden wir auf `sudo` verzichten und unter root arbeiten. Unter Debian müssten wir `sudo` ansonsten noch installieren und parametrieren.
 ##Ubuntu
 Einfach den User benutzen den ihr während der Linux Installation angelegt habt.  
 Dann zu root wechseln mit
 ```bash
 su root
 ```
+Klappte bei mir nicht. Ich bin mit 
+```
+sudo -i
+```
+weitergekommen, dann macht er eine Login Shell als root auf.
+
 ##Debian
 Einfach direkt als root einloggen.
 #smarthome.py installieren
@@ -43,8 +52,10 @@ apt-get update
 apt-get -y install openssh-server apache2 php5 php5-json openntpd python3 python3-dev python3-setuptools git unzip wget
 easy_install3 pip
 pip install ephem
-```
+```easy
 Solltest du mir einer älteren Distribution arbeiten bekommst du wahrscheinlich eine Fehlermeldung dass das Packet php5-json nicht existiert. Das benötigte Packet ist dann aber mit grösster Wahrscheinlichkeit sowieso bereits vorhanden. In dem Fall einfach bei der ersten Zeile php5-json weglassen und ignorieren.
+pip ist der Python Package Manager,
+ephem ist für Astronomie Berechnung via Python
 
 Benutzer für smarthome anlegen und ihn in die www-data und sudo Gruppen hinzufügen. Bei dem `adduser` Kommando ein Passwort eingeben. Alle anderen Fragen einfach mit <enter> bestätigen.
 ```
@@ -65,7 +76,7 @@ touch logic.conf
 ```
 Folgende Kommandos immer von der "cat" Zeile an bis zur Zeile unter "EOL" auswählen und an einem Stück in's ssh pasten.
 Alternativ die Dateien mit "nano" oder sonst einem Editor erstellen.
-Die smarthome.conf ist natürlich anzupassen. Diese lat / lon Werte werden gebraucht um unter anderem Sonnenaufgang / -untergang zu berechnen.
+Die smarthome.conf ist natürlich anzupassen. Diese lat / lon Werte werden gebraucht um unter anderem Sonnenaufgang / -untergang zu berechnen [Koordinaten ermitteln](http://www.mapcoordinates.net/en)
 Der [knx] Teil kann weggelassen werden falls kein KNX / EIB benutzt wird.  
 Der [ow] Teil kann weggelassen werden falls kein 1-Wire benutzt wird.
 ```
