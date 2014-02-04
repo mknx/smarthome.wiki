@@ -14,8 +14,6 @@ Unter Debian folgende Pakete während der Installation auswählen
 Unter Ubuntu folgende Pakete während der Installation auswählen:
 * Samba File Server
 * Open SSH Server (wird für SSH z.B. via PuTTY benötigt)
-* (noch was? apache2 wird weiter unten über apt-get installiert)
-
 
 ## Netzwerk Konfiguration
 Es würde den Rahmen dieses Dokumentes sprengen jede mögliche Netzwerkkonfiguration hier zu erklären. Am besten während dem Installieren des Linux OS schon die richtigen Einstellungen vornehmen (DHCP, statische IP, ...).
@@ -31,17 +29,21 @@ Unter Windows empfehle ich Putty als SSH Client, [download hier](http://the.eart
 Natürlich `<ip_des_servers>` ersetzen durch die IP Adresse oder den DNS Namen deines Servers.
 Da diese Anleitung für Debian und Ubuntu funktionieren soll, und diese Anleitung so einfach wie möglich bleiben soll, werden wir auf `sudo` verzichten und unter root arbeiten. Unter Debian müssten wir `sudo` ansonsten noch installieren und parametrieren.
 ##Ubuntu
-Einfach den User benutzen den ihr während der Linux Installation angelegt habt.  
+Einfach den User benutzen den ihr während der Linux Installation angelegt habt. 
+###Altennative 1 
+Ein Password für root setzen mit
+```bash
+passwd root
+```
 Dann zu root wechseln mit
 ```bash
 su root
 ```
-Klappte bei mir nicht. Ich bin mit 
+###Alternative 2
+Als Alternative kann man auch einfach eine root shell öffnen mit
 ```
 sudo -i
 ```
-weitergekommen, dann macht er eine Login Shell als root auf.
-
 ##Debian
 Einfach direkt als root einloggen.
 #smarthome.py installieren
