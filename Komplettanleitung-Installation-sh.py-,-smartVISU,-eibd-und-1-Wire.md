@@ -2,16 +2,16 @@
 ##Ziel dieses Handbuchs
 Diese Anleitung beschreibt ein komplettes Installieren von Smarthome.py inklusive eibd, 1-Wire und SmartVISU. Getestet wurde unter Debian 7.3 64bit und Ubuntu 13.10 64bit. 
 ##Installieren des Betriebsystemes
-Die genaue Step-by-Step Installation des Betriebsystemes wird hier nicht Beschrieben, das hier ist der falsche Ort dafür. Jedoch werden als Referenz die Packetauswahlen während der Installation hier beschrieben.
+Die genaue Step-by-Step Installation des Betriebsystemes wird hier nicht Beschrieben, das hier ist der falsche Ort dafür. Jedoch werden als Referenz die Paketauswahlen während der Installation hier beschrieben.
 ### Debian
-Unter Debian folgende Packete während der Installation auswählen
+Unter Debian folgende Pakete während der Installation auswählen
 * Web Server
 * SSH Server
 * File Server
 * Standard system utilities
 
 ### Ubuntu
-Unter Ubuntu folgende Packete während der Installation auswählen:
+Unter Ubuntu folgende Pakete während der Installation auswählen:
 * Samba File Server
 * Open SSH Server (wird für SSH z.B. via PuTTY benötigt)
 * (noch was? apache2 wird weiter unten über apt-get installiert)
@@ -46,14 +46,14 @@ weitergekommen, dann macht er eine Login Shell als root auf.
 Einfach direkt als root einloggen.
 #smarthome.py installieren
 
-Alle nötigen Packete für smarthome.py installieren
+Alle nötigen Pakete für smarthome.py installieren
 ```bash
 apt-get update
 apt-get -y install openssh-server apache2 php5 php5-json openntpd python3 python3-dev python3-setuptools git unzip wget
 easy_install3 pip
 pip install ephem
 ```
-Solltest du mir einer älteren Distribution arbeiten bekommst du wahrscheinlich eine Fehlermeldung dass das Packet php5-json nicht existiert. Das benötigte Packet ist dann aber mit grösster Wahrscheinlichkeit sowieso bereits vorhanden. In dem Fall einfach bei der ersten Zeile php5-json weglassen und ignorieren.
+Solltest du mir einer älteren Distribution arbeiten bekommst du wahrscheinlich eine Fehlermeldung dass das Paket php5-json nicht existiert. Das benötigte Paket ist dann aber mit grösster Wahrscheinlichkeit sowieso bereits vorhanden. In dem Fall einfach bei der ersten Zeile php5-json weglassen und ignorieren.
 pip ist der Python Package Manager,
 ephem ist für Astronomie Berechnung via Python
 
@@ -251,7 +251,7 @@ Das Anlegen der Items und der Webseiten wird hier nicht beschrieben, das würde 
 #eibd installieren
 
 Soll kein KNX / EIB benutzt werden kann dieser Abschnitt natürlich weggelassen werden.
-Das Repository für die KNX Packete hinzufügen. Dafür die sources.list Datei editieren
+Das Repository für die KNX Pakete hinzufügen. Dafür die sources.list Datei editieren
 ```
 nano /etc/apt/sources.list
 ```
@@ -382,7 +382,7 @@ Daemon starten
 /etc/init.d/eibd start
 ```
 #Installation 1-Wire
-1-Wire Packete installieren. Damit diese von smarthome.py erkannt werden müsst ihr natürlich in der plugin.conf den Paragraphen für [ow] eingefügt haben (siehe weiter oben in dieser Anleitung)
+1-Wire Pakete installieren. Damit diese von smarthome.py erkannt werden müsst ihr natürlich in der plugin.conf den Paragraphen für [ow] eingefügt haben (siehe weiter oben in dieser Anleitung)
 ```
 apt-get -y install owhttpd owserver
 ```
