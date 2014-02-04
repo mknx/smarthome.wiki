@@ -52,7 +52,7 @@ apt-get update
 apt-get -y install openssh-server apache2 php5 php5-json openntpd python3 python3-dev python3-setuptools git unzip wget
 easy_install3 pip
 pip install ephem
-```easy
+```
 Solltest du mir einer älteren Distribution arbeiten bekommst du wahrscheinlich eine Fehlermeldung dass das Packet php5-json nicht existiert. Das benötigte Packet ist dann aber mit grösster Wahrscheinlichkeit sowieso bereits vorhanden. In dem Fall einfach bei der ersten Zeile php5-json weglassen und ignorieren.
 pip ist der Python Package Manager,
 ephem ist für Astronomie Berechnung via Python
