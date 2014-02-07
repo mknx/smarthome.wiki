@@ -49,4 +49,4 @@ Dort wählen wir auf der rechten Seite **Configure Interpreter**.
 
 In dem sich öffnendem Fenster müsst ihr nun die Verbindungsdaten eures Gerätes eingeben, auf dem Smarthome.py läuft.
 
-[Remote-Debugger Einstellungen](http://imageshack.com/a/img577/2696/ikn1.png)
+![Remote-Debugger Einstellungen](http://imageshack.com/a/img577/2696/ikn1.png)
