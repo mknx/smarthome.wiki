@@ -12,6 +12,15 @@ Die folgende Anleitung bezieht sich auf die Installation von PyCharm (Profession
 #Installation
 
 Ladet euch die aktuellste Version von der [Jetbrains-Website](http://www.jetbrains.com/pycharm/download/)
-herunter (Stand 2014-02-07: Version 3.1). Kopiert die heruntergeladene Datei (Stand 2014-02-07: pycharm-professional-3.1.tar.gz) an den Ort, an dem ihr PyCharm installieren wollt. In diesem Fall wählen wir das Home-Verzeichnis des Nutzers.
+herunter (Stand 2014-02-07: Version 3.1). Kopiert die heruntergeladene Datei (Stand 2014-02-07: pycharm-professional-3.1.tar.gz) an den Ort, an dem ihr PyCharm installieren wollt. In dieser Beispielinstallation wählen wir das Home-Verzeichnis des Nutzers.
 
 `cp ~/Downloads/pycharm-professional-3.1.tar.gz ~/.`
+
+Datei entpacken:
+
+`tar xfz ~/pycharm-professional-3.1.tar.gz`
+
+Wir wächseln in das PyCharm-Verzeichnis und starten PyCharm:
+
+`cd ~/pycharm/bin`
+`./pycharm.sh`
