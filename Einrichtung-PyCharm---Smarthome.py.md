@@ -43,3 +43,10 @@ Es öffnet sich ein neues Fenster, indem wir die Projekt- und IDE-Einstellungen 
 
 ![Project Settings](http://imageshack.com/a/img838/9658/kas9.png)
 
+Dort wählen wir auf der rechten Seite **Configure Interpreter**.
+
+Über das grüne Plus-Symbol fügen wir dem Projekt einen neuen Debugger hinzu. aus der Liste wählen wir **Remote...**
+
+In dem sich öffnendem Fenster müsst ihr nun die Verbindungsdaten eures Gerätes eingeben, auf dem Smarthome.py läuft.
+
+[Remote-Debugger Einstellungen](http://imageshack.com/a/img577/2696/ikn1.png)
