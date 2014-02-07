@@ -38,7 +38,8 @@ Befindet sich das komplette Projekt in dem entsprechenden Ordner, öffnen wir ü
 
 ## Einrichten des Debuggers
 
-Eine der Funktionalitäten die eigentlich jeder Entwickler braucht ist ein ordentlicher Debugger. Smarthome.py läuft jedoch bei den allermeisten nicht auf dem Entwicklungsrechner, sondern auf einer dedizierten Plattform, in meinem Fall dem RaspberryPi. Für solche Fälle stellt PyCharm eine sehr ordentliche Remote-Debugging-Fähigkeit zur Verfügung. Diesen stellen wir unter `File - Settings` ein.
-Es öffnet sich ein neues Fenster, indem wir die Projekt- und IDE-Einstellungen wählen können. Unter `Project Setting` befindet sich der Punkt `Project Interpreter`.
+Eine der Funktionalitäten die eigentlich jeder Entwickler braucht ist ein ordentlicher Debugger. Smarthome.py läuft jedoch bei den allermeisten nicht auf dem Entwicklungsrechner, sondern auf einer dedizierten Plattform, in meinem Fall dem RaspberryPi. Für solche Fälle stellt PyCharm eine sehr ordentliche Remote-Debugging-Fähigkeit zur Verfügung. Diesen stellen wir unter **File - Settings** ein.
+Es öffnet sich ein neues Fenster, indem wir die Projekt- und IDE-Einstellungen wählen können. Unter **Project Settings** befindet sich der Punkt **Project Interpreter**.
 
-![test](/home/pfischi/Bilder/ic1.png)
+![Project Settings](https://picasaweb.google.com/lh/photo/MUlDez5SrlNQKgdv-FHt2dMTjNZETYmyPJy0liipFm0?feat=directlink)
+
