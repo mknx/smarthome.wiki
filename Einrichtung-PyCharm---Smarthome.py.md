@@ -78,5 +78,11 @@ auf den Raspberry Pi und kopieren pycharm-debug-py3k.egg in den Distribution-Orn
 
 `sudo cp /tmp/pycharm-debug-py3k.egg /usr/lib/python3/dist-packages/.`
 
+Mit diesen Vorbereitungen ist der Remote-Debugger auf dem Pi installiert und in PyCharm konfiguriert.
+
 ## Anpassung Code für Remote-Debugging
+
+Damit wir unseren Code nun auch remtote debuggen können, müssen wir nur noch zwei Zeilen Code in die __init__.py-Datei (oder auch jede andere Projektdatei) einfügen. Python weisen wir mit nachfolgender Zeile an, das PyCarm-Debugger_Package zu laden:
+
+`import pydevd`
 
