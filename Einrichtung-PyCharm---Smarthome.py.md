@@ -20,7 +20,7 @@ Datei entpacken:
 
 `tar xfz ~/pycharm-professional-3.1.tar.gz`
 
-Wir wächseln in das PyCharm-Verzeichnis und starten PyCharm:
+Wir wechseln in das PyCharm-Verzeichnis und starten PyCharm:
 
 `cd ~/pycharm/bin`
 `./pycharm.sh`
