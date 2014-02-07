@@ -36,7 +36,7 @@ Auf das Erstellen eines Forks von Smarthome.py möchte ich an dieser Stelle nich
 
 Befindet sich das komplette Projekt in dem entsprechenden Ordner, öffnen wir über File - Open Directory das entsprechende Verzeichnis. PyCharm erstellt nun ein paar Schattendateien, um das en Project-Workspace zu verwalten. Unteranderem wird ein `.idea` - Verzeichnis erstellt, in dem alle späteren Konfigurationen des Projekts gespeichert werden. An dieser Stelle sollte man nicht vergessen, dieses Verzeichnis in der Versionsverwaltung von Github auf 'Ignore' zu stellen. Ich persönlich verwende unter Linux [SmartGit](http://www.syntevo.com/smartgithg/), um Github-Projekte zu verwalten. 
 
-## Einrichten des Debuggers
+## Einrichten des Remote-Debuggers
 
 Eine der Funktionalitäten die eigentlich jeder Entwickler braucht ist ein ordentlicher Debugger. Smarthome.py läuft jedoch bei den allermeisten nicht auf dem Entwicklungsrechner, sondern auf einer dedizierten Plattform, in meinem Fall dem RaspberryPi. Für solche Fälle stellt PyCharm eine sehr ordentliche Remote-Debugging-Fähigkeit zur Verfügung. Diesen stellen wir unter **File - Settings** ein.
 Es öffnet sich ein neues Fenster, indem wir die Projekt- und IDE-Einstellungen wählen können. Unter **Project Settings** befindet sich der Punkt **Project Interpreter**.
@@ -51,7 +51,13 @@ In dem sich öffnendem Fenster müsst ihr nun die Verbindungsdaten eures Geräte
 
 ![Remote-Debugger Einstellungen](http://imageshack.com/a/img607/8421/94n2.png)
 
-PyCharm verbindet sich nun mit eurem Gerät und konfiguriert das Projekt. Die anschließende Frage, ob wir den Interpreter als Standart benutzen wollen, bejahen wir durch einen Klick auf 'Ok'.
+PyCharm verbindet sich nun mit eurem Gerät und konfiguriert das Projekt. Die anschließende Frage, ob wir den Interpreter als Standart benutzen wollen, bejahen wir durch einen Klick auf 'Ok'. Euer Python3-Interpreter sollte nun eingerichtet sein und folgendermaßen eingetragen sein:
 
 ![](http://imageshack.com/a/img38/1615/45jv.png)
+
+Nachdem der Remote-Debugger für das Projekt gesetzt ist, müssen wir ihn konfigureren. Dazu öffnen wir unter **Run - Edit Configuraions...** die entsprechende Einstelungsseite. Über das grüne Plus-Symbol fügen wir unter dem Punkt **Remote Debug** die entsprechende Einstellung hinzu.
+
+
+
+## Anpassung Code für Remote-Debugging
 
