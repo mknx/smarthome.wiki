@@ -23,4 +23,5 @@ Datei entpacken:
 Wir wechseln in das PyCharm-Verzeichnis und starten PyCharm:
 
 `cd ~/pycharm/bin`
+
 `./pycharm.sh`
