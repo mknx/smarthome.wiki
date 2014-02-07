@@ -41,7 +41,7 @@ Befindet sich das komplette Projekt in dem entsprechenden Ordner, öffnen wir ü
 Eine der Funktionalitäten die eigentlich jeder Entwickler braucht ist ein ordentlicher Debugger. Smarthome.py läuft jedoch bei den allermeisten nicht auf dem Entwicklungsrechner, sondern auf einer dedizierten Plattform, in meinem Fall dem RaspberryPi. Für solche Fälle stellt PyCharm eine sehr ordentliche Remote-Debugging-Fähigkeit zur Verfügung. Diesen stellen wir unter **File - Settings** ein.
 Es öffnet sich ein neues Fenster, indem wir die Projekt- und IDE-Einstellungen wählen können. Unter **Project Settings** befindet sich der Punkt **Project Interpreter**.
 
-![Project Settings](http://imageshack.com/a/img838/9658/kas9.png)
+![Project Settings](http://imageshack.com/a/img560/4201/5anx.png)
 
 Dort wählen wir auf der rechten Seite **Configure Interpreter**.
 Über das grüne Plus-Symbol fügen wir dem Projekt einen neuen Debugger hinzu. aus der Liste wählen wir **Remote...**
@@ -50,4 +50,8 @@ In dem sich öffnendem Fenster müsst ihr nun die Verbindungsdaten eures Geräte
 `/usr/bin/python3`
 
 ![Remote-Debugger Einstellungen](http://imageshack.com/a/img607/8421/94n2.png)
+
+PyCharm verbindet sich nun mit eurem Gerät und konfiguriert das Projekt. Die anschließende Frage, ob wir den Interpreter als Standart benutzen wollen, bejahen wir durch einen Klick auf 'Ok'.
+
+![](http://imageshack.com/a/img38/1615/45jv.png)
 
