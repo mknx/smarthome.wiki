@@ -25,3 +25,11 @@ Wir wechseln in das PyCharm-Verzeichnis und starten PyCharm:
 `cd ~/pycharm/bin`
 
 `./pycharm.sh`
+
+#Einrichten des Projekts Smarthome.py
+
+Auf das Erstellen eines Forks von Smarthome.py möchte ich an dieser Stelle nicht detaillierter Eingehen und verweise stattdessen auf folgende Seite:
+
+[https://github.com/mknx/smarthome/tree/master/dev](https://github.com/mknx/smarthome/tree/master/dev)
+
+Befindet sich das komplette Projekt in dem entsprechenden Ordner, öffnen wir über File - Open Directory das entsprechende Verzeichnis. PyCharm erstellt nun ein paar Schattendateien, um das en Project-Workspace zu verwalten. Unteranderem wird ein `.idea` - Verzeichnis erstellt, in dem alle späteren Konfigurationen des Projekts gespeichert werden. An dieser Stelle sollte man nicht vergessen, dieses Verzeichnis in der Versionsverwaltung von Github auf 'Ignore' zu stellen. 
