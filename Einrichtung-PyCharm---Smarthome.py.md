@@ -55,9 +55,13 @@ PyCharm verbindet sich nun mit eurem Gerät und konfiguriert das Projekt. Die an
 
 ![](http://imageshack.com/a/img38/1615/45jv.png)
 
-Nachdem der Remote-Debugger für das Projekt gesetzt ist, müssen wir ihn konfigureren. Dazu öffnen wir unter **Run - Edit Configuraions...** die entsprechende Einstelungsseite. Über das grüne Plus-Symbol fügen wir unter dem Punkt **Remote Debug** die entsprechende Einstellung hinzu.
+Nachdem der Remote-Debugger für das Projekt gesetzt ist, müssen wir ihn konfigureren. Dazu öffnen wir unter **Run - Edit Configurations...** die entsprechende Einstelungsseite. Über das grüne Plus-Symbol fügen wir unter dem Punkt **Remote Debug** die entsprechende Einstellung hinzu. Auf der rechten Seite konfigurieren wir nun den Debug-Listner und vergeben einen Name, die lokale IP-Adresse des Entwicklungsrechners (**nicht** die IP des Gerätes auf dem Samrthome.py läuft) und einen freien Port. Es sollte ungefähr so aussehen:
 
+![](http://imageshack.com/a/img703/8271/k438.png)
 
+Unter dem Punkt **Path mappings** müssen wir noch die lokalen Codepfade auf ihre Pendants auf dem Remote-Gerät setzen. Auch hier lässt sich über das Plus-Symbol ein entsprechender Eintrag hinzufügen. Unter **Local path** setzen wir den Pfad zu unserem lokalen Smarthome.py-Project (in meinem Fall `/home/pfischi/PycharmProjects/Smarthome`; der **Remote path** ist `/usr/smarthome`. Hier der entsprechende Screenshot:
+
+![](http://imageshack.com/a/img691/2827/tka.png)
 
 ## Anpassung Code für Remote-Debugging
 
