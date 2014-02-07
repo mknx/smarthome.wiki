@@ -63,5 +63,20 @@ Unter dem Punkt **Path mappings** müssen wir noch die lokalen Codepfade auf ihr
 
 ![](http://imageshack.com/a/img691/2827/tka.png)
 
+Als nächstes muss das PyCharm-Debugger-Package auf das Smarthome.py-Gerät. Wie immer sind folgende Beispiele bezoen auf mein Raspberry Pi. Wir wechseln in das PyCarm-Installationsverzeichnis und kopieren die Datei pycharm-debug-py3k.egg auf den Pi.
+
+`cd ~/pycharm`
+`scp pycharm-debug-py3k.egg admin@192.168.178.31:/tmp`
+
+**Bitte hier beachten:** im gleichen Verzeichnis liegt eine pycharm-debug.egg, diese funktioniert nur mit Pyhon2.
+
+Wir wechsel mit
+
+`ssh admin@192.168.178.31`
+
+auf den Raspberry Pi und kopieren pycharm-debug-py3k.egg in den Distribution-Ornder von Python3:
+
+`sudo cp /tmp/pycharm-debug-py3k.egg /usr/lib/python3/dist-packages/.`
+
 ## Anpassung Code für Remote-Debugging
 
