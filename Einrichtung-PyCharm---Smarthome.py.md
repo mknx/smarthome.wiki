@@ -6,3 +6,10 @@ Dieses kleine Tutorial zum Einrichten von PyCharm richtet sich an alle, die Plug
 * Terminal-Support
 * Integration von mehreren Versionskontroll-Systemen (Github, SVN, ...)
 
+Die folgende Anleitung bezieht sich auf die Installation von PyCharm (Professional Edition) auf einem Linux-System. Prinzipiell sollten die meisten Schritte / Funktionen auch auf Windows-Systemen funktionieren. Das gleiche gilt für die Community-Edition von PyCharm.
+
+
+#Installation
+
+Ladet euch die aktuellste Version von der [Jetbrains-Website](http://www.jetbrains.com/pycharm/download/)
+herunter (Stand 2014-02-07: Version 3.1).
