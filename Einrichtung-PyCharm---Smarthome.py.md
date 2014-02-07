@@ -32,4 +32,10 @@ Auf das Erstellen eines Forks von Smarthome.py möchte ich an dieser Stelle nich
 
 [https://github.com/mknx/smarthome/tree/master/dev](https://github.com/mknx/smarthome/tree/master/dev)
 
-Befindet sich das komplette Projekt in dem entsprechenden Ordner, öffnen wir über File - Open Directory das entsprechende Verzeichnis. PyCharm erstellt nun ein paar Schattendateien, um das en Project-Workspace zu verwalten. Unteranderem wird ein `.idea` - Verzeichnis erstellt, in dem alle späteren Konfigurationen des Projekts gespeichert werden. An dieser Stelle sollte man nicht vergessen, dieses Verzeichnis in der Versionsverwaltung von Github auf 'Ignore' zu stellen. 
+## Einrichtung Workspace
+
+Befindet sich das komplette Projekt in dem entsprechenden Ordner, öffnen wir über File - Open Directory das entsprechende Verzeichnis. PyCharm erstellt nun ein paar Schattendateien, um das en Project-Workspace zu verwalten. Unteranderem wird ein `.idea` - Verzeichnis erstellt, in dem alle späteren Konfigurationen des Projekts gespeichert werden. An dieser Stelle sollte man nicht vergessen, dieses Verzeichnis in der Versionsverwaltung von Github auf 'Ignore' zu stellen. Ich persönlich verwende unter Linux [SmartGit](http://www.syntevo.com/smartgithg/), um Github-Projekte zu verwalten. 
+
+## Einrichten des Debuggers
+
+Eine der Funktionalitäten die eigentlich jeder Entwickler braucht ist ein ordentlicher Debugger. Smarthome.py läuft jedoch bei den allermeisten nicht auf dem Entwicklungsrechner, sondern auf einer dedizierten Plattform, in meinem Fall dem RaspberryPi. Für solche Fälle stellt PyCharm eine sehr ordentliche Remote-Debugging-Fähigkeit zur Verfügung. 
