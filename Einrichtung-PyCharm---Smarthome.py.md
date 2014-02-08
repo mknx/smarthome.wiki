@@ -87,6 +87,8 @@ Wir fügen folgende Zeile hinzu:
 
 `export PYTHONPATH="/usr/lib/python3/dist-packages/pycharm-debug-py3k.egg"`
 
+![](http://imageshack.com/a/img856/8579/7ubl.png)
+
 Nach dem Speichern und Schliessen der Datei starten wir den Pi neu, um die Änderung zu übernehmen
 
 `sudo reboot`
@@ -99,3 +101,8 @@ Damit wir unseren Code nun auch remtote debuggen können, müssen wir nur noch z
 
 `import pydevd`
 
+An die Stelle, an dem der Remote-Debugger sich im Code verbinden soll, kopieren wir die Zeile:
+
+`pydevd.settrace('192.168.178.44', port=12000, stdoutToServer=True, stderrToServer=True)`
+
+Die Werte IP und Port müssen an eure Werte angepasst werden, die ihr beim Einstellen des Remote-Debuggers verwendet habt. An dieser Stelle auch hier nochmal der Hinweis: die IP-Adresse und der Port beziehen sich auf den Listener auf eurem Entwicklungsrechner. 
