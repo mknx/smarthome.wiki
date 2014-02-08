@@ -106,3 +106,16 @@ An die Stelle, an dem der Remote-Debugger sich im Code verbinden soll, kopieren 
 `pydevd.settrace('192.168.178.44', port=12000, stdoutToServer=True, stderrToServer=True)`
 
 Die Werte IP und Port müssen an eure Werte angepasst werden, die ihr beim Einstellen des Remote-Debuggers verwendet habt. An dieser Stelle auch hier nochmal der Hinweis: die IP-Adresse und der Port beziehen sich auf den Listener auf eurem Entwicklungsrechner. 
+
+Nun kann man über **Run - Debug...** den Remote-Debugger starten. Im Konsolenfenster von PyCharm sollte nun der Debug-Server laufen und auf ankommende Verbindungen warten.
+
+![](http://imageshack.com/a/img191/1241/c6l5.png)
+
+Nachdem man nun den aktuellen Quellcode auf den Pi geladen hat (Anleitung folgt) kann man nun Smarthome.py neu starten.
+
+`smarthome.py -s`
+`smarthome.py -d`
+
+Sobald euer Code geladen wird, sollte nun das Programm innerhalb von PyCharm gestoppt werden und ihr könnt nun schrittweise debuggen.
+
+### more to come ...
