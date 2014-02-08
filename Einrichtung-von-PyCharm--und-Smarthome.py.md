@@ -114,6 +114,7 @@ Nun kann man über **Run - Debug...** den Remote-Debugger starten. Im Konsolenfe
 Nachdem man nun den aktuellen Quellcode auf den Pi geladen hat (Anleitung folgt) kann man nun Smarthome.py neu starten.
 
 `smarthome.py -s`
+
 `smarthome.py -d`
 
 Sobald euer Code geladen wird, sollte nun das Programm innerhalb von PyCharm gestoppt werden und ihr könnt nun schrittweise debuggen.
