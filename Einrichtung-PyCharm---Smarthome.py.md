@@ -78,6 +78,19 @@ auf den Raspberry Pi und kopieren pycharm-debug-py3k.egg in den Distribution-Orn
 
 `sudo cp /tmp/pycharm-debug-py3k.egg /usr/lib/python3/dist-packages/.`
 
+Als nächstes müssen wir noch den Pfad der PYTHONPATH-Variable zuweisen. Auch hier gehe ich explizit auf den Raspberry Pi und dem entsprechenden SmartHome.py-Image ein, für andere System hilft Mr.Google weiter. Um die PYTHONPATH-Variable zu setzen sind folgende Schritte nötig:
+
+`sudo su -`
+`nano /etc/profile.d/smarthome.sh`
+
+Wir fügen folgende Zeile hinzu:
+
+`export PYTHONPATH="/usr/lib/python3/dist-packages/pycharm-debug-py3k.egg"`
+
+Nach dem Speichern und Schliessen der Datei starten wir den Pi neu, um die Änderung zu übernehmen
+
+`sudo reboot`
+
 Mit diesen Vorbereitungen ist der Remote-Debugger auf dem Pi installiert und in PyCharm konfiguriert.
 
 ## Anpassung Code für Remote-Debugging
