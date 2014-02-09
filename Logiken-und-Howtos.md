@@ -5,6 +5,7 @@ Auch die Migration von linknx oder wiregate Plugins sollte mit dieser Seite unte
 * [Zirkulation bei Abwesenheit auf Aus, Anwesenheit auf Pulsweite und bei WW-Bereitung durchgängig](Logik-Zirkulation-Anwesend-Warmwasser-Pulsweite) von mknx/Jumi2006
 * [Max-/Min-Werte von Temperaturen](Max---Min-Werte-von-Temperaturen)
 * [Tag/Nacht-Objekte](Tag-Nacht)
+* [Anzahl der eingeschalteten Lampen](Anzahl-eingeschaltete-Lampen-ermitteln)
 
 Weitere Beispiele wären:
 
