@@ -1,12 +1,12 @@
 #Einleitung
 
-Dieses kleine Tutorial zum Einrichten von PyCharm richtet sich an alle, die Plugins für Smarthome.py entwickeln und testen wollen. PyCarm bietet die Möglichkeit nicht nur das eigene, sondern auch das komplette sh.py-Framework zu debuggen. An dieser Stelle ein paar Highlights von PyCharm:
+Dieses kleine Tutorial zum Einrichten von PyCharm richtet sich an alle, die Plugins für Smarthome.py entwickeln und testen wollen. PyCharm bietet die Möglichkeit nicht nur das eigene, sondern auch das komplette sh.py-Framework zu debuggen. An dieser Stelle ein paar Highlights von PyCharm:
 * Remote-Debugging
 * Intellisense
 * Terminal-Support
 * Integration von mehreren Versionskontroll-Systemen (Github, SVN, ...)
 
-Die folgende Anleitung bezieht sich auf die Installation von PyCharm (Professional Edition) auf einem Linux-System. Prinzipiell sollten die meisten Schritte / Funktionen auch auf Windows-Systemen funktionieren. Das gleiche gilt für die Community-Edition von PyCharm.
+Die folgende Anleitung bezieht sich auf die Installation von PyCharm (Professional Edition) auf einem Linux-System. Prinzipiell sollten die meisten Schritte / Funktionen auch auf Windows- und Mac OS Systemen funktionieren. Achtung: das hier beschriebene remote debugging funktioniert nur mit der Professional Edition von PyCharm!
 
 
 #Installation
@@ -34,7 +34,7 @@ Auf das Erstellen eines Forks von Smarthome.py möchte ich an dieser Stelle nich
 
 ## Einrichtung Workspace
 
-Befindet sich das komplette Projekt in dem entsprechenden Ordner, öffnen wir über File - Open Directory das entsprechende Verzeichnis. PyCharm erstellt nun ein paar Schattendateien, um das en Project-Workspace zu verwalten. Unteranderem wird ein `.idea` - Verzeichnis erstellt, in dem alle späteren Konfigurationen des Projekts gespeichert werden. An dieser Stelle sollte man nicht vergessen, dieses Verzeichnis in der Versionsverwaltung von Github auf 'Ignore' zu stellen. Ich persönlich verwende unter Linux [SmartGit](http://www.syntevo.com/smartgithg/), um Github-Projekte zu verwalten. 
+Befindet sich das komplette Projekt in dem entsprechenden Ordner, öffnen wir über File - Open Directory das entsprechende Verzeichnis. PyCharm erstellt nun ein paar Schattendateien, um den Project-Workspace zu verwalten. Unter anderem wird ein `.idea` - Verzeichnis erstellt, in dem alle späteren Konfigurationen des Projekts gespeichert werden. An dieser Stelle sollte man nicht vergessen, dieses Verzeichnis in der Versionsverwaltung von Github auf 'Ignore' zu stellen. Ich persönlich verwende unter Linux [SmartGit](http://www.syntevo.com/smartgithg/), um Github-Projekte zu verwalten. 
 
 ## Einrichten des Remote-Debuggers
 
@@ -44,18 +44,18 @@ Es öffnet sich ein neues Fenster, indem wir die Projekt- und IDE-Einstellungen 
 ![Project Settings](http://imageshack.com/a/img560/4201/5anx.png)
 
 Dort wählen wir auf der rechten Seite **Configure Interpreter**.
-Über das grüne Plus-Symbol fügen wir dem Projekt einen neuen Debugger hinzu. aus der Liste wählen wir **Remote...**
+Über das grüne Plus-Symbol fügen wir dem Projekt einen neuen Debugger hinzu; aus der Liste wählen wir **Remote...**
 In dem sich öffnendem Fenster müsst ihr nun die Verbindungsdaten eures Gerätes eingeben, auf dem Smarthome.py läuft. **Bitte beachtet**, das in dem Feld **Python Interpreter Path** folgender Pfad eingetragen ist:
 
 `/usr/bin/python3`
 
 ![Remote-Debugger Einstellungen](http://imageshack.com/a/img607/8421/94n2.png)
 
-PyCharm verbindet sich nun mit eurem Gerät und konfiguriert das Projekt. Die anschließende Frage, ob wir den Interpreter als Standart benutzen wollen, bejahen wir durch einen Klick auf 'Ok'. Euer Python3-Interpreter sollte nun eingerichtet sein und folgendermaßen eingetragen sein:
+PyCharm verbindet sich nun mit eurem Gerät und konfiguriert das Projekt. Die anschließende Frage, ob wir den Interpreter als Standard benutzen wollen, bejahen wir durch einen Klick auf 'Ok'. Euer Python3-Interpreter sollte nun eingerichtet und folgendermaßen eingetragen sein:
 
 ![](http://imageshack.com/a/img38/1615/45jv.png)
 
-Nachdem der Remote-Debugger für das Projekt gesetzt ist, müssen wir ihn konfigureren. Dazu öffnen wir unter **Run - Edit Configurations...** die entsprechende Einstelungsseite. Über das grüne Plus-Symbol fügen wir unter dem Punkt **Remote Debug** die entsprechende Einstellung hinzu. Auf der rechten Seite konfigurieren wir nun den Debug-Listner und vergeben einen Name, die lokale IP-Adresse des Entwicklungsrechners (**nicht** die IP des Gerätes auf dem Samrthome.py läuft) und einen freien Port. Es sollte ungefähr so aussehen:
+Nachdem der Remote-Debugger für das Projekt gesetzt ist, müssen wir ihn konfigureren. Dazu öffnen wir unter **Run - Edit Configurations...** die entsprechende Einstellungsseite. Über das grüne Plus-Symbol fügen wir unter dem Punkt **Remote Debug** die entsprechende Einstellung hinzu. Auf der rechten Seite konfigurieren wir nun den Debug-Listener und vergeben einen Namen, die lokale IP-Adresse des Entwicklungsrechners (**nicht** die IP des Gerätes auf dem Samrthome.py läuft) und einen freien Port. Es sollte ungefähr so aussehen:
 
 ![](http://imageshack.com/a/img703/8271/k438.png)
 
@@ -63,22 +63,22 @@ Unter dem Punkt **Path mappings** müssen wir noch die lokalen Codepfade auf ihr
 
 ![](http://imageshack.com/a/img691/2827/tka.png)
 
-Als nächstes muss das PyCharm-Debugger-Package auf das Smarthome.py-Gerät. Wie immer sind folgende Beispiele bezoen auf mein Raspberry Pi. Wir wechseln in das PyCarm-Installationsverzeichnis und kopieren die Datei pycharm-debug-py3k.egg auf den Pi.
+Als nächstes muss das PyCharm-Debugger-Package auf das Smarthome.py-Gerät. Wie immer sind folgende Beispiele bezogen auf meinen Raspberry Pi. Wir wechseln in das PyCharm-Installationsverzeichnis und kopieren die Datei pycharm-debug-py3k.egg auf den Pi.
 
 `cd ~/pycharm`
 `scp pycharm-debug-py3k.egg admin@192.168.178.31:/tmp`
 
 **Bitte hier beachten:** im gleichen Verzeichnis liegt eine pycharm-debug.egg, diese funktioniert nur mit Pyhon2.
 
-Wir wechsel mit
+Wir verbinden uns mit
 
 `ssh admin@192.168.178.31`
 
 auf den Raspberry Pi und kopieren pycharm-debug-py3k.egg in den Distribution-Ornder von Python3:
 
-`sudo cp /tmp/pycharm-debug-py3k.egg /usr/lib/python3/dist-packages/.`
+`sudo cp /tmp/pycharm-debug-py3k.egg /usr/lib/python3/dist-packages/`
 
-Als nächstes müssen wir noch den Pfad der PYTHONPATH-Variable zuweisen. Auch hier gehe ich explizit auf den Raspberry Pi und dem entsprechenden SmartHome.py-Image ein, für andere System hilft Mr.Google weiter. Um die PYTHONPATH-Variable zu setzen sind folgende Schritte nötig:
+Als nächstes müssen wir noch den Pfad der Umgebungsvariablen PYTHONPATH zuweisen. Auch hier gehe ich explizit auf den Raspberry Pi und das SmartHome.py-Image ein, für andere Systeme hilft Mr. Google weiter. Um die PYTHONPATH-Variable zu setzen sind folgende Schritte nötig:
 
 `sudo su -`
 `nano /etc/profile.d/smarthome.sh`
@@ -97,7 +97,7 @@ Mit diesen Vorbereitungen ist der Remote-Debugger auf dem Pi installiert und in 
 
 ## Anpassung Code für Remote-Debugging
 
-Damit wir unseren Code nun auch remtote debuggen können, müssen wir nur noch zwei Zeilen Code in die __init__.py-Datei (oder auch jede andere Projektdatei) einfügen. Python weisen wir mit nachfolgender Zeile an, das PyCarm-Debugger_Package zu laden:
+Damit wir unseren Code nun auch remote debuggen können, müssen wir nur noch zwei Zeilen Code in die __init__.py-Datei (oder auch jede andere Projektdatei) einfügen. Python weisen wir mit nachfolgender Zeile an, das PyCarm-Debugger_Package zu laden:
 
 `import pydevd`
 
