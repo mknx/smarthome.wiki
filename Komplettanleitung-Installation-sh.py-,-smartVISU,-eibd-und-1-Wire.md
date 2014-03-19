@@ -30,7 +30,7 @@ Natürlich `<ip_des_servers>` ersetzen durch die IP Adresse oder den DNS Namen d
 Da diese Anleitung für Debian und Ubuntu funktionieren soll, und diese Anleitung so einfach wie möglich bleiben soll, werden wir auf `sudo` verzichten und unter root arbeiten. Unter Debian müssten wir `sudo` ansonsten noch installieren und parametrieren.
 ##Ubuntu
 Einfach den User benutzen den ihr während der Linux Installation angelegt habt. 
-###Altennative 1 
+###Alternative 1 
 Ein Password für root setzen mit
 ```bash
 passwd root
@@ -64,11 +64,10 @@ Benutzer für smarthome anlegen und ihn in die www-data und sudo Gruppen hinzuf�
 adduser smarthome
 usermod -G www-data,sudo -a smarthome
 ```
-Verzeichnis für smarthome.py anlegen
+Smarthome.py Dateien auschecken
 ```
 cd /usr/local
 git clone git://github.com/mknx/smarthome.git
-chown -R smarthome:smarthome /usr/local/smarthome
 ```
 Zu smarthome Benutzer wechseln und smarthome.py configurieren
 ```
@@ -118,6 +117,11 @@ cat >plugin.conf <<EOL
     class_path = plugins.sqlite
 EOL
 ```
+Rechte für Dateien setzen
+```
+chown -R smarthome:smarthome /usr/local/smarthome
+```
+
 Mit `exit` zum root User zurück und startup Script anlegen.
 ```
 exit
