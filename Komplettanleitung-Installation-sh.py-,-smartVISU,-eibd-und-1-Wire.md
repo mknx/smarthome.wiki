@@ -68,6 +68,7 @@ Smarthome.py Dateien auschecken
 ```
 cd /usr/local
 git clone git://github.com/mknx/smarthome.git
+chown -R smarthome:smarthome /usr/local/smarthome
 ```
 Zu smarthome Benutzer wechseln und smarthome.py configurieren
 ```
@@ -117,11 +118,6 @@ cat >plugin.conf <<EOL
     class_path = plugins.sqlite
 EOL
 ```
-Rechte für Dateien setzen
-```
-chown -R smarthome:smarthome /usr/local/smarthome
-```
-
 Mit `exit` zum root User zurück und startup Script anlegen.
 ```
 exit
