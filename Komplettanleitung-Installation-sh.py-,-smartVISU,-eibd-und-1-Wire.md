@@ -221,7 +221,7 @@ Vor dem installieren [auf der Projektseite](http://code.google.com/p/smartvisu/d
 ```
 cd /var/www
 rm index.html
-wget http://smartvisu.googlecode.com/files/smartVISU_2.7.zip
+wget http://smartvisu.de/download/smartVISU_2.7.zip
 unzip smartVISU_2.7.zip
 rm smartVISU_2.7.zip
 ```
@@ -235,7 +235,7 @@ Dann smarthome starten mit
 /etc/init.d/smarthome start
 ```
 Im Log schauen ob keine Fehlermeldung beim starten geschrieben wurde.
-Die einzige die erscheinen darf ist ein Verbindungsproblem mit eibd falls du das aktiviert hast da wir eibd noch nicht installiert haben.
+Die einzige die erscheinen darf ist ein Verbindungsproblem mit eibd und / oder onewire falls du die aktiviert hast da wir beide noch nicht installiert haben.
 ```
 tail /usr/local/smarthome/var/log/smarthome.log
 ```
