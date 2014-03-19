@@ -264,7 +264,7 @@ deb-src http://www.auto.tuwien.ac.at/~mkoegler/debian eib main
 ```
 eibd installieren
 ```
-apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 3CB5CB58
+apt-key adv --recv-keys --keyserver keyserver.ubuntu.com 7DC4FF45991BF361
 apt-get update
 apt-get -y --force-yes install bcusdk
 ```
