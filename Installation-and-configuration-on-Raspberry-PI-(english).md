@@ -19,88 +19,15 @@ I’ve mounted the hardware into a dedicated suitcase to play around with it wit
 
 ##Table of Content
 
-Pre-requisites
+[Pre-requisites](https://github.com/mknx/smarthome/wiki/Installation-and-configuration-on-Raspberry-PI-(english)#pre-requisites)
 
-Portable PuTTY
+[Lets Start (Basic Installation)](https://github.com/mknx/smarthome/wiki/Installation-and-configuration-on-Raspberry-PI-(english)#lets-start-basic-installation)
 
-Portable  WinSCP
+[Setup of Smartvisu](https://github.com/mknx/smarthome/wiki/Installation-and-configuration-on-Raspberry-PI-(english)#setup-of-smartvisu)
 
-Portable Notepad++
+[Traps to avoid](https://github.com/mknx/smarthome/wiki/Installation-and-configuration-on-Raspberry-PI-(english)#traps-to-avoid)
 
-Internet connection
-
-HDMI Monitor, USB Keyboard
-
-WinDiskImager
-
-The latest Smartvisu Raspberry image compilation
-
-Lets Start (Basic Installation)
-
-Install image using WinDiskImager
-
-Reboot for first time
-
-Resize image (optional)
-
-Configure (KNX) IP interface
-
-Restart EIBD services
-
-Check KNX connectivity
-
-Setup of KNX/Visu plugins
-
-Setup of Smartvisu
-
-Basic understanding of important folders and their structure
-
-Setup of one new “Item” for test
-
-Restart smarthome.py
-
-Creation of Visu html Folder
-
-Change Smartvisu config to new project folder
-
-Start your Project visu the first time
-
-Creation/Modification of your first Main Page
-
-Creation/Modification of your first Rooms Page
-
-Entering your first Item
-
-Final Milestone “press the living Room Spot”
-
-Final Cleanup
-
-Your next steps
-
-My next steps
-
-Traps to avoid
-
-Change Keyboard console to “DE”
-
-In case not connected to the Internet when using the Raspberry
-
-Entering smarthome.local does not work on your machine
-
-Smartvisu Pages do not refresh
-
-Good to know
-
-Reboot / Shutdown
-
-The important Directories
-
-Backup
-
-Debugging SmartVisu
-
-Debugging SmartHome
-
+[Good to know](https://github.com/mknx/smarthome/wiki/Installation-and-configuration-on-Raspberry-PI-(english)#good-to-know)
 
 ## Pre-requisites
 * Basic Linux knowlegde
@@ -524,4 +451,3 @@ The console output should look something like this:
 **Debugging SmartHome**
 
 \<Don’t know yet how to debug the web pages yet. I was told to use a JS Debugger like firebug so this will be on my to do lis\t>
-
