@@ -93,6 +93,9 @@ Put your SD Card into your Win Computer and start WinDiskImager. Select your dow
 
 ![WinDiskImager](http://mknx.github.io/smarthome/img/WinDiskImager.png)
 
+**Disk Image with MAC**
+http://seeholzer.net/raspberry-pi-via-mac-os-x-aufsetzen/
+
 **Reboot for first time**
 
 Be sure you’re connected to the Internet with the Raspberry the first time you boot the new loaded image.  
