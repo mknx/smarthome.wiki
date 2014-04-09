@@ -133,7 +133,7 @@ If you’re using an KNX/IP interface than change the following parameters:
 
 * EIB_ARGS="--daemon --Server --Tunnelling --Discovery --GroupCache --listen-tcp"
 * #EIB_ADDR="0.0.0"
-* EIB_IF="ipt:192.168.0.111"  **(use the IP address of your system of course)**
+* EIB_IF="ipt:192.168.0.111"  **(use the IP address of your system of course - means e.g. KNX Gateway)**
 * EIB_UID="1000"
 
 Save the file
