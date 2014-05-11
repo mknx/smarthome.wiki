@@ -362,6 +362,10 @@ In case you’re using a German USB Keyboard attached to your raspberry and you 
 Probably a package is missing so haven’t found out yet. The command 
 **sudo dpkg-reconfigure keyboard-configuration** does not work. Anyway via PuTTY I do have my german layout so not that important anymore.
 
+* sudo apt-get update
+* sudo apt-get install apt-utils
+* sudo apt-get install keyboard-configuration
+
 **In case not connected to the Internet when using the Raspberry**
 
 You may wonder. But I’ve decided to run the Raspberry and my KNX components for testing on a dedicated “offline Wifi Router”. I realized that in such circumstances the network clock update is not working! All the time you boot you end up having a 1970 start date! As the Raspberry does not have an RTC onboard there is no direct way out of this. Options:
