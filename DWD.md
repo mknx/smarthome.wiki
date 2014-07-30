@@ -307,7 +307,7 @@ for date in uvi:
 #
 # logics/wetter_warnungen.py
 #
-mport dateutil.relativedelta
+import dateutil.relativedelta
 warnings = sh.dwd.warnings('MS', 'WUEX')
 sh.dwd.ftp_quit()
 
