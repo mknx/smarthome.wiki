@@ -8,20 +8,20 @@ Die Werte für die Orte und Bereiche heraussuchen geht wie folgt:
 Mit dem Account von DWD auf ftp://ftp-outgoing2.dwd.de anmelden.
 
 **Aktuelle Werte:**
-Nach /gds/specials/observations/tables/germany/ wechseln und eine Datei öffnen. In der Datei steht in der ersten Spalte die vorhandenen Stationen, hier die gewünschte aussuchen und unten bei "current = sh.dwd.current('Würzburg')" das "Würzburg" damit ersetzen.
+Nach /gds/specials/observations/tables/germany/ wechseln und eine Datei öffnen. In der Datei steht in der ersten Spalte die vorhandenen Stationen, hier die gewünschte aussuchen und unten in der Datei wetter.py bei "current = sh.dwd.current('Würzburg')" das "Würzburg" damit ersetzen.
 
 **Vorhersagen:**
 Nach /gds/specials/forecasts/tables/germany/ wechseln und die passende Datei für sich aussuchen.
 Datei öffnen und in der ersten Spalte den gewünschten Ort aussuchen.
-Unten bei "forecast = sh.dwd.forecast('Mitte', 'Würzburg')" das "Mitte" durch den Teil des Dateinamen ersetzen den man gewählt hat (z.B. aus "Daten_Nordost_nacht" den Namen zwischen den Unterstrichen auswählen also "Nordost") und "Würzburg" durch den gewählten Ort ersetzen.
+In der Datei wetter.py unten bei "forecast = sh.dwd.forecast('Mitte', 'Würzburg')" das "Mitte" durch den Teil des Dateinamen ersetzen den man gewählt hat (z.B. aus "Daten_Nordost_nacht" den Namen zwischen den Unterstrichen auswählen also "Nordost") und "Würzburg" durch den gewählten Ort ersetzen.
 
 **Warnungen:**
-Nach /gds/specials/warnings/FG/ wechseln und die Datei u_vindex12.xml öffnen, hier im XLM den gewünschten Ort aussuchen und unten bei "uvi = sh.dwd.uvi(u'Würzburg')" das "Würzburg" damit ersetzen.
+Nach /gds/specials/warnings/FG/ wechseln und die Datei u_vindex12.xml öffnen, hier im XLM den gewünschten Ort aussuchen und unten in der Datei wetter.py bei "uvi = sh.dwd.uvi('Würzburg')" das "Würzburg" damit ersetzen.
 
 **Pollenvorhersage:**
-In der Datei s_b31fg.xml unter /gds/specials/warnings/FG/ öffnen und den Namen seiner Region eintragen in "pollen = sh.dwd.pollen('Mainfranken')".
+In der Datei s_b31fg.xml unter /gds/specials/warnings/FG/ öffnen und den Namen seiner Region eintragen in der Datei wetter.py bei "pollen = sh.dwd.pollen('Mainfranken')".
 
-
+### Warnung:
 Eine Warnung vorweg: das ist mit Abstand das kompliziertete Plugin bzw. liefert es sehr viele Information die man verarbeiten kann/muss.
 Deswegen ist die item conf und die entsprechenden Logiken dafür etwas länger...
 
