@@ -1,17 +1,26 @@
 This logic uses the DWD plugin to receive weather warnings and forecast from Deutscher Wetterdienst (DWD).
 Therefore I'm not going to translate the item and variable names and describe the logic in german.
 
-**Vorarbeiten:**
+### Vorarbeiten:
+
+Die Werte für die Orte und Bereiche heraussuchen geht wie folgt:
 
 Mit dem Account von DWD auf ftp://ftp-outgoing2.dwd.de anmelden.
 
-Dann nach /gds/specials/observations/tables/germany/ wechseln und eine Datei öffnen. In der Datei steht in der ersten Spalte die vorhandenen Stationen, hier die gewünschte aussuchen und unten bei "current = sh.dwd.current('Würzburg')" das "Würzburg" damit ersetzen.
+**Aktuelle Werte:**
+Nach /gds/specials/observations/tables/germany/ wechseln und eine Datei öffnen. In der Datei steht in der ersten Spalte die vorhandenen Stationen, hier die gewünschte aussuchen und unten bei "current = sh.dwd.current('Würzburg')" das "Würzburg" damit ersetzen.
 
-Jetzt nach /gds/specials/forecasts/tables/germany/ wechseln und die passende Datei für sich aussuchen.
+**Vorhersagen:**
+Nach /gds/specials/forecasts/tables/germany/ wechseln und die passende Datei für sich aussuchen.
 Datei öffnen und in der ersten Spalte den gewünschten Ort aussuchen.
 Unten bei "forecast = sh.dwd.forecast('Mitte', 'Würzburg')" das "Mitte" durch den Teil des Dateinamen ersetzen den man gewählt hat (z.B. aus "Daten_Nordost_nacht" den Namen zwischen den Unterstrichen auswählen also "Nordost") und "Würzburg" durch den gewählten Ort ersetzen.
 
-Jetzt nach /gds/specials/warnings/FG/ wechseln und die Datei u_vindex12.xml öffnen, hier im XLM den gewünschten Ort aussuchen und unten bei "uvi = sh.dwd.uvi(u'Würzburg')" das "Würzburg" damit ersetzen.
+**Warnungen:**
+Nach /gds/specials/warnings/FG/ wechseln und die Datei u_vindex12.xml öffnen, hier im XLM den gewünschten Ort aussuchen und unten bei "uvi = sh.dwd.uvi(u'Würzburg')" das "Würzburg" damit ersetzen.
+
+**Pollenvorhersage:**
+In der Datei s_b31fg.xml unter /gds/specials/warnings/FG/ öffnen und den Namen seiner Region eintragen in "pollen = sh.dwd.pollen('Mainfranken')".
+
 
 Eine Warnung vorweg: das ist mit Abstand das kompliziertete Plugin bzw. liefert es sehr viele Information die man verarbeiten kann/muss.
 Deswegen ist die item conf und die entsprechenden Logiken dafür etwas länger...
@@ -87,6 +96,12 @@ Deswegen ist die item conf und die entsprechenden Logiken dafür etwas länger..
                     type = str
             [[[[uv]]]]
                 type = num
+            [[[[pollen]]]]
+                name = Pollenvorhersage
+                [[[[[graeser]]]]]
+                type = num
+                [[[[[roggen]]]]]
+                type = num
         [[[d1]]]
             name = Morgen
             [[[[frueh]]]]
@@ -105,6 +120,12 @@ Deswegen ist die item conf und die entsprechenden Logiken dafür etwas länger..
                     type = str
             [[[[uv]]]]
                 type = num
+            [[[[pollen]]]]
+                name = Pollenvorhersage
+                [[[[[graeser]]]]]
+                type = num
+                [[[[[roggen]]]]]
+                type = num
         [[[d2]]]
             name = Übermorgen
             [[[[frueh]]]]
@@ -122,6 +143,12 @@ Deswegen ist die item conf und die entsprechenden Logiken dafür etwas länger..
                 [[[[[wind]]]]]
                     type = str
             [[[[uv]]]]
+                type = num
+            [[[[pollen]]]]
+                name = Pollenvorhersage
+                [[[[[graeser]]]]]
+                type = num
+                [[[[[roggen]]]]]
                 type = num
         [[[d3]]]
             name = In drei Tagen
@@ -228,6 +255,7 @@ images = {
 current = sh.dwd.current(u'Würzburg')
 forecast = sh.dwd.forecast('Mitte', u'Würzburg')
 uvi = sh.dwd.uvi(u'Würzburg')
+pollen = sh.dwd.pollen('Mainfranken')
 sh.dwd.ftp_quit()
 
 # Datum für die einzelne Tage berechnen
@@ -307,6 +335,16 @@ for date in uvi:
     if date.date() in items:
         base = items[date.date()]
         base.uv(uvi[date])
+
+# Pollen
+#logger.info('Pollen:{0}'.format(pollen))
+#poltypes = {'Birke', 'Beifuss', 'Esche', 'Roggen', 'Ambrosia', 'Hasel', 'Erle', 'Graeser'}
+for date in pollen:
+    if date.date() in items:
+        base = items[date.date()]
+        base.pollen.roggen(pollen[date]['Roggen'])
+        base.pollen.graeser(pollen[date]['Graeser'])
+
 </pre>
 
 
