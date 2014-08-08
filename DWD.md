@@ -1,6 +1,18 @@
 This logic uses the DWD plugin to receive weather warnings and forecast from Deutscher Wetterdienst (DWD).
 Therefore I'm not going to translate the item and variable names and describe the logic in german.
 
+**Vorarbeiten:**
+
+Mit dem Account von DWD auf ftp://ftp-outgoing2.dwd.de anmelden.
+
+Dann nach /gds/specials/observations/tables/germany/ wechseln und eine Datei öffnen. In der Datei steht in der ersten Spalte die vorhandenen Stationen, hier die gewünschte aussuchen und unten bei "current = sh.dwd.current('Würzburg')" das "Würzburg" damit ersetzen.
+
+Jetzt nach /gds/specials/forecasts/tables/germany/ wechseln und die passende Datei für sich aussuchen.
+Datei öffnen und in der ersten Spalte den gewünschten Ort aussuchen.
+Unten bei "forecast = sh.dwd.forecast('Mitte', 'Würzburg')" das "Mitte" durch den Teil des Dateinamen ersetzen den man gewählt hat (z.B. aus "Daten_Nordost_nacht" den Namen zwischen den Unterstrichen auswählen also "Nordost") und "Würzburg" durch den gewählten Ort ersetzen.
+
+Jetzt nach /gds/specials/warnings/FG/ wechseln und die Datei u_vindex12.xml öffnen, hier im XLM den gewünschten Ort aussuchen und unten bei "uvi = sh.dwd.uvi(u'Würzburg')" das "Würzburg" damit ersetzen.
+
 Eine Warnung vorweg: das ist mit Abstand das kompliziertete Plugin bzw. liefert es sehr viele Information die man verarbeiten kann/muss.
 Deswegen ist die item conf und die entsprechenden Logiken dafür etwas länger...
 
@@ -177,9 +189,9 @@ import dateutil.relativedelta
 # icon mapping für die Visu
 images = {
     'bedeckt': '26.png',
-    u'bewölkt': '26.png',
+    'bewölkt': '26.png',
     'Dunst oder flacher Nebel': '.png',
-    u'gering bewölkt': '.png',
+    'gering bewölkt': '.png',
     'Gewitter': '.png',
     'Glatteisbildung': '.png',
     'Graupelschauer': '.png',
@@ -187,15 +199,15 @@ images = {
     'heiter': '30.png',
     'in Wolken': '.png',
     'kein signifikantes Wetter': '.png',
-    u'kräftiger Graupelschauer': '.png',
-    u'kräftiger Hagelschauer': '.png',
-    u'kräftiger Regen': '12.png',
-    u'kräftiger Regenschauer': '12.png',
-    u'kräftiger Schneefall': '.png',
-    u'kräftiger Schneeregen': '.png',
-    u'kräftiger Schneeregenschauer': '.png',
-    u'kräftiger Schneeschauer': '.png',
-    u'leicht bewölkt': '.png',
+    'kräftiger Graupelschauer': '.png',
+    'kräftiger Hagelschauer': '.png',
+    'kräftiger Regen': '12.png',
+    'kräftiger Regenschauer': '12.png',
+    'kräftiger Schneefall': '.png',
+    'kräftiger Schneeregen': '.png',
+    'kräftiger Schneeregenschauer': '.png',
+    'kräftiger Schneeschauer': '.png',
+    'leicht bewölkt': '.png',
     'leichter Regen': '11.png',
     'leichter Schneefall': '.png',
     'leichter Schneeregen': '.png',
@@ -265,16 +277,16 @@ vorhersage = []
 day = ''
 
 def forecaststring(day, forecast, images):
-    fc = u''
+    fc = ''
     for date in sorted(forecast):
         if date.strftime("%Y%m%d") == day:
             if forecast[date][0] != '':
-                fc += u'&lt;img src="/img/weather/{1}"&gt; {0} °C '.format(forecast[date][0], images[forecast[date][1]])
+                fc += '&lt;img src="/img/weather/{1}"&gt; {0} °C '.format(forecast[date][0], images[forecast[date][1]])
     return fc
 
 # Zusammenfassung für die Startseite
-sh.heute.wetter(forecaststring(sh.heute.datum(), forecast, images))
-sh.morgen.wetter(forecaststring(sh.morgen.datum(), forecast, images))
+sh.wetter.vorhersage.d0(forecaststring(sh.wetter.vorhersage.d0, forecast, images))
+sh.wetter.vorhersage.d1(forecaststring(sh.wetter.vorhersage.d1, forecast, images))
 
 # Ausführlich für die Wetterseite
 for date in sorted(forecast):
@@ -326,7 +338,7 @@ warnungen = []
 for warning in warnings:
     if warning['kind'] in types:
         types[warning['kind']]['flag'] = True
-    warnungen.append(u'&lt;li&gt;&lt;p style="font-weight:bold;"&gt;{2}&lt;/p&gt;&lt;p&gt;{3}&lt;/p&gt;&lt;p class="ui-li-aside"&gt;{0:%a %H:%M}&lt;br /&gt;{1:%a %H:%M}&lt;/p&gt;&lt;/li&gt;'.format(warning['start'], warning['end'], warning['kind'], warning['desc']))
+    warnungen.append('&lt;li&gt;&lt;p style="font-weight:bold;"&gt;{2}&lt;/p&gt;&lt;p&gt;{3}&lt;/p&gt;&lt;p class="ui-li-aside"&gt;{0:%a %H:%M}&lt;br /&gt;{1:%a %H:%M}&lt;/p&gt;&lt;/li&gt;'.format(warning['start'], warning['end'], warning['kind'], warning['desc']))
 sh.wetter.warnungen(warnungen)
 for typ in types:
     types[typ]['item'](types[typ]['flag'])
