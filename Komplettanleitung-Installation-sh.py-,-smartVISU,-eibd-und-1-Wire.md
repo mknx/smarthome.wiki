@@ -2,7 +2,7 @@
 ##Ziel dieses Handbuchs
 Diese Anleitung beschreibt ein komplettes Installieren von Smarthome.py inklusive eibd, 1-Wire und SmartVISU. Getestet wurde unter Debian 7.3 64bit und Ubuntu 13.10 64bit. 
 ##Installieren des Betriebsystemes
-Die genaue Step-by-Step Installation des Betriebsystemes wird hier nicht Beschrieben, das hier ist der falsche Ort dafür. Jedoch werden als Referenz die Paketauswahlen während der Installation hier beschrieben.
+Die genaue Step-by-Step Installation des Betriebsystemes wird hier nicht beschrieben, das hier ist der falsche Ort dafür. Jedoch werden als Referenz die Paketauswahlen während der Installation hier beschrieben.
 ### Debian
 Unter Debian folgende Pakete während der Installation auswählen
 * Web Server
@@ -16,10 +16,10 @@ Unter Ubuntu folgende Pakete während der Installation auswählen:
 * Open SSH Server (wird für SSH z.B. via PuTTY benötigt)
 
 ## Netzwerk Konfiguration
-Es würde den Rahmen dieses Dokumentes sprengen jede mögliche Netzwerkkonfiguration hier zu erklären. Am besten während dem Installieren des Linux OS schon die richtigen Einstellungen vornehmen (DHCP, statische IP, ...).
+Es würde den Rahmen dieses Dokumentes sprengen, jede mögliche Netzwerkkonfiguration hier zu erklären. Am besten während dem Installieren des Linux OS schon die richtigen Einstellungen vornehmen (DHCP, statische IP, ...).
 Als Referenz sei jedoch [auf diese Seite verwiesen](https://wiki.debian.org/NetworkConfiguration)
 ## Schreibfehler, Grammatikfehler oder "schlechtes Deutsch"
-Da Deutsch für mich eine Fremdsprache ist bin ich dankbar für jede Korrektur. Auch sonstige Anregungen oder Hinweise auf Fehler sind erwünscht. Gerne auch hier das Wiki direkt verbessern. Ich werde diese Anleitung nach und nach anpassen. 
+Da Deutsch für mich eine Fremdsprache ist, bin ich dankbar für jede Korrektur. Auch sonstige Anregungen oder Hinweise auf Fehler sind erwünscht. Gerne auch hier das Wiki direkt verbessern. Ich werde diese Anleitung nach und nach anpassen. 
 
 #Einloggen und los geht's
 Am besten sich mit einem SSH Client auf dem SmartHome Server einzuloggen und die folgenden Befehle per copy & paste einzuspielen.
@@ -29,7 +29,7 @@ Unter Windows empfehle ich Putty als SSH Client, [download hier](http://the.eart
 Natürlich `<ip_des_servers>` ersetzen durch die IP Adresse oder den DNS Namen deines Servers.
 Da diese Anleitung für Debian und Ubuntu funktionieren soll, und diese Anleitung so einfach wie möglich bleiben soll, werden wir auf `sudo` verzichten und unter root arbeiten. Unter Debian müssten wir `sudo` ansonsten noch installieren und parametrieren.
 ##Ubuntu
-Einfach den User benutzen den ihr während der Linux Installation angelegt habt. 
+Einfach den User benutzen, den ihr während der Linux Installation angelegt habt. 
 ###Alternative 1 
 Ein Password für root setzen mit
 ```bash
@@ -55,9 +55,9 @@ apt-get -y install openssh-server apache2 php5 php5-json openntpd python3 python
 easy_install3 pip
 pip install ephem
 ```
-Solltest du mir einer älteren Distribution arbeiten bekommst du wahrscheinlich eine Fehlermeldung dass das Paket php5-json nicht existiert. Das benötigte Paket ist dann aber mit grösster Wahrscheinlichkeit sowieso bereits vorhanden. In dem Fall einfach bei der ersten Zeile php5-json weglassen und ignorieren.
+Solltest du mit einer älteren Distribution arbeiten, bekommst du wahrscheinlich eine Fehlermeldung, dass das Paket php5-json nicht existiert. Das benötigte Paket ist dann aber mit größter Wahrscheinlichkeit sowieso bereits vorhanden. In dem Fall einfach bei der ersten Zeile php5-json weglassen und ignorieren.
 pip ist der Python Package Manager,
-ephem ist für Astronomie Berechnung via Python
+ephem ist für Astronomie-Berechnung via Python
 
 Benutzer für smarthome anlegen und ihn in die www-data und sudo Gruppen hinzufügen. Bei dem `adduser` Kommando ein Passwort eingeben. Alle anderen Fragen einfach mit <enter> bestätigen.
 ```
@@ -70,17 +70,17 @@ cd /usr/local
 git clone git://github.com/mknx/smarthome.git
 chown -R smarthome:smarthome /usr/local/smarthome
 ```
-Zu smarthome Benutzer wechseln und smarthome.py configurieren
+Zu smarthome Benutzer wechseln und smarthome.py konfigurieren
 ```
 su smarthome
 cd /usr/local/smarthome/etc
 touch logic.conf
 ```
-Folgende Kommandos immer von der "cat" Zeile an bis zur Zeile unter "EOL" auswählen und an einem Stück in's ssh pasten.
+Folgende Kommandos immer von der "cat" Zeile an bis zur Zeile unter "EOL" auswählen und an einem Stück ins ssh pasten.
 Alternativ die Dateien mit "nano" oder sonst einem Editor erstellen.
-Die smarthome.conf ist natürlich anzupassen. Diese lat / lon Werte werden gebraucht um unter anderem Sonnenaufgang / -untergang zu berechnen [Koordinaten ermitteln](http://www.mapcoordinates.net/en)
-Der [knx] Teil kann weggelassen werden falls kein KNX / EIB benutzt wird.  
-Der [ow] Teil kann weggelassen werden falls kein 1-Wire benutzt wird.
+Die smarthome.conf ist natürlich anzupassen. Diese lat / lon Werte werden gebraucht, um unter anderem Sonnenaufgang / -untergang zu berechnen [Koordinaten ermitteln](http://www.mapcoordinates.net/en)
+Der [knx] Teil kann weggelassen werden, falls kein KNX / EIB benutzt wird.
+Der [ow] Teil kann weggelassen werden, falls kein 1-Wire benutzt wird.
 ```
 cat >smarthome.conf <<EOL
 # smarthome.conf
@@ -215,8 +215,8 @@ insserv smarthome
 ```
 #SmartVISU installieren
 
-SmartVISU web Dateien installieren. Beim erstellen dieser Anleitung war SmartVISU 2.7b gerade aktuell.
-Vor dem installieren [auf der Projektseite](http://code.google.com/p/smartvisu/downloads/list) nachschauen und den Pfad gegebenfalls anpassen.
+SmartVISU web Dateien installieren. Beim Erstellen dieser Anleitung war SmartVISU 2.7b gerade aktuell.
+Vor dem Installieren [auf der Projektseite](http://code.google.com/p/smartvisu/downloads/list) nachschauen und den Pfad gegebenfalls anpassen.
 
 ```
 cd /var/www
@@ -234,25 +234,25 @@ Dann smarthome starten mit
 ```
 /etc/init.d/smarthome start
 ```
-Im Log schauen ob keine Fehlermeldung beim starten geschrieben wurde.
-Die einzige die erscheinen darf ist ein Verbindungsproblem mit eibd und / oder onewire falls du die aktiviert hast da wir beide noch nicht installiert haben.
+Im Log schauen, ob keine Fehlermeldung beim Starten geschrieben wurde.
+Die einzige, die erscheinen darf, ist ein Verbindungsproblem mit eibd und / oder onewire, falls du die aktiviert hast, da wir beide noch nicht installiert haben.
 ```
 tail /usr/local/smarthome/var/log/smarthome.log
 ```
-Dann versuchen mit einem Browser von einem anderen Rechner aus aus auf SmartVISU zuzugreifen.
+Dann versuchen, mit einem Browser von einem anderen Rechner aus auf SmartVISU zuzugreifen.
 <ip-des-servers> natürlich mit der IP oder dem Name deines SmartVISU Servers ersetzen: `http://<ip-des-servers>/smartVISU`
 Bei "Checking your configuration" sollte alles mit einem grünen Häckchen versehen sein.
-Jetzt auf den "Config" Knopf drücken. Damit müsstest du in das SmartVISU Interface gelangen, direkt auf die Config Seite. 
+Jetzt auf den "Config" Knopf drücken. Damit müsstest du in das SmartVISU Interface gelangen, direkt auf die Config Seite.
 Bei I/O Connection "Smarthome.py" auswählen. ACHTUNG: Bei Adresse (URL / IP) die Interface Adresse des Servers eingeben oder den DNS Namen.
-Hier NICHT localhost oder 127.0.0.1 eingeben, denn diese Adresse wird vom Client Browser benutzt (Javascripts). Somit muss die Verbindung nicht nur vom SmartVISU Server funktionieren sondern auch von all deinen Geräten von denen aus du SmartVISU benutzen willst.
-Wenn du mit dem Autogenerator arbeiten willst dann stelle noch im Tab "Interfaces" die Auswahl "Pages" auf "Smarthome".
+Hier NICHT localhost oder 127.0.0.1 eingeben, denn diese Adresse wird vom Client Browser benutzt (Javascripts). Somit muss die Verbindung nicht nur vom SmartVISU Server funktionieren, sondern auch von all deinen Geräten, von denen aus du SmartVISU benutzen willst.
+Wenn du mit dem Autogenerator arbeiten willst, dann stelle noch im Tab "Interfaces" die Auswahl "Pages" auf "Smarthome".
 Dann ganz unten auf "Save" drücken.  
 
-Das Anlegen der Items und der Webseiten wird hier nicht beschrieben, das würde dann doch den Rahmen ein bischen sprengen :-)
+Das Anlegen der Items und der Webseiten wird hier nicht beschrieben, das würde dann doch den Rahmen ein bisschen sprengen :-)
 
 #eibd installieren
 
-Soll kein KNX / EIB benutzt werden kann dieser Abschnitt natürlich weggelassen werden.
+Soll kein KNX / EIB benutzt werden, kann dieser Abschnitt natürlich weggelassen werden.
 Das Repository für die KNX Pakete hinzufügen. Dafür die sources.list Datei editieren
 ```
 nano /etc/apt/sources.list
@@ -384,7 +384,7 @@ Daemon starten
 /etc/init.d/eibd start
 ```
 #Installation 1-Wire
-1-Wire Pakete installieren. Damit diese von smarthome.py erkannt werden müsst ihr natürlich in der plugin.conf den Paragraphen für [ow] eingefügt haben (siehe weiter oben in dieser Anleitung)
+1-Wire Pakete installieren. Damit diese von smarthome.py erkannt werden, müsst ihr natürlich in der plugin.conf den Paragraphen für [ow] eingefügt haben (siehe weiter oben in dieser Anleitung)
 ```
 apt-get -y install owhttpd owserver
 ```
@@ -398,12 +398,12 @@ Smarthome.py neustarten
 /etc/init.d/smarthome restart
 ```
 #Samba einrichten
-Es macht Sinn SAMBA richtig einzurichten damit man von seinem Rechner auf die Configuration des Smarthome / SmartVISU zugreifen kann.
+Es macht Sinn, SAMBA richtig einzurichten, damit man von seinem Rechner auf die Configuration des Smarthome / SmartVISU zugreifen kann.
 Als root die smb.conf editieren
 ```
 nano /etc/samba/smb.conf
 ```
-In der Sektion [global] "workgroup" und "server string" nach belieben anpassen. Dann am Ende der Datei folgendes einfügen:
+In der Sektion [global] "workgroup" und "server string" nach Belieben anpassen. Dann am Ende der Datei folgendes einfügen:
 ```
 [SmartHome.py]
     path = /usr/local/smarthome
