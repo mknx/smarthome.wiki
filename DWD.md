@@ -99,9 +99,9 @@ Deswegen ist die item conf und die entsprechenden Logiken dafür etwas länger..
             [[[[pollen]]]]
                 name = Pollenvorhersage
                 [[[[[graeser]]]]]
-                type = num
+                type = str
                 [[[[[roggen]]]]]
-                type = num
+                type = str
         [[[d1]]]
             name = Morgen
             [[[[frueh]]]]
@@ -123,9 +123,9 @@ Deswegen ist die item conf und die entsprechenden Logiken dafür etwas länger..
             [[[[pollen]]]]
                 name = Pollenvorhersage
                 [[[[[graeser]]]]]
-                type = num
+                type = str
                 [[[[[roggen]]]]]
-                type = num
+                type = str
         [[[d2]]]
             name = Übermorgen
             [[[[frueh]]]]
@@ -147,9 +147,9 @@ Deswegen ist die item conf und die entsprechenden Logiken dafür etwas länger..
             [[[[pollen]]]]
                 name = Pollenvorhersage
                 [[[[[graeser]]]]]
-                type = num
+                type = str
                 [[[[[roggen]]]]]
-                type = num
+                type = str
         [[[d3]]]
             name = In drei Tagen
             [[[[frueh]]]]
@@ -342,8 +342,8 @@ for date in uvi:
 for date in pollen:
     if date.date() in items:
         base = items[date.date()]
-        base.pollen.roggen(pollen[date]['Roggen'])
-        base.pollen.graeser(pollen[date]['Graeser'])
+        base.pollen.roggen(pollen[date].get('Roggen'))
+        base.pollen.graeser(pollen[date].get('Graeser'))
 
 </pre>
 
