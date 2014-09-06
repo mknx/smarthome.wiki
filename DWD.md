@@ -21,6 +21,11 @@ Nach /gds/specials/warnings/FG/ wechseln und die Datei u_vindex12.xml öffnen, h
 **Pollenvorhersage:**
 In der Datei s_b31fg.xml unter /gds/specials/warnings/FG/ öffnen und den Namen seiner Region eintragen in der Datei wetter.py bei "pollen = sh.dwd.pollen('Mainfranken')".
 
+**Unwetter-Warnungen:**
+Die Excel Tabelle unter gds/specials/warnings/legend_warnings.xls öffnen und den Reiter Regionen auswählen.
+Dort in Spalte "Kreis- / Stadt-Name" seine/n Stadt/Kreis suchen.
+In der Datei logics/wetter_warnungen.py die Zeile "warnings = sh.dwd.warnings('MS', 'WUEX')" den Wert 'MS' aus der Spalte "RZ" und 'WUEX' mit dem Wert aus Spalte "DWD-Kennung" + "X" ersetzen (aus WUE wird WUEX).
+
 ### Warnung:
 Eine Warnung vorweg: das ist mit Abstand das kompliziertete Plugin bzw. liefert es sehr viele Information die man verarbeiten kann/muss.
 Deswegen ist die item conf und die entsprechenden Logiken dafür etwas länger...
