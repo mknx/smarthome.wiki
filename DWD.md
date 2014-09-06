@@ -15,7 +15,7 @@ Nach /gds/specials/forecasts/tables/germany/ wechseln und die passende Datei fü
 Datei öffnen und in der ersten Spalte den gewünschten Ort aussuchen.
 In der Datei wetter.py unten bei "forecast = sh.dwd.forecast('Mitte', 'Würzburg')" das "Mitte" durch den Teil des Dateinamen ersetzen den man gewählt hat (z.B. aus "Daten_Nordost_nacht" den Namen zwischen den Unterstrichen auswählen also "Nordost") und "Würzburg" durch den gewählten Ort ersetzen.
 
-**Warnungen:**
+**UV-Index:**
 Nach /gds/specials/warnings/FG/ wechseln und die Datei u_vindex12.xml öffnen, hier im XLM den gewünschten Ort aussuchen und unten in der Datei wetter.py bei "uvi = sh.dwd.uvi('Würzburg')" das "Würzburg" damit ersetzen.
 
 **Pollenvorhersage:**
