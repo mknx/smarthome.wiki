@@ -2,14 +2,14 @@
 
 ==Umfang <nowiki>smarthome.py</nowiki>==
 
-Auf Basis des <nowiki>Raspberry.pi</nowiki> bietet das hier besprochenenn Image <nowiki>smarthome.py</nowiki> ein Framework zur Hausautomation. Dieses bietet von Haus aus die Möglichkeit verschiedene Logiken zu realisieren. Zusätzlich ist es mittels Plugins möglich, weitere Funktionen hinzuzufügen.
+Auf Basis des <nowiki>Raspberry.pi</nowiki> bietet das hier besprochene Image <nowiki>smarthome.py</nowiki> ein Framework zur Hausautomation. Dieses bietet von Haus aus die Möglichkeit verschiedene Logiken zu realisieren. Zusätzlich ist es mittels Plugins möglich, weitere Funktionen hinzuzufügen.
 
-Eine detaillierte Aufstellung der vorhandenen plugins findet sich auf [http://mknx.github.io/smarthome/plugins/ http://mknx.github.io/smarthome/plugins/].
+Eine detaillierte Aufstellung der vorhandenen Plugins findet sich auf [http://mknx.github.io/smarthome/plugins/ http://mknx.github.io/smarthome/plugins/].
 Im Text werden hauptsächlich folgende Plugins eingesetzt:
 
 * Das Plugin [http://mknx.github.io/smarthome/plugins/knx/ KNX], welches die Interaktion mit dem KNX Bus mit Hilfe des '''eibd''' ermöglicht, welcher im Folgenden noch näher beschrieben wird. 
-* Das Plugin [http://mknx.github.io/smarthome/plugins/visu/ Visu], welches die smartvisu [https://code.google.com/p/smartvisu/ https://code.google.com/p/smartvisu/] für eine Visualisierung mit einbindet.
-* Zusätzlich das Plugin [http://mknx.github.io/smarthome/plugins/onewire/ 1-Wire], welches den Zufriff auf den 1-wire Bus ermöglicht. Damit lassen sich kostengünstige Sensoren nutzen.
+* Das Plugin [http://mknx.github.io/smarthome/plugins/visu/ Visu], welches die Smartvisu [https://code.google.com/p/smartvisu/ https://code.google.com/p/smartvisu/] für eine Visualisierung mit einbindet.
+* Zusätzlich das Plugin [http://mknx.github.io/smarthome/plugins/onewire/ 1-Wire], welches den Zugriff auf den 1-wire Bus ermöglicht. Damit lassen sich kostengünstige Sensoren nutzen.
 
 
 
@@ -43,19 +43,19 @@ Für das aktuelle Image hat folgende HW Voraussetzung
 
 ==Zusammenbau==
 
-Die Komponenten kommen einzeln,s ind aber Prinzipiell relativ leicht zusammenzubauen.
+Die Komponenten kommen einzeln, sind aber Prinzipiell relativ leicht zusammenzubauen.
 
 Bei der ROT –extension ist es etwas Gefummel, da auf der Platine zu wenig Patz ist. Siehe <nowiki>http://busware.de/tiki-index.php?page=ROT_Installation</nowiki> für Details und Einbauanleitung.
 
-Die nächste Fummelei für die ROT Extension kommt beim Gehäuse, denn das Standardgehäuse, welches ich bestellt hat, sieht die ROT Extension bzw. genauer gesagt die Ports nicht <nowiki>vor.al</nowiki>so muss es „erweitert“ werden. Dazu muss für den KNX-anschluss sowie für den RJ-11 Anschluss des 1-wire eine Aussparung geschaffen werden. Die genaue vorgehensweise hängt vom Gehäuse ab, ich hab es mit meinem elektrischen Schleifbock gemacht, war kein Hexenwerk.
+Die nächste Fummelei für die ROT Extension kommt beim Gehäuse, denn das Standardgehäuse, welches ich bestellt hat, sieht die ROT Extension bzw. genauer gesagt die Ports nicht <nowiki>vor.al</nowiki>so muss es „erweitert“ werden. Dazu muss für den KNX-anschluss sowie für den RJ-11 Anschluss des 1-wire eine Aussparung geschaffen werden. Die genaue Vorgehensweise hängt vom Gehäuse ab, ich hab es mit meinem elektrischen Schleifbock gemacht, war kein Hexenwerk.
 
 ==Konnektivität zum KNX-Bus==
 
 In jedem Fall muss eine Konnektivität zum KNX hergestellt werden. Dazu gibt es verschiedene Optionen:
 
-# KNX IP Interface der bekannten Anbieter (Weinzierl, ABB, MDT…). Hierbei ist darauf zu achten, dass ältere Modelle nur eine gleichzeitiuge Verbindung erlauben, neuere bis zu 5. Das ist wichtig, da z.B. direkte IP-Kommunikation verschiedener Geräte nicht gleichzeitig möglich ist, diese kann aber über die Routerfunktion des Pi dennoch ermöglicht werden. Dazu gehen diese weiteren Geräte nicht direkt auf das Interface, sondern über EIBD und nutzen die Router-Funktion
+# KNX IP Interface der bekannten Anbieter (Weinzierl, ABB, MDT…). Hierbei ist darauf zu achten, dass ältere Modelle nur eine gleichzeitige Verbindung erlauben, neuere bis zu 5. Das ist wichtig, da z.B. direkte IP-Kommunikation verschiedener Geräte nicht gleichzeitig möglich ist, diese kann aber über die Routerfunktion des Pi dennoch ermöglicht werden. Dazu gehen diese weiteren Geräte nicht direkt auf das Interface, sondern über EIBD und nutzen die Router-Funktion
 # KNX IP Router der bekannten Anbieter. Wie oben, jedoch ohne die Einschränkungen gleichzeitiger Verbindungen.
-# Über ROT (RTC-OneWire-TPUART (EIB/KNX) extension for Raspberry Pi. Hiemit kann der PI direkt an den KNX-Bus angeschlossen werden und funktioniert ebenso als Router (mit etwas eingeschränkter Funktionalität ggü. o.a. Routern, siehe Serverdienste auf dem Raspberry.Pi  ). Dieses ermöglicht dafür aber eine direkte Anbindung an den Pro 1-Wire Bus. Zu beachten ist dabei, dass es sich hierbei um keine ofizielle Unterstützte Lösung handelt. Wer also auf Nummer sicher gehen will nimmt eine der anderen Lösungen. 
+# Über ROT (RTC-OneWire-TPUART (EIB/KNX) extension for Raspberry Pi. Hiemit kann der PI direkt an den KNX-Bus angeschlossen werden und funktioniert ebenso als Router (mit etwas eingeschränkter Funktionalität ggü. o.a. Routern, siehe Serverdienste auf dem Raspberry.Pi  ). Dieses ermöglicht dafür aber eine direkte Anbindung an den Pro 1-Wire Bus. Zu beachten ist dabei, dass es sich hierbei um keine offizielle Unterstützte Lösung handelt. Wer also auf Nummer sicher gehen will nimmt eine der anderen Lösungen. 
 # Eigenbau FT1.2 Adapter für Raspberry Pi [http://selfbus.myxwiki.org/xwiki/bin/view/Selfbus/FT12_Raspi http://selfbus.myxwiki.org/xwiki/bin/view/Selfbus/FT12_Raspi] . 
 # Vorhandene, oft genutzte Geräte mit etabliertem Zugang zum KNX:
 ## Homeserver:
@@ -70,11 +70,11 @@ In jedem Fall muss eine Konnektivität zum KNX hergestellt werden. Dazu gibt es 
 
 ==1-Wire Anbindung==
 
-Ist eine Einbindung von [http://knx-user-forum.de/lexikon/tag/1-wire/ 1-wire] Sensoren gewünscht, muss hierzu ebenso eine Verbindung aufbgebaut werden. Dies kann erfolgen entweder über 
+Ist eine Einbindung von [http://knx-user-forum.de/lexikon/tag/1-wire/ 1-wire] Sensoren gewünscht, muss hierzu ebenso eine Verbindung aufgebaut werden. Dies kann erfolgen entweder über 
 
 * die ROT-Extension für Rasperry Pi (siehe oben). Diese Extension erlaubt neben der direkten [http://knx-user-forum.de/lexikon/tag/KNX/ KNX]-Anbindung auch ine direktes anbinden an den Pro [http://knx-user-forum.de/lexikon/tag/1-Wire/ 1-Wire] Bus. 
 * [http://knx-user-forum.de/lexikon/tag/1-Wire/ 1-Wire] Busmaster / USB Hostadapter an der USB Schnittstelle des Raspberry Pi 
-* Das [http://knx-user-forum.de/lexikon/tag/Wiregate/ Wiregate], welches eine eigneständige [http://knx-user-forum.de/lexikon/tag/KNX/ KNX]-Anbindung mitbringt. Die Kommunikation mit dem hier angeführten Image erfolgt dann über [http://knx-user-forum.de/lexikon/tag/KNX/ KNX], oder direkter Zugriff auf owserver auf dem wiregate (Habe ich nicht austesten können, da ich kein wiregate zur Verfügung habe),
+* Das [http://knx-user-forum.de/lexikon/tag/Wiregate/ Wiregate], welches eine eigenständige [http://knx-user-forum.de/lexikon/tag/KNX/ KNX]-Anbindung mitbringt. Die Kommunikation mit dem hier angeführten Image erfolgt dann über [http://knx-user-forum.de/lexikon/tag/KNX/ KNX], oder direkter Zugriff auf owserver auf dem wiregate (Habe ich nicht austesten können, da ich kein wiregate zur Verfügung habe),
 
 ==Serverdienste auf dem Raspberry.Pi==
 
@@ -93,7 +93,7 @@ Für den Betrieb als KNXnet/IP Gateway muss man auf dem Raspberry Pi den '''eibd
 
 Eibd bietet über einen TCP/IP und/oder Unix Domain Sockets Zugriff auf den EIB-Bus mittels eines einfache Protokolls. 
 
-Zusätzlich kann eibd als limitierter EIBnet/IP Tunneling und/oder Routing Server dienen. Einschtänkung hierbei kann nur  eine KNX Adresse als Quelle des EIBnet/IP Clients benutzt werden. Diese Adresse wird zwischen mehreren möglichen Routing- oder Tunnelverbindungen geteilt. Zum EIBnet/IP client wir benutzt, zum EIB/KNX bus wird die Adresse des Interface Devices verwandt. eibd mapped diese beiden Adressen (ähnlich NAT for TCP/IP). 
+Zusätzlich kann eibd als limitierter EIBnet/IP Tunneling und/oder Routing Server dienen. Einschränkung hierbei kann nur eine KNX Adresse als Quelle des EIBnet/IP Clients benutzt werden. Diese Adresse wird zwischen mehreren möglichen Routing- oder Tunnelverbindungen geteilt. Zum EIBnet/IP client wir benutzt, zum EIB/KNX bus wird die Adresse des Interface Devices verwandt. eibd mapped diese beiden Adressen (ähnlich NAT for TCP/IP). 
 
 Weitere Dokumentation hier: [http://surfnet.dl.sourceforge.net/project/bcusdk/sdkdoc/sdkdoc-0.0.5.pdf http://surfnet.dl.sourceforge.net/project/bcusdk/sdkdoc/sdkdoc-0.0.5.pdf] 
 
@@ -109,7 +109,7 @@ Die nachfolgende Grafik fasst nochmal alles sehr schön in einem Überblick zusa
 
 ==Inbetriebnahme==
 
-* Aktuelles Image downloaden  unter 
+* Aktuelles Image downloaden unter 
 * <nowiki>http://sourceforge.net/projects/smarthome/files/</nowiki> <nowiki>http://github.com/mknx/smarthome/archive</nowiki>  (aktuell Release 0.9). (in meinem Fall auf den windows-PC).
 * Datei entpacken
 * Image auf die SDHC Krate schreiben (z.B. mit win32diskimager <nowiki>http://sourceforge.net/projects/win32diskimager</nowiki>
@@ -135,7 +135,7 @@ Folgende Directories sind von Bedeutung:
 
 Hier werden die defaulkt paramter der verwendeten Services gesetzt. Z.B. in der Datei eibd für den eibd-service.
 
-===/etc/init.1/===
+===/etc/init.d/===
 
 Hier sind die ausführbaren serviceaufrufe
 
@@ -153,7 +153,7 @@ Hier finden sich die log-files, wenn debug für <nowiki>smarthome.py</nowiki> ei
 
 ===/usr/smarthome/items===
 
-Mit den Dateien <nowiki>smartvisu.co</nowiki>nf und <nowiki>visu.co</nowiki>nf kommen standarmäßige Beispile für die Item-Definition. Diese müssen auf die eigenen Bedürfnisse angepasst werden. Der Name der Datei  ist zweitrangig,, ausschlaggebend ist die Endun mit*.conf, es werden alle Dateien berücksichtigt. Variablen und identifier dürfen nicht mehrfach vergeben werden, (auch nicht in unterschiedlichen Dateien)
+Mit den Dateien <nowiki>smartvisu.co</nowiki>nf und <nowiki>visu.co</nowiki>nf kommen standarmäßige Beispile für die Item-Definition. Diese müssen auf die eigenen Bedürfnisse angepasst werden. Der Name der Datei ist zweitrangig, ausschlaggebend ist die Endung mit *.conf, es werden alle Dateien berücksichtigt. Variablen und Identifier dürfen nicht mehrfach vergeben werden, auch nicht in unterschiedlichen Dateien.
 
 ===/usr/smarthome/logics===
 
@@ -161,21 +161,21 @@ In diesem Directory werden die Logiken abglegt
 
 ===/usr/smarthome/plugins===
 
-Sämliche verfügbaren plugins werden hier in einem eigenen directory abgelegt. Hier befinden sich gf. Auch speziele weitere tools für die jeweilige plugin
+Sämtlich verfügbare Plugins werden hier in einem eigenen Directory abgelegt. Hier befinden sich ggf. auch spezielle weitere Tools für das jeweilige Plugin
 
 ===/usr/smarthome/tools===
 
-Hier finden sich einige zusaätzliche tools. Aufruf mit python <nowiki>xxx.py</nowiki> z.B. „pyton <nowiki>owmonitor.py</nowiki>“ monitored den 1-wire-bus.
+Hier finden sich einige zusätzliche Tools. Aufruf mit Python <nowiki>xxx.py</nowiki> z.B. „python <nowiki>owmonitor.py</nowiki>“ monitored den 1-wire-bus.
 
 ===/var/www/smartvisu/pages/base/tpl===
 
-Source files für die Autogenerierung der smartvisu
+Source Files für die Autogenerierung der smartvisu
 
 
 
 =Konfiguration von <nowiki>smarthome.py</nowiki>=
 
-Die Konfiguration de Gesamtsystems umfasst mehrerer Komponenten
+Die Konfiguration des Gesamtsystems umfasst mehrerer Komponenten
 
 
 
@@ -243,9 +243,9 @@ Front view plug / Stecker von vorn
 
 3-yellow (+5V - 350mA fused) / 4-green (OW return) / 5-red (OW) / 6-black_or_white (GND)
 
-Für die Fehlersuche ist ein einfaches Multimeter ggf. hilfreich, um die Spannung bauf dem 1-wire zu messen  bzw. die ordentliche Verbindung des ROT. Nach ewiger Fehlersuche konnte ich so einen Verbindungsfehler des ROT finden: 
+Für die Fehlersuche ist ein einfaches Multimeter ggf. hilfreich, um die Spannung auf dem 1-wire zu messen  bzw. die ordentliche Verbindung des ROT. Nach ewiger Fehlersuche konnte ich so einen Verbindungsfehler des ROT finden: 
 
-'''Achtung: Bei dem ROT muss auf eine saubere Verbindung zum <nowiki>Raspberry.pi</nowiki> geachtet warden!! '''Dieser wird, wie in der Beschreibung ausgeführt, auf den PI gesteckt. Ich hatte das Problem, dass die Verbindung nicht stabil war (mittels Multimeter die Kontakte auf dem Pi und dem ROT durchmessen, hierbei war bei mir bei eingen Pins keine Verbindung; dadurch z.B. keine Stromversorgung des 1-wire. Abhilfe konnte nur durch sanftes Verbiegen der Pins erreicht werden.) '''Tip:''' Der Hersteller sagte mir auf Nachfrage, dass dies Prblem bei einer Charge bekannt sei und hat den ROT anstandslos ausgetauscht. Se
+'''Achtung: Bei dem ROT muss auf eine saubere Verbindung zum <nowiki>Raspberry.pi</nowiki> geachtet werden!! '''Dieser wird, wie in der Beschreibung ausgeführt, auf den PI gesteckt. Ich hatte das Problem, dass die Verbindung nicht stabil war (mittels Multimeter die Kontakte auf dem Pi und dem ROT durchmessen, hierbei war bei mir bei einigen Pins keine Verbindung; dadurch z.B. keine Stromversorgung des 1-wire. Abhilfe konnte nur durch sanftes Verbiegen der Pins erreicht werden.) '''Tip:''' Der Hersteller sagte mir auf Nachfrage, dass dieses Problem bei einer Charge bekannt sei und hat den ROT anstandslos ausgetauscht. Se
 
 ===Typen von Sensoren===
 
@@ -271,11 +271,11 @@ Nach Anschluß an den 1-wire –bus muss der Sensor noch dem System bekannt gema
 
 echo ds2482 0x18 &gt; /sys/bus/i2c/devices/i2c-1/new_device
 
-in der Konsole. Da ich be idem verwendeten Image hiermit problem hatte (''permission denied''), hat im Endeffekt dieser Befehl geholfen:
+in der Konsole. Da ich bei idem verwendeten Image hiermit Problem hatte (''permission denied''), hat im Endeffekt dieser Befehl geholfen:
 
 echo "echo ds2482 0x18 &gt; /sys/bus/i2c/devices/i2c-1/new_device" | sudo bash
 
-Die korrekte Funktionsweise kann entweder über einen internetbrowser (Voraussetzung der owhttpd-server ist gestartet) [http://ip.meines.pi.xx:3001/ http://ip.meines.pi.xx:3001]
+Die korrekte Funktionsweise kann entweder über einen Internetbrowser (Voraussetzung der owhttpd-server ist gestartet) [http://ip.meines.pi.xx:3001/ http://ip.meines.pi.xx:3001]
 
  [[image:Picture 1|216x195px]] hier ist „28.AFADE0040000” mein Sensor. Durch Doppelklick auf die Adresse kann der sensor ausgelesen werden.
 
@@ -476,4 +476,4 @@ Hint: instead of this function you could use the plugin attribute 'send_time' as
 
 =Konfiguration smartvisu=
 
-Bevor irgend etwas gemacht wird. Lohnt sich ein Blick auf [http://smartvisu.de/ http://smartvisu.de] . Von Hier aus gibt es neben einer demo online-Dokumentation mit Beschreibung über alle widgets, auch direkt aufrufbar über [http://smartvisu.de/docu/2.5/index.php http://smartvisu.de/docu/2.5/index.php] . Unter [https://code.google.com/p/smartvisu/wiki/GettingStarted https://code.google.com/p/smartvisu/wiki/GettingStarted]  eine kurzanleitung. Ebenso bitte das <nowiki>Readme.tx</nowiki>t durchlesen /var/www/smartvisu<nowiki>/readme.tx</nowiki>t mit einer 10-Punkte-Anleitung.
+Bevor irgend etwas gemacht wird. Lohnt sich ein Blick auf [http://smartvisu.de/ http://smartvisu.de] . Von Hier aus gibt es neben einer Demo online-Dokumentation mit Beschreibung über alle Widgets, auch direkt aufrufbar über [http://smartvisu.de/docu/2.5/index.php http://smartvisu.de/docu/2.5/index.php] . Unter [https://code.google.com/p/smartvisu/wiki/GettingStarted https://code.google.com/p/smartvisu/wiki/GettingStarted]  eine Kurzanleitung. Ebenso bitte das <nowiki>Readme.tx</nowiki>t durchlesen /var/www/smartvisu<nowiki>/readme.tx</nowiki>t mit einer 10-Punkte-Anleitung.
