@@ -1,6 +1,6 @@
 #Allgemeine Hinweise
 ##Ziel dieses Handbuchs
-Diese Anleitung beschreibt ein komplettes Installieren von Smarthome.py inklusive eibd, 1-Wire und SmartVISU. Getestet wurde unter Debian 7.3 64bit und Ubuntu 13.10 64bit. 
+Diese Anleitung beschreibt ein komplettes Installieren von Smarthome.py inklusive eibd, 1-Wire und SmartVISU. Getestet wurde unter Debian 7.3 64bit, Ubuntu 13.10 64bit und Ubuntu 14.04.1 Server.
 ##Installieren des Betriebsystemes
 Die genaue Step-by-Step Installation des Betriebsystemes wird hier nicht beschrieben, das hier ist der falsche Ort dafür. Jedoch werden als Referenz die Paketauswahlen während der Installation hier beschrieben.
 ### Debian
@@ -13,7 +13,7 @@ Unter Debian folgende Pakete während der Installation auswählen
 ### Ubuntu
 Unter Ubuntu folgende Pakete während der Installation auswählen:
 * Samba File Server
-* Open SSH Server (wird für SSH z.B. via PuTTY benötigt)
+* Open SSH Server (wird für SSH z.B. via PuTTY oder Bitvise SSH client benötigt)
 
 ## Netzwerk Konfiguration
 Es würde den Rahmen dieses Dokumentes sprengen, jede mögliche Netzwerkkonfiguration hier zu erklären. Am besten während dem Installieren des Linux OS schon die richtigen Einstellungen vornehmen (DHCP, statische IP, ...).
@@ -108,6 +108,8 @@ cat >plugin.conf <<EOL
     class_name = WebSocket
     class_path = plugins.visu
     smartvisu_dir = /var/www/smartVISU
+    # for Ubuntu 14.04 upwards the base for html has changed
+    # smartvisu_dir = /var/www/html/smartVISU
 [cli]
     class_name = CLI
     class_path = plugins.cli
@@ -388,7 +390,11 @@ Daemon starten
 ```
 apt-get -y install owhttpd owserver
 ```
-Dienste starten
+Evtl. muss die owfs Konfigurationsdatei noch auf den verwendeten Adapter angepasst werden:
+```
+nano /etc/owfs.conf
+```
+jetzt die Dienste starten
 ```
 /etc/init.d/owserver start
 /etc/init.d/owhttpd start
@@ -426,5 +432,9 @@ In der Sektion [global] "workgroup" und "server string" nach Belieben anpassen. 
     force group = www-data
     create mask = 0775
     directory mask = 0775
+```
+Auch hier gilt, das der Pfad ab Ubuntu 14.04 angepasst werden sollte:
+```
+path = /var/www/html/smartVISU
 ```
 Jetzt müsste alles installiert sein und alles funktionieren.
