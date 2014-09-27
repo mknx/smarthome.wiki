@@ -124,7 +124,7 @@ Die nachfolgende Grafik fasst nochmal alles sehr schön in einem Überblick zusa
 * Logon ist jetzt möglich, initital User=admin pw=admin
 * Sicherheitshalber sollte das password als erstes geändert werden
 * Hier eine Übersicht der gängigsen Konsolenbefehle <nowiki>http://www.admintalk.de/konsolenbefehle.php</nowiki> 
-* Als erste Aktion sollte der code aktualisiert werden. Dazu <nowiki>https://smartcontrol.lo</nowiki>cal (oder falls es Probleme damit gibt [http://eureip:8080/ http://EureIP:8080]) in den server eingeben und nach passworteingabe erscheint  hier „Update System“ klicken [[image:Picture 1|230x237px]]
+* Als erste Aktion sollte der code aktualisiert werden. Dazu <nowiki>https://smartcontrol.lo</nowiki>cal (oder falls es Probleme damit gibt [http://eureip:8080/ https://IP:8080]) in den server eingeben und nach passworteingabe erscheint  hier „Update System“ klicken [[image:Picture 1|230x237px]]
 * Von hier aus könnt ihr auch die den Status der wesentlichen Prozesse sehen und starten bzw. neu-starten sowie das System neu booten oder die Konfiguration sichern.
 
 ==Wesentliche Directories==
