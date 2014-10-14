@@ -122,22 +122,22 @@ Genug der langen Worte: Hier ein Beispiel:
     - Zeitraum: Zwischen 17:00 Uhr Abends und 8:00 Uhr Morgens
     - Position: Ganz herunter, ganz geschlossen
 * Positions-Item **DämmerungMorgens**:
-* * Helligkeit: Zwischen 200 und 500
-* * Zeitraum: Zwischen 00:00 Uhr und 12:00 Uhr
-* * Position: Ganz herunter, Lamellen auf ca. 45° gekippt
+    - Helligkeit: Zwischen 200 und 500
+    - Zeitraum: Zwischen 00:00 Uhr und 12:00 Uhr
+    - Position: Ganz herunter, Lamellen auf ca. 45° gekippt
 * Positions-Item **DämmerungAbends**:
-* * Helligkeit: Zwischen 200 und 500
-* * Zeitraum: Zwischen 12:00 Uhr und 24:00 Uhr
-* * Position: Ganz herunter, Lamellen auf ca. 135° gekippt
+    - Helligkeit: Zwischen 200 und 500
+    - Zeitraum: Zwischen 12:00 Uhr und 24:00 Uhr
+    - Position: Ganz herunter, Lamellen auf ca. 135° gekippt
 * Positions-Item **TagNachfuehren**:
-* * Helligkeit: Mindestens 45000
-* * Position erst verlassen, wenn die Helligkeit 30000 wieder unterschreitet
-* * Sonnenhöhe: Mindestens 20°
-* * Sonnenrichtung: zwischen 170° und 220°
-* * Position: Automatisch Nachführen (Ganz herunter, Lamellen senkrecht zur Sonne)
+    - Helligkeit: Mindestens 45000
+    - Position erst verlassen, wenn die Helligkeit 30000 wieder unterschreitet
+    - Sonnenhöhe: Mindestens 20°
+    - Sonnenrichtung: zwischen 170° und 220°
+    - Position: Automatisch Nachführen (Ganz herunter, Lamellen senkrecht zur Sonne)
 * Positions-Item **TagStatisch**:
-* * Zeitraum: Zwischen 06:00 Uhr und 22:00 Uhr
-* * Position: Ganz oben
+    - Zeitraum: Zwischen 06:00 Uhr und 22:00 Uhr
+    - Position: Ganz oben
 
 
 
