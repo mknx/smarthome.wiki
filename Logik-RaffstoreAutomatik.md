@@ -149,6 +149,8 @@ Genug der langen Worte: Hier ein Beispiel:
 #
 # ThEr081014	Initiale fertigstellung
 # ThEr141014	Aktivierung über Subitem "Aktiv" anstatt über Attribut "aktiv"
+# ThEr141014	Item für letzte Position auch unterhalb von "RaffstoreAutomatik"
+# ThEr141014	Zusätzliches Item für den Namen der letzten Position
 #
 class RaffstoreAutomatik:
 	# Konstruktor
@@ -184,7 +186,8 @@ class RaffstoreAutomatik:
 		self.config = item.conf
 
 		# Items holen
-		self.item_position = self.__get_child_item(self.item,"AutomatikPosition")
+		self.item_letzte_position_id = self.__get_child_item(item,"LetztePositionId")
+		self.item_letzte_position_name = self.__get_child_item(item,"LetztePositionName")
 		self.item_helligkeit = self.sh.return_item(self.config["item_helligkeit"])
 		if self.item_helligkeit == None:
 			raise AttributeError("Das für 'item_helligkeit' angegebene Item '%s' ist unbekannt." %(self.config['item_helligkeit']))
@@ -194,7 +197,7 @@ class RaffstoreAutomatik:
 		self.helligkeit = self.item_helligkeit()    		
 		
 		# Bisherige Position ermitteln
-		old_pos_item_id = self.item_position()
+		old_pos_item_id = self.item_letzte_position_id()
 		old_pos_item = self.sh.return_item(old_pos_item_id)
 		if old_pos_item != None and not self.__check_leave_pos_item(old_pos_item):
 			logger.info("Position kann nicht verlassen werden")
@@ -209,7 +212,8 @@ class RaffstoreAutomatik:
 			# Position im Item "Modus" speichern
 			new_pos_item_id = new_pos_item.id()		
 			new_pos_item_name = new_pos_item._name		
-			self.item_position(new_pos_item_id)		
+			self.item_letzte_position_id(new_pos_item_id)
+			self.item_letzte_position_name(new_pos_item_name)
 			logger.info("Neue Position: '{0}' ({1})".format(new_pos_item_name,new_pos_item_id))
 			
 		
