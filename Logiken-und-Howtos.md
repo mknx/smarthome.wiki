@@ -6,7 +6,7 @@ Auch die Migration von linknx oder wiregate Plugins sollte mit dieser Seite unte
 * [Max-/Min-Werte von Temperaturen](Max---Min-Werte-von-Temperaturen)
 * [Tag/Nacht-Objekte](Tag-Nacht)
 * [Anzahl der eingeschalteten Lampen](Anzahl-eingeschaltete-Lampen-ermitteln)
-
+* [Flexible Automatik für Raffstores](Logik-RaffstoreAutomatik)
 Weitere Beispiele wären:
 
 * Abwesenheitserkennung auf Basis von Türkontakt und Präsenzmelder
