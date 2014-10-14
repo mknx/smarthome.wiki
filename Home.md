@@ -8,6 +8,8 @@ SmartHome.py wiki!
 
 [Komplettanleitung Installation smarthome.py, smartVISU, eibd und 1-Wire](wiki/Komplettanleitung-Installation-sh.py-,-smartVISU,-eibd-und-1-Wire)
 
+[Automatik für Raffstores](wiki/RaffstoreAutomatik)
+
 [FAQ](wiki/faq)
 
 [Howtos, Logiken, etc.](wiki/Logiken-und-Howtos)
