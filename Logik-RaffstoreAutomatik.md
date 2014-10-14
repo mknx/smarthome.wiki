@@ -65,13 +65,13 @@ Grundsätzlich ist die Reihenfolge der Positions-Items relevant, denn die Logik 
 Folgende Bedingungen können derzeit in den Items angegeben werden:
 * **min_helligkeit** und **max_helligkeit**: Mindest- und Höchsthelligkeit. Sinnigerweise sollte bei gleichzeitiger Angabe die Mindesthelligkeit kleiner als die Höchsthelligkeit sein.
 * **min_zeit** und **max__zeit**: Mindest- und Maximaluhrzeit. Die Zeiten werden dabei jeweils als Wertepaar [Stunde],[Minute] angegeben. Hier darf die Maximaluhrzeit auch kleiner als die Mindestuhrzeit sein. 
-  min_zeit = 17,0
-  max_zeit = 8,0
+  ``min_zeit = 17,0
+  max_zeit = 8,0``
   schränkt den Zeitraum auf die Zeit zwischen 17 Uhr und 8 Uhr am nächsten Morgen ein.
 * **min_sun_altitude** und **max_sun_altitude**: Mindest- und Maximalhöhe der Sonne. Auch hier sollte der Mindestwert kleiner als der Maximalwert sein. 
 * **min_sun_azimut** und **max_sun_azimut**: Mindest und Maximalrichtung der Sonne. Hier sind wieder Maximalwert möglich, die kleiner als der Minimalwert sind. 
-  min_sun_azimut = 270
-  max_sun_azimut = 90
+  ``min_sun_azimut = 270
+  max_sun_azimut = 90``
   wäre damit der (beschattungstechnisch auf der nördlichen Erdhalbkugel nicht unbedingt sinnvolle) Bereich von Westen über Norden nach Osten
 
 
