@@ -60,8 +60,12 @@ Hierzu werden beliebig viele Weitere Items unterhalb von "RaffstoreAutomatik" an
 				name = Alles auf Halb  # Name für das Positions-Item				
 				position = 50,50       # Raffstore Position
 ```
-Die Position wird dabei in der Form [%-Höhe],[%-Lamelle] angegeben.
+Für das Attribut "position" gibt es zwei mögliche Angaben:
+* Über eine Angabe in der Form **[%-Höhe],[%-Lamelle]** kann eine statische Position forgegeben werden.
+* Wird der Wert **auto** angegeben, so wird die Höhe auf 100% gesetzt, zudem werden die Lamellen senkrecht zur Sonne ausgerichtet.
+
 Grundsätzlich ist die Reihenfolge der Positions-Items relevant, denn die Logik prüft alle Items der Reihe nach durch, die Position aus dem ersten Item, bei dem alle angegebenen Bedingungen erfüllt sind, wird angesteuert. 
+
 Folgende Bedingungen können derzeit in den Items angegeben werden:
 * **min_helligkeit** und **max_helligkeit**: Mindest- und Höchsthelligkeit. Sinnigerweise sollte bei gleichzeitiger Angabe die Mindesthelligkeit kleiner als die Höchsthelligkeit sein.
 * **min_zeit** und **max__zeit**: Mindest- und Maximaluhrzeit. Die Zeiten werden dabei jeweils als Wertepaar [Stunde],[Minute] angegeben. Hier darf die Maximaluhrzeit auch kleiner als die Mindestuhrzeit sein. 
@@ -73,6 +77,67 @@ Folgende Bedingungen können derzeit in den Items angegeben werden:
   ``min_sun_azimut = 270
   max_sun_azimut = 90``
   wäre damit der (beschattungstechnisch auf der nördlichen Erdhalbkugel nicht unbedingt sinnvolle) Bereich von Westen über Norden nach Osten
+
+Um ein zu häufiges Wechseln der Positionen z. B. beim Wechsel zwischen Sonne und Wolken zu verhindern, können zusätzlich Bedingungen festgelegt werden, die erfüllt sein müssen, damit eine einmal angesteuerte Position wieder verlassen wird. Hier können prinzipiell die gleichen Attribute wie zuvor erläutert verwendet werden. Den Attributen wird jeweils ein "leave_" vorangestellt. 
+Die Bedingung ``leave_max_helligkeit = 30000`` sorgt zum Beispiel dafür, dass eine Position erst dann verlassen werden kann, wenn der Helligkeitswert unter 30000 sinkt.
+
+Genug der langen Worte: Hier ein Beispiel:
+```
+			[[[[Nacht]]]]
+				name = Nacht
+				max_helligkeit = 200
+				min_zeit = 17,0
+				max_zeit = 8,0
+				position = 100,0
+			[[[[DaemmerungMorgens]]]]
+				name = Dämmerung Morgens
+				min_helligkeit = 200
+				max_helligkeit = 500
+				min_zeit = 0,0
+				max_zeit = 12,0
+				position = 100,25
+			[[[[DaemmerungAbends]]]]
+				name = Dämmerung Abends
+				min_helligkeit = 200
+				max_helligkeit = 500
+				min_zeit = 12,0
+				max_zeit = 24,0
+				position = 100,75
+			[[[[TagNachfuehren]]]]
+				name = Tag (nachführen)
+				min_helligkeit = 45000
+				leave_max_helligkeit = 30000
+				min_sun_altitude = 20
+				min_sun_azimut = 170
+				max_sun_azimut = 270
+				position = auto
+			[[[[TagStatisch]]]]
+				name = Tag (statisch) 
+				min_zeit = 6,0
+				max_zeit = 22,0
+				position = 0,100
+```
+* Positions-Item **Nacht**:
+* * Helligkeit: Höchstens 200
+* * Zeitraum: Zwischen 17:00 Uhr Abends und 8:00 Uhr Morgens
+* * Position: Ganz herunter, ganz geschlossen
+* Positions-Item **DämmerungMorgens**:
+* * Helligkeit: Zwischen 200 und 500
+* * Zeitraum: Zwischen 00:00 Uhr und 12:00 Uhr
+* * Position: Ganz herunter, Lamellen auf ca. 45° gekippt
+* Positions-Item **DämmerungAbends**:
+* * Helligkeit: Zwischen 200 und 500
+* * Zeitraum: Zwischen 12:00 Uhr und 24:00 Uhr
+* * Position: Ganz herunter, Lamellen auf ca. 135° gekippt
+* Positions-Item **TagNachfuehren**:
+* * Helligkeit: Mindestens 45000
+* * Position erst verlassen, wenn die Helligkeit 30000 wieder unterschreitet
+* * Sonnenhöhe: Mindestens 20°
+* * Sonnenrichtung: zwischen 170° und 220°
+* * Position: Automatisch Nachführen (Ganz herunter, Lamellen senkrecht zur Sonne)
+* Positions-Item **TagStatisch**:
+* * Zeitraum: Zwischen 06:00 Uhr und 22:00 Uhr
+* * Position: Ganz oben
 
 
 
