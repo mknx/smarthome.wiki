@@ -118,9 +118,9 @@ Genug der langen Worte: Hier ein Beispiel:
 				position = 0,100
 ```
 * Positions-Item **Nacht**:
-* * Helligkeit: Höchstens 200
-* * Zeitraum: Zwischen 17:00 Uhr Abends und 8:00 Uhr Morgens
-* * Position: Ganz herunter, ganz geschlossen
+** Helligkeit: Höchstens 200
+** Zeitraum: Zwischen 17:00 Uhr Abends und 8:00 Uhr Morgens
+** Position: Ganz herunter, ganz geschlossen
 * Positions-Item **DämmerungMorgens**:
 * * Helligkeit: Zwischen 200 und 500
 * * Zeitraum: Zwischen 00:00 Uhr und 12:00 Uhr
