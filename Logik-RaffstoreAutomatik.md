@@ -5,7 +5,10 @@ Zu jedem Raffstore-Item werden in der Item-Konfiguration bestimmte Positionen fe
 # Konfiguration
 ## Voraussetzungen
 Zunächst einmal wird davon ausgegangen, dass für einen zu steuernden Raffstore bereits Items zur Ansteuerung einer bestimmten Behanghöhe und eines bestimmten Lamellenwinkels vorhanden sind. Diese Items heißen "hoehe" und "lamelle":
-`[raum]
+
+###items/*.conf###
+```
+[raum]
 	[[raffstore]]
 		name = Raffstore
 		[[[hoehe]]]
@@ -21,10 +24,13 @@ Zunächst einmal wird davon ausgegangen, dass für einen zu steuernden Raffstore
 			knx_send = 1/1/3
 			knx_init = 1/1/4
 			visu_acl = rw
-			cache = on` 
+			cache = on
+```
 
 # Coding
-`# Raffstore Automatik V2
+###logics/raffstoreautomatik.py+++
+```
+# Raffstore Automatik V2
 #
 # ThEr081014	Initiale fertigstellung
 # ThEr141014	Aktivierung über Subitem "Aktiv" anstatt über Attribut "aktiv"
@@ -334,6 +340,7 @@ class RaffstoreAutomatik:
 
 
 # Raffstore-Automatik aufrufen (Klasse instanziieren, den Rest macht der Konstruktor ...)
-RaffstoreAutomatik(sh)`
+RaffstoreAutomatik(sh)
+```
 
 
