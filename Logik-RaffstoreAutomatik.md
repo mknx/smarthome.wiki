@@ -6,7 +6,7 @@ Zu jedem Raffstore-Item werden in der Item-Konfiguration bestimmte Positionen fe
 ## Voraussetzungen
 Zunächst einmal wird davon ausgegangen, dass für einen zu steuernden Raffstore bereits Items zur Ansteuerung einer bestimmten Behanghöhe und eines bestimmten Lamellenwinkels vorhanden sind. Diese Items heißen "hoehe" und "lamelle":
 
-###items/*.conf###
+####items/*.conf####
 ```
 [raum]
 	[[raffstore]]
@@ -26,9 +26,32 @@ Zunächst einmal wird davon ausgegangen, dass für einen zu steuernden Raffstore
 			visu_acl = rw
 			cache = on
 ```
+## Items zur Steuerung
+Zu einem zu steuernden Raffstore wird nun ein Item "RaffstoreAutomatik" ergänzt innerhalb dessen alle Konfigurationen etc. für die Logik vorgenommen werden. 
+####Erweiterung des Items in items/*.conf####
+```
+		[[[RaffstoreAutomatik]]]
+			item_helligkeit = meine.wetterstation.helligkeit
+			[[[[Aktiv]]]]
+				type = bool
+				value = 1
+				visu_acl = rw
+				cache = on
+			[[[[LetztePositionId]]]]
+				type = str
+				cache = on
+			[[[[LetztePositionName]]]]
+				type = str
+				visu_acl = r
+				cache = on
+```
+* **Attribut "item_helligkeit":** Kompletter Item-Pfad des Items, über das der für diesen Raffstore auszuwertende Helligkeitswert ermittelt werden kann.
+* **Subitem "Aktiv":** Item zum Aktivieren bzw. Deaktivieren der Automatik für diesen Raffstore. Solange das Item den Wert 1 hat, wird die Automatik ausgeführt. 
+* **Subitem "LetztePositionId":** Item zum Zwischenspeichern der letzten angefahrenen Position für diesen Raffstore. Das Attribut "cache = on" muss hier unbedingt gesetzt sein.
+* **Subitem "LetztePositionName":** Item zum Zwischenspeichern der Bezeichnung der letzten angefahrenen Position für diesen Raffstore. Das Attribut "cache = on" muss hier unbedingt gesetzt sein. Über dieses Item kann z. B. in der Visu die Positionsbezeichnung angezeigt werden.
 
 # Coding
-###logics/raffstoreautomatik.py+++
+####logics/raffstoreautomatik.py####
 ```
 # Raffstore Automatik V2
 #
