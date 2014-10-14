@@ -45,6 +45,11 @@ Zu einem zu steuernden Raffstore wird nun ein Item "RaffstoreAutomatik" ergänzt
 				visu_acl = r
 				cache = on
 ```
+* **Attribut "item_helligkeit":** Kompletter Item-Pfad des Items, über das der für diesen Raffstore auszuwertende Helligkeitswert ermittelt werden kann.
+* **Subitem "Aktiv":** Item zum Aktivieren bzw. Deaktivieren der Automatik für diesen Raffstore. Solange das Item den Wert 1 hat, wird die Automatik ausgeführt. 
+* **Subitem "LetztePositionId":** Item zum Zwischenspeichern der letzten angefahrenen Position für diesen Raffstore. Das Attribut "cache = on" muss hier unbedingt gesetzt sein.
+* **Subitem "LetztePositionName":** Item zum Zwischenspeichern der Bezeichnung der letzten angefahrenen Position für diesen Raffstore. Das Attribut "cache = on" muss hier unbedingt gesetzt sein. Über dieses Item kann z. B. in der Visu die Positionsbezeichnung angezeigt werden.
+
 ## Items für mögliche Positionen
 Nun fehlt noch die Definition der Raffstore-Positionen und der zugehörigen Bedingungen.
 Hierzu werden beliebig viele Weitere Items unterhalb von "RaffstoreAutomatik" angelegt. Jedes Item definiert eine mögliche Position. Diese Items müssen mindestens die folgenden Attribute haben:
@@ -55,15 +60,22 @@ Hierzu werden beliebig viele Weitere Items unterhalb von "RaffstoreAutomatik" an
 				name = Alles auf Halb  # Name für das Positions-Item				
 				position = 50,50       # Raffstore Position
 ```
-Die Position wird dabei in der Form [%-Höhe],[%-Lamelle] angegeben. 
+Die Position wird dabei in der Form [%-Höhe],[%-Lamelle] angegeben.
+Grundsätzlich ist die Reihenfolge der Positions-Items relevant, denn die Logik prüft alle Items der Reihe nach durch, die Position aus dem ersten Item, bei dem alle angegebenen Bedingungen erfüllt sind, wird angesteuert. 
+Folgende Bedingungen können derzeit in den Items angegeben werden:
+* **min_helligkeit** und **max_helligkeit**: Mindest- und Höchsthelligkeit. Sinnigerweise sollte bei gleichzeitiger Angabe die Mindesthelligkeit kleiner als die Höchsthelligkeit sein.
+* **min_zeit** und **max__zeit**: Mindest- und Maximaluhrzeit. Die Zeiten werden dabei jeweils als Wertepaar [Stunde],[Minute] angegeben. Hier darf die Maximaluhrzeit auch kleiner als die Mindestuhrzeit sein. 
+  min_zeit = 17,0
+  max_zeit = 8,0
+  schränkt den Zeitraum auf die Zeit zwischen 17 Uhr und 8 Uhr am nächsten Morgen ein.
+* **min_sun_altitude** und **max_sun_altitude**: Mindest- und Maximalhöhe der Sonne. Auch hier sollte der Mindestwert kleiner als der Maximalwert sein. 
+* **min_sun_azimut** und **max_sun_azimut**: Mindest und Maximalrichtung der Sonne. Hier sind wieder Maximalwert möglich, die kleiner als der Minimalwert sind. 
+  min_sun_azimut = 270
+  max_sun_azimut = 90
+  wäre damit der (beschattungstechnisch auf der nördlichen Erdhalbkugel nicht unbedingt sinnvolle) Bereich von Westen über Norden nach Osten
 
 
 
-
-* **Attribut "item_helligkeit":** Kompletter Item-Pfad des Items, über das der für diesen Raffstore auszuwertende Helligkeitswert ermittelt werden kann.
-* **Subitem "Aktiv":** Item zum Aktivieren bzw. Deaktivieren der Automatik für diesen Raffstore. Solange das Item den Wert 1 hat, wird die Automatik ausgeführt. 
-* **Subitem "LetztePositionId":** Item zum Zwischenspeichern der letzten angefahrenen Position für diesen Raffstore. Das Attribut "cache = on" muss hier unbedingt gesetzt sein.
-* **Subitem "LetztePositionName":** Item zum Zwischenspeichern der Bezeichnung der letzten angefahrenen Position für diesen Raffstore. Das Attribut "cache = on" muss hier unbedingt gesetzt sein. Über dieses Item kann z. B. in der Visu die Positionsbezeichnung angezeigt werden.
 
 # Coding
 ####logics/raffstoreautomatik.py####
