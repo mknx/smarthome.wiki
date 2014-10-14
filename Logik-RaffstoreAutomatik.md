@@ -45,6 +45,21 @@ Zu einem zu steuernden Raffstore wird nun ein Item "RaffstoreAutomatik" ergänzt
 				visu_acl = r
 				cache = on
 ```
+## Items für mögliche Positionen
+Nun fehlt noch die Definition der Raffstore-Positionen und der zugehörigen Bedingungen.
+Hierzu werden beliebig viele Weitere Items unterhalb von "RaffstoreAutomatik" angelegt. Jedes Item definiert eine mögliche Position. Diese Items müssen mindestens die folgenden Attribute haben:
+
+####Minimale Form eines Positions-Items####
+```
+				[[[[Default]]]]
+				name = Alles auf Halb  # Name für das Positions-Item				
+				position = 50,50       # Raffstore Position
+```
+Die Position wird dabei in der Form [%-Höhe],[%-Lamelle] angegeben. 
+
+
+
+
 * **Attribut "item_helligkeit":** Kompletter Item-Pfad des Items, über das der für diesen Raffstore auszuwertende Helligkeitswert ermittelt werden kann.
 * **Subitem "Aktiv":** Item zum Aktivieren bzw. Deaktivieren der Automatik für diesen Raffstore. Solange das Item den Wert 1 hat, wird die Automatik ausgeführt. 
 * **Subitem "LetztePositionId":** Item zum Zwischenspeichern der letzten angefahrenen Position für diesen Raffstore. Das Attribut "cache = on" muss hier unbedingt gesetzt sein.
