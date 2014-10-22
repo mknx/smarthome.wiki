@@ -76,18 +76,137 @@ Neues Module:
 * Template "Empty" wählen.
 
 Testprogramm:
-> '#!/usr/bin/env python
-> #
+```
+#!/usr/bin/env python
+#
 
-> x = 0
+x = 0
 
-> while x<100 :
->     print(x)
->     x = x+1'
+while x<100 :
+  print(x)
+  x = x+1
+```
 
-Jetzt wird man schon schnell merken, dass Eclipse immer sofort auf Fehler im Code hinweist. Das Leben kann so schön sein.
-Jetzt einfach mal auf "Run" drücken und dann sollten im Console Fenster die Zahlen 0 - 99 auftauchen.
+Jetzt wird man schon schnell merken, dass Eclipse immer sofort auf Fehler im Code hinweist. Das Leben kann so schön sein. Jetzt einfach mal auf "Run" drücken und dann sollten im Console Fenster die Zahlen 0 - 99 auftauchen.
 
+# Schritt 2
+Wenn Eclipse und PyDev fehlerfrei läuft, kann es mit der Installation des Debugers weitergehen.
+
+### Lokale Installation des Debuggers auf dem Windows Client
+
+Der Debugger pydevd wird automatisch mit dem PyDev Paket mitgeliefert. Es muss nur noch ein PYTHONPATH auf das Folder gesetzt werden.
+
+* pydevd.py im Ordner Eclipse/plugins suchen und Dateipfad kopieren (z.B. bei mir unter: F:\eclipse\plugins\org.python.pydev_3.2.1.20140109 1857\pysrc)
+* --> "Window" --> "Preferences" --> "Pydev" --> "Interpreter" --> "Python Interpreter" öffnen
+* unter PYTHONPATH auf "New Folder" und den Pfad zur pydevd.py eintragen
+
+### Debugger Testen
+* --> "Windows" --> "Open Perspective" -->"Other" eine Debug Perspektive öffnen
+* im Python Script muss der Debugger zunächst mit "import pydevd" geladen werden.
+* ein breakpoint setzt man mit der Anweisung "pydevd.settrace("IP des Client")"
+
+Code sollte dann so aussehen:
+```
+#!/usr/bin/env python
+#
+
+import pydevd
+
+x = 0
+
+while x<100 :
+    print(x)
+    pydevd.settrace("192.168.2.31")
+    x = x+1
+```
+Jetzt den Debuger mit einem Klick auf das Käfersymbol starten und testen. Step over, into, etc.
+Zusätzliche Breakpoints einfach mit einem weiteren pydevd.settrace an einer anderen Stelle einfügen.
+
+***
+**Achtung:** 
+Hier ist die IP des Rechners auf dem Eclipse läuft gemeint. Der Debugger warted dann später auf Befehle von Smarthome mit einem TCP Listen 
+***
+
+Am Besten erst einmal mit der Funktion der Debug Perspektive vertraut machen. Step into, Step over, resume, etc.
+Rechts oben sieht man die Variablen und deren Inhalt. Dort wird später auch die Struktur von sh einsehbar sein.
+
+# Schritt 3
+
+**Achtung:** 
+Die Schritte im Teil 1 und Teil 2 beschränken sich auf den Client. Da kann man nichts kaputt machen.
+Jetzt muss aber mittels Shell auf smarthome gearbeitet werden. Hier also vorsichtig sein und lieber mal ein Backup fahren. 
+
+### Installation des Debuggers auf dem Smarthome Server
+
+Hierzu hab ich mich eigentlich weitestgehend an folgendes Tutorial gehalten:
+* [Tutorial](http://brianfisher.name/content/remote-debugging-python-eclipse-and-pydev)
+
+Da mich das dennoch mehrere Stunden gekostet hat, nachfolgend einige Kommentare:
+
+* Als erstes muss das komplette pysrc Folder welches den pydevd enthält, per WinSCP oder über die Samba Freigabe auf den Raspberry kopiert werden.
+* Dann alles erst mal ins dist-packages verzeichnis kopieren:
+```
+sudo cp -R pysrc/* /usr/local/lib/python3.2/dist-packages/
+```
+* Ich empfehle für die Entwicklung der Logiken auf dem Smarthome ein separates Verzeichnis anzulegen und nicht im "logic" Folder zu arbeiten. Dieses Folder heißt bei mir "pydev" und liegt im root Verzeichnis von smarthome. Verzeichnis anlegen mit:
+```
+mkdir /usr/local/smarthome/pydev
+```
+
+* Jetzt müssen wir dem Debuger noch dem Zusammenhang zwischen Eclipse und Smarthome klar machen. Dazu gibt es eine Variable "PATHS_FROM_ECLIPSE_TO_PYTHON" in der Datei "pydevd_file_utils.py". Datei mit einem Editor öffnen:
+```
+vim /usr/local/lib/python3.4/dist-packages/pydevd_file_utils.py
+```
+* und dann die Variable folgendermaßen setzen:
+```
+PATHS_FROM_ECLIPSE_TO_PYTHON = [(r'C:\pfad\zum\eclipse\workspace\auf\windows', r'/usr/local/smarthome/pydev')]
+```
+* Wie oben bereits erwähnt muss immer sichergestellt sein, dass sich die Skripte auf dem Eclipse Rechner und auf Smarthome exakt gleichen müssen, sonst läuft das Debugging nicht. Damit ich nicht immer synchronisiseren muss, hab ich mir auf dem Windowsrechner ein Netzlaufwerk eingerichtet, welches direkt auf das "pydev" Folder des Raspberrys zeigt. Dank der bereits eingerichteten Samba Freigabe ist das ja kein Problem mehr. Damit sieht meine Variable jetzt so aus:
+```
+PATHS_FROM_ECLIPSE_TO_PYTHON = [(r'X:\', r'/usr/local/smarthome/pydev')]
+```
+* Dann muss logischer Weise noch ein neuer Eclipse Workspace wie oben beschrieben im Laufwerk "X:\" erstellt werden. Somit sollten jetzt alle neuen Python Scripte die mit Eclipse erstellt werden, automatisch bereits auf dem Raspberry liegen.
+
+### Einbau des Debugers in die Logik
+
+* als letztes muss nur noch der Debuger in das Logikscript geladen werden, das geht genau gleich wie im Teil 2 bereits beschrieben. Erst import pydevd und dann pydev.settrace. Wieder sicherstellen, dass die IP des Windows Clients verwendet wird.
+
+Testprogramm:
+```
+#!/usr/bin/env python
+#
+import re
+import pydevd
+
+for item in sh :
+	
+	for child in item :
+		
+		for gadget in child :
+			print (gadget.id())
+			rolloRegex = re.match(r".*Roll", gadget.id())
+			if rolloRegex is not None :
+				print ("Sollte ein Rolladen sein!")
+				pydevd.settrace("192.168.2.31")
+```
+### Debuggen
+
+* Als erstes den Debug Server starten. Hierzu in Eclipse in die Debug Perspektive wechseln und dann unter "Pydev"-->"Start Debug Server" den Server Starten. Der Server startet und hört auf Port 5678.
+* Als nächstes müssen wir Smarthome noch das erstelle Logikscript zugänglich machen. Dazu erstellen wir einen symbolischen Link im "logics" Ordner:
+```
+cd /usr/local/smarthome/logics
+ln -s ../pydev/logic_develop.py logic_develop.py
+```
+* Als nächstes Smarthome stoppen und im Debug Modus neu starten damit das Logikscript eingelesen wird. Wie man eine Logik unter smarthome.py definiert und triggert erspare ich mir jetzt. Hierzu bitte die smarthome.py Doku konsultieren.
+* Jetzt die Logik triggern.
+
+Jetzt sollte Eclipse automatisch reagieren.
+Wählt man jetzt in Eclipse im Debug Fenster die Zeile "module" an, kann man rechts im Variablen Fenster schön den kompletten Aufbau von sh erkennen. 
+
+Ansonsten sei an dieser Stelle auf den Thread im Forum verwiesen:
+[http://knx-user-forum.de/smarthome-py/32271-logik-programmierung-mit-eclipse-und-remote-debug-auf-sh.html](http://knx-user-forum.de/smarthome-py/32271-logik-programmierung-mit-eclipse-und-remote-debug-auf-sh.html)
+
+Hoffe geholfen zu haben.
 
 
 
