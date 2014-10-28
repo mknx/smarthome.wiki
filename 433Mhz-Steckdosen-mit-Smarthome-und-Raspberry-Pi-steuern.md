@@ -25,7 +25,7 @@ Wichtig!!: Anhand der Anleitung darf nur root Schaltbefehle absetzen.
 
 Damit würde allerdings das ganze nicht im SmartHome laufen. Ladet euch daher die Software von Github herunter wie in der Anleitung oben angegeben. Exportiert dann den GPIO in der Kommandozeile mit **"gpio export 17 out"** damit dieser Port auch als Nicht-Root genutzt werden kann.
 
-Im Verzeichniss der heruntergeladenen Software findet ihr die Datei send.cpp. Ändert in dieser **`wiringPiSetup()`** zu **`wiringPiSetupSys()`** um auch Nicht-Root Benutzern zu gestatten einen Befehl zu senden.
+Im Verzeichniss der heruntergeladenen Software findet ihr die Datei `send.cpp`. Ändert in dieser **`wiringPiSetup()`** zu **`wiringPiSetupSys()`** um auch Nicht-Root Benutzern zu gestatten einen Befehl zu senden.
 
 Insgesamt muss das dann so aussehen:
 ```
