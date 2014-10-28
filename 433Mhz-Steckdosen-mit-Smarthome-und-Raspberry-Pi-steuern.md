@@ -30,26 +30,25 @@ Im Verzeichniss der heruntergeladenen Software findet ihr die Datei send.cpp. Ä
 
 Insgesamt muss das dann so aussehen:
 
-`
-int PIN = 17;
-char* systemCode = argv[1];
-int unitCode = atoi(argv[2]);
-int command = atoi(argv[3]);
+`int PIN = 17;`
+`char* systemCode = argv[1];`
+`int unitCode = atoi(argv[2]);`
+`int command = atoi(argv[3]);`
 
-if (wiringPiSetupSys() == -1) return 1;
-   printf("sending systemCode[%s] unitCode[%i] command[%i]\n", systemCode, unitCode, command);
-   RCSwitch mySwitch = RCSwitch();
-   mySwitch.enableTransmit(PIN);
+`if (wiringPiSetupSys() == -1) return 1;`
+   `printf("sending systemCode[%s] unitCode[%i] command[%i]\n", systemCode, unitCode, command);`
+   `RCSwitch mySwitch = RCSwitch();`
+   `mySwitch.enableTransmit(PIN);`
 
-switch(command) {
-    case 1:
-        mySwitch.switchOn(systemCode, unitCode);
-        break;
-    case 0:
-        mySwitch.switchOff(systemCode, unitCode);
-        break;
-    default:
-`
+`switch(command) {`
+    `case 1:`
+        `mySwitch.switchOn(systemCode, unitCode);`
+        `break;`
+    `case 0:`
+        `mySwitch.switchOff(systemCode, unitCode);`
+        `break;`
+    `default:`
+
 
 Im Anschluss nochmal mit `"make"` kompilieren. Jetzt solltet ihr auch als Nicht-Root mit 
 `./send [Systemcode] [Gerätecode] [An/Aus] `
