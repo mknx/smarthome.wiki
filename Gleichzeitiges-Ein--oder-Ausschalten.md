@@ -6,7 +6,7 @@ Die Logik sendet jeweils ein 0 oder 1 an das mittels **switchon** oder **switcho
 
 ### Logik ###
 Zuerst die beiden Logiken, die im logics Verzeichnis gespeichert werden.
-####switchoff.conf####
+####switchoff.py####
 ```
 #!/usr/bin/env python
 
@@ -24,7 +24,7 @@ else:
 	logger.debug('SwitchOff trigger item is switched on. Nothing to do.')
 ```
 
-####switchon.conf####
+####switchon.py####
 ```
 #!/usr/bin/env python
 
@@ -46,11 +46,11 @@ In der Zentral.config habe ich Elemente definiert, die die ermittelten Werte auf
 Registriert werden die beiden Logiken in der logic.conf im etc Ordner von smarthome.py. Die Logiken werden auf alle Items registriert, die die Eigenschaften switchon/switchoff definiert haben.
 ```
 [SwitchOff]
-	filename = switchoff.conf
+	filename = switchoff.py
 	watch_item = *:switchoff
 
 [SwitchOn]
-	filename = switchon.conf
+	filename = switchon.py
 	watch_item = *:switchon
 ```
 ### Items ###
