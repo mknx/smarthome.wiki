@@ -9,11 +9,11 @@ Hier nun für euch meine Erkenntnisse:
 
 **1. Ihr benötigt Hardware** um euren Raspi auf 433Mhz Sendefähig zu machen. Ich habe diese verwendet:
 
-Sende-und Empfangsmodul
+[Sende-und Empfangsmodul](http://www.amazon.de/gp/product/B00ATZV5EQ/ref=as_li_tl?ie=UTF8&camp=1638&creative=19454&creativeASIN=B00ATZV5EQ&linkCode=as2&tag=wwwsnapscoude-21&linkId=64EV5C6D6YEVINVK)
 
 Um die mit dem Raspi zu verbinden sind 3 Stück Female-Female Steckbrücken und Schrumpfschlauch zum späteren Einpacken der Sendeplatine hilfreich.
 
-Steckbrücken
+[Steckbrücken](http://www.amazon.de/female-female-Steckbr%C3%BCcken-Stecker--Buchse-Drahtbr%C3%BCcken/dp/B00FYGLFKY/ref=sr_1_2?s=computers&ie=UTF8&qid=1413654760&sr=1-2&keywords=female+female+jumper)
 
 **2. Raspi lernt funken**
 Der Raspi muss über die GPIO-Schnittstellen mit dem Sendemodul sprechen können. Dafür gibt es ein vorgefertigtes Projekt das alles super erklärt hier:
@@ -24,9 +24,9 @@ Der Raspi muss über die GPIO-Schnittstellen mit dem Sendemodul sprechen können
 
 Wichtig!!: Anhand der Anleitung darf nur root Schaltbefehle absetzen.
 
-Damit würde allerdings das ganze nicht im SmartHome laufen. Daher ladet euch die Software von Github herunter wie in der Anleitung oben angegeben. Exportiert dann den GPIO in der Kommandozeile mit "gpio export 17 out" damit dieser Port auch als Nicht-Root genutzt werden kann.
+Damit würde allerdings das ganze nicht im SmartHome laufen. Daher ladet euch die Software von Github herunter wie in der Anleitung oben angegeben. Exportiert dann den GPIO in der Kommandozeile mit **"gpio export 17 out"** damit dieser Port auch als Nicht-Root genutzt werden kann.
 
-Im Verzeichniss der Heruntergeladenen Software findet ihr die Datei send.cpp. Ändert diese mit wiringPiSetup() zu wiringPiSetupSys() um auch Nicht-Root Benutzern zu gestatten einen Befehl zu senden.
+Im Verzeichniss der Heruntergeladenen Software findet ihr die Datei send.cpp. Ändert diese mit **`wiringPiSetup()`** zu **`wiringPiSetupSys()`** um auch Nicht-Root Benutzern zu gestatten einen Befehl zu senden.
 
 Insgesamt muss das dann so aussehen:
 
