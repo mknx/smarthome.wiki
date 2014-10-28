@@ -29,7 +29,7 @@ Damit würde allerdings das ganze nicht im SmartHome laufen. Ladet euch daher di
 Im Verzeichniss der heruntergeladenen Software findet ihr die Datei send.cpp. Ändert in dieser **`wiringPiSetup()`** zu **`wiringPiSetupSys()`** um auch Nicht-Root Benutzern zu gestatten einen Befehl zu senden.
 
 Insgesamt muss das dann so aussehen:
-
+```
 int PIN = 17;
 char* systemCode = argv[1];
 int unitCode = atoi(argv[2]);
@@ -48,7 +48,7 @@ switch(command) {
         mySwitch.switchOff(systemCode, unitCode);
         break;
     default:
-
+```
 
 Im Anschluss nochmal mit `"make"` kompilieren. Jetzt solltet ihr auch als Nicht-Root mit 
 `./send [Systemcode] [Gerätecode] [An/Aus] `
