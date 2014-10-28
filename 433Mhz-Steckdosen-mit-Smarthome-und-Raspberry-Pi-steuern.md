@@ -1,5 +1,4 @@
-Hallo,
-ich habe jetzt eine Zeit lang damit verbracht die 433Mhz Steckdosen aus dem Baumarkt
+Ich habe jetzt eine Zeit lang damit verbracht die 433Mhz Steckdosen aus dem Baumarkt
 
 [433 Mhz Steckdosen bei Amazon](http://www.amazon.de/s/?_encoding=UTF8&camp=1638&creative=19454&field-keywords=elro%20steckdose&linkCode=ur2&site-redirect=de&tag=wwwsnapscoude-21&linkId=A2LO5E2ZAYFDBURR)
 
