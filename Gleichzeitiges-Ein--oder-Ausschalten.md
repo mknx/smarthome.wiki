@@ -1,5 +1,6 @@
 ### Ziel ###
-Mit einem Schaltbefehl ein anderes Objekt mit Ein- oder Aussschalten.
+Mit einem Schaltbefehl ein anderes Objekt mit Ein- oder Aussschalten. Der jeweilig andere Schaltzustand wird ignoriert. Anstonsten hätte ich ja ein Gruppenobjekt mehrfach zuordnen können.
+
 Ich nutze die beiden Logiken z.B. im Badezimmer um die Rollladen herunterzufahren wenn der Bewegungsmelder das Licht einschaltet. Wenn ich dann manuell noch Zusatzlicht Einschalte, wird dieses automatisch vom Bewegungsmelder wieder mit dem Hauptlicht ausgeschaltet.
 Die Logik sendet jeweils ein 0 oder 1 an das mittels **switchon** oder **switchon** referenzierte Item. Somit können Lampen aus und Rollladen heruntergefahren werden.
 
