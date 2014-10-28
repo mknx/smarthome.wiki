@@ -51,12 +51,14 @@ switch(command) {
 
 Im Anschluss nochmal mit `"make"` kompilieren. Jetzt solltet ihr auch als Nicht-Root mit 
 `./send [Systemcode] [Gerätecode] [An/Aus] `
-eine Steckdose schalten können. Systemcode und Gerätecode sind hier nochmal beschrieben. Das sieht von Steckdose zu steckdose unterschiedlich aus.
+eine Steckdose schalten können. Systemcode und Gerätecode sind **[hier nochmal](https://raspiprojekt.de/anleitungen/schaltungen/28-433-mhz-funksteckdosen-schalten.html?showall=&start=3)** beschrieben. Das sieht von Steckdose zu Steckdose unterschiedlich aus.
 
 Bei mir würde das heißen das ich mit
 
 `/usr/smarthome/rcswitch-pi/send 10000 1 1`und
-`/usr/smarthome/rcswitch-pi/send 10000 1 0`Eine Steckdose An- bzw. Abschalten kann. So wird es hier auch nochmal erklärt.
+`/usr/smarthome/rcswitch-pi/send 10000 1 0`
+
+Eine Steckdose An- bzw. Abschalten kann. So wird es [hier ](https://raspiprojekt.de/anleitungen/schaltungen/28-433-mhz-funksteckdosen-schalten.html?showall=&start=4)auch nochmal erklärt.
 
 -----------------------------------------------------------------------------------------
 
