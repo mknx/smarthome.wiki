@@ -24,9 +24,9 @@ Der Raspi muss über die GPIO-Schnittstellen mit dem Sendemodul sprechen können
 
 Wichtig!!: Anhand der Anleitung darf nur root Schaltbefehle absetzen.
 
-Damit würde allerdings das ganze nicht im SmartHome laufen. Daher ladet euch die Software von Github herunter wie in der Anleitung oben angegeben. Exportiert dann den GPIO in der Kommandozeile mit **"gpio export 17 out"** damit dieser Port auch als Nicht-Root genutzt werden kann.
+Damit würde allerdings das ganze nicht im SmartHome laufen. Ladet euch daher die Software von Github herunter wie in der Anleitung oben angegeben. Exportiert dann den GPIO in der Kommandozeile mit **"gpio export 17 out"** damit dieser Port auch als Nicht-Root genutzt werden kann.
 
-Im Verzeichniss der Heruntergeladenen Software findet ihr die Datei send.cpp. Ändert diese mit **`wiringPiSetup()`** zu **`wiringPiSetupSys()`** um auch Nicht-Root Benutzern zu gestatten einen Befehl zu senden.
+Im Verzeichniss der heruntergeladenen Software findet ihr die Datei send.cpp. Ändert in dieser **`wiringPiSetup()`** zu **`wiringPiSetupSys()`** um auch Nicht-Root Benutzern zu gestatten einen Befehl zu senden.
 
 Insgesamt muss das dann so aussehen:
 
@@ -51,7 +51,9 @@ switch(command) {
     default:
 `
 
-Im Anschluss nochmal mit "make" kompilieren. Jetzt solltet ihr auch als Nicht-Root mit ./send [Systemcode] [Gerätecode] [An/Aus] eine Steckdose schalten können. Systemcode und Gerätecode sind hier nochmal beschrieben. Das sieht von Steckdose zu steckdose unterschiedlich aus.
+Im Anschluss nochmal mit `"make"` kompilieren. Jetzt solltet ihr auch als Nicht-Root mit 
+`./send [Systemcode] [Gerätecode] [An/Aus] `
+eine Steckdose schalten können. Systemcode und Gerätecode sind hier nochmal beschrieben. Das sieht von Steckdose zu steckdose unterschiedlich aus.
 
 Bei mir würde das heißen das ich mit
 
