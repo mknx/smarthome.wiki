@@ -7,7 +7,7 @@ Suchergebnis auf Amazon.de für: elro steckdose
 
 Hier nun für euch meine Erkenntnisse:
 
-1. Ihr benötigt Hardware um euren Raspi auf 433Mhz Sendefähig zu machen. Ich habe diese verwendet:
+**1. Ihr benötigt Hardware** um euren Raspi auf 433Mhz Sendefähig zu machen. Ich habe diese verwendet:
 
 Sende-und Empfangsmodul
 
@@ -15,7 +15,7 @@ Um die mit dem Raspi zu verbinden sind 3 Stück Female-Female Steckbrücken und 
 
 Steckbrücken
 
-2. Raspi lernt sprechen
+**2. Raspi lernt funken**
 Der Raspi muss über die GPIO-Schnittstellen mit dem Sendemodul sprechen können. Dafür gibt es ein vorgefertigtes Projekt das alles super erklärt hier:
 
 [https://raspiprojekt.de/anleitungen/schaltungen/28-433-mhz-funksteckdosen-schalten.html?showall=&start=1](https://raspiprojekt.de/anleitungen/schaltungen/28-433-mhz-funksteckdosen-schalten.html?showall=&start=1)
@@ -30,7 +30,7 @@ Im Verzeichniss der Heruntergeladenen Software findet ihr die Datei send.cpp. Ä
 
 Insgesamt muss das dann so aussehen:
 
-[CODE]
+`
 int PIN = 17;
 char* systemCode = argv[1];
 int unitCode = atoi(argv[2]);
@@ -49,7 +49,9 @@ switch(command) {
         mySwitch.switchOff(systemCode, unitCode);
         break;
     default:
-[/CODE]Im Anschluss nochmal mit "make" kompilieren. Jetzt solltet ihr auch als Nicht-Root mit ./send [Systemcode] [Gerätecode] [An/Aus] eine Steckdose schalten können. Systemcode und Gerätecode sind hier nochmal beschrieben. Das sieht von Steckdose zu steckdose unterschiedlich aus.
+`
+
+Im Anschluss nochmal mit "make" kompilieren. Jetzt solltet ihr auch als Nicht-Root mit ./send [Systemcode] [Gerätecode] [An/Aus] eine Steckdose schalten können. Systemcode und Gerätecode sind hier nochmal beschrieben. Das sieht von Steckdose zu steckdose unterschiedlich aus.
 
 Bei mir würde das heißen das ich mit
 
