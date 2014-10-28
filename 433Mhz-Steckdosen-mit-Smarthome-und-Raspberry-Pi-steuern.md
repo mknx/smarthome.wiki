@@ -18,9 +18,9 @@ Steckbrücken
 2. Raspi lernt sprechen
 Der Raspi muss über die GPIO-Schnittstellen mit dem Sendemodul sprechen können. Dafür gibt es ein vorgefertigtes Projekt das alles super erklärt hier:
 
-https://raspiprojekt.de/anleitungen/schaltungen/28-433-mhz-funksteckdosen-schalten.html?showall=&start=1
+[https://raspiprojekt.de/anleitungen/schaltungen/28-433-mhz-funksteckdosen-schalten.html?showall=&start=1](https://raspiprojekt.de/anleitungen/schaltungen/28-433-mhz-funksteckdosen-schalten.html?showall=&start=1)
 
-Haltet euch daran und nutzt GPIO17.
+**Haltet euch daran und nutzt GPIO17.**
 
 Wichtig!!: Anhand der Anleitung darf nur root Schaltbefehle absetzen.
 
