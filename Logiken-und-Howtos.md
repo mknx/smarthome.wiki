@@ -8,7 +8,7 @@ Auch die Migration von linknx oder wiregate Plugins sollte mit dieser Seite unte
 * [Anzahl der eingeschalteten Lampen](Anzahl-eingeschaltete-Lampen-ermitteln)
 * [Flexible Automatik für Raffstores](Logik-RaffstoreAutomatik)
 * [Gleichzeitiges Ein- oder Ausschalten](Gleichzeitiges-Ein--oder-Ausschalten)
-* [433Mhz Steckdosen mit Smarthome und Raspi steuern](433Mhz Steckdosen mit Smarthome und Raspi steuern)
+* [433Mhz Steckdosen mit Smarthome und Raspberry Pi steuern](433Mhz Steckdosen mit Smarthome und Raspberry Pi steuern) von Netsrac80
 
 Weitere Beispiele wären:
 
