@@ -6,6 +6,7 @@ Therefore I'm not going to translate the item and variable names and describe th
 Die Werte für die Orte und Bereiche heraussuchen geht wie folgt:
 
 Mit dem Account von DWD auf ftp://ftp-outgoing2.dwd.de anmelden.
+Einen Account kann man hier anlegen http://kunden.dwd.de/gdsRegistration/gdsRegistrationStart.do
 
 **Aktuelle Werte:**
 Nach /gds/specials/observations/tables/germany/ wechseln und eine Datei öffnen. In der Datei steht in der ersten Spalte die vorhandenen Stationen, hier die gewünschte aussuchen und unten in der Datei wetter.py bei "current = sh.dwd.current('Würzburg')" das "Würzburg" damit ersetzen.
