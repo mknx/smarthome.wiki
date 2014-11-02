@@ -258,9 +258,9 @@ images = {
     'wolkenlos': '31.png'
 }
 
-current = sh.dwd.current(u'Würzburg')
-forecast = sh.dwd.forecast('Mitte', u'Würzburg')
-uvi = sh.dwd.uvi(u'Würzburg')
+current = sh.dwd.current('Würzburg')
+forecast = sh.dwd.forecast('Mitte', 'Würzburg')
+uvi = sh.dwd.uvi('Würzburg')
 pollen = sh.dwd.pollen('Mainfranken')
 sh.dwd.ftp_quit()
 
@@ -282,12 +282,12 @@ if "FF" in current:
 if "DD" in current:
     sh.wetter.windrichtung(current["DD"])
 if u"Wetter/Wolken" in current:
-    sh.wetter.wetter(current[u"Wetter/Wolken"])
+    sh.wetter.wetter(current["Wetter/Wolken"])
 if u"Böen" in current:
-    if current[u"Böen"] == '---':
+    if current["Böen"] == '---':
         sh.wetter.boen('')
     else:
-        sh.wetter.boen(current[u"Böen"])
+        sh.wetter.boen(current["Böen"])
 
 # Forecast
 items = { d0: sh.wetter.vorhersage.d0, d1: sh.wetter.vorhersage.d1, d2: sh.wetter.vorhersage.d2, d3: sh.wetter.vorhersage.d3}
@@ -331,9 +331,9 @@ for date in sorted(forecast):
         day = date.strftime("%A")
     if forecast[date][0] != '':
         if forecast[date][1] in images:
-            vorhersage.append(u'&lt;li&gt;&lt;img src="/img/weather/{1}"&gt; {0} °C {2} {3}&lt;/li&gt;'.format(forecast[date][0], images[forecast[date][1]], forecast[date][1], forecast[date][2]))
+            vorhersage.append('&lt;li&gt;&lt;img src="/img/weather/{1}"&gt; {0} °C {2} {3}&lt;/li&gt;'.format(forecast[date][0], images[forecast[date][1]], forecast[date][1], forecast[date][2]))
         else:
-            vorhersage.append(u'&lt;li&gt;{0} °C {1} {2}&lt;/li&gt;'.format(forecast[date][0], forecast[date][1], forecast[date][2]))
+            vorhersage.append('&lt;li&gt;{0} °C {1} {2}&lt;/li&gt;'.format(forecast[date][0], forecast[date][1], forecast[date][2]))
 sh.wetter.vorhersage(vorhersage)
 
 # UV Index
