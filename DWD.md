@@ -281,9 +281,9 @@ if "FF" in current:
     sh.wetter.windgeschwindigkeit(current["FF"])
 if "DD" in current:
     sh.wetter.windrichtung(current["DD"])
-if u"Wetter/Wolken" in current:
+if "Wetter/Wolken" in current:
     sh.wetter.wetter(current["Wetter/Wolken"])
-if u"Böen" in current:
+if "Böen" in current:
     if current["Böen"] == '---':
         sh.wetter.boen('')
     else:
