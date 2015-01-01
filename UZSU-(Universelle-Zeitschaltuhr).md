@@ -1,25 +1,25 @@
 # Was benötigt man
 
->    PLUGIN
->    PLUGIN einbinden
->    VISU 
->    widget_uzsu.html, visu.js
+*     PLUGIN
+*     PLUGIN einbinden
+*     VISU 
+*     widget_uzsu.html, visu.js
  
 
 
 ## Das Plugin
 
-    https://github.com/mknx/smarthome/tree/develop/plugins/uzsu
+https://github.com/mknx/smarthome/tree/develop/plugins/uzsu
     
-    (in develop enthalten)
+(in develop enthalten)
 
-    Datei __init__.py ins Verzeichnis /usr/smarthome/plugins/uzsu kopieren
+Datei __init__.py ins Verzeichnis /usr/smarthome/plugins/uzsu kopieren
 
 ## Das Plugin einbinden
 
-    In der Datei vi /usr/smarthome/etc/plugin.conf
+In der Datei vi /usr/smarthome/etc/plugin.conf
 
-    Am Ende der Datei, dies hier einfügen:
+Am Ende der Datei, dies hier einfügen:
 
         [uzsu]
 
@@ -30,16 +30,16 @@
 
 ##Item anlegen
 
->[eg]
->    [[Treppe]]
->        [[[Schaltuhr]]]
->            type=dict
->            uzsu_item=eg.Treppe.B.An_Aus
->            cache=True
->            visu_acl=rw
->        [[[B]]]
->            [[[[An_Aus]]]]
->                type = bool
+    [eg]
+        [[Treppe]]
+            [[[Schaltuhr]]]
+                type=dict
+                uzsu_item=eg.Treppe.B.An_Aus
+                cache=True
+                visu_acl=rw
+            [[[B]]]
+                [[[[An_Aus]]]]
+                    type = bool
 
 
 ##Plugin-Dokumentation
@@ -54,12 +54,11 @@ widget_uzsu.html ins eigene Visu-Verzeichnis kopieren.
 
 In einer Seite der Visu hinter
 
-`{% block content %}`
-
-`{% import "widget_uzsu.html" as uzsu %}`
+    {% block content %}
+    {% import "widget_uzsu.html" as uzsu %}
 einfügen.
 
-`{{ uzsu.uzsu_icon('IrgendeinName', 'eg.Treppe.Schaltuhr', 'NameDerUhr') }}`
+    {{ uzsu.uzsu_icon('IrgendeinName', 'eg.Treppe.Schaltuhr', 'NameDerUhr') }}
 
 Weitere Dokumentation findet sich in der widget_uzsu.html.
 
