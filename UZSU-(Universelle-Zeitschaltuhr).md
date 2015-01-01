@@ -30,16 +30,16 @@
 
 ##Item anlegen
 
-[eg]
-    [[Treppe]]
-        [[[Schaltuhr]]]
-            type=dict
-            uzsu_item=eg.Treppe.B.An_Aus
-            cache=True
-            visu_acl=rw
-        [[[B]]]
-            [[[[An_Aus]]]]
-                type = bool
+>[eg]
+>    [[Treppe]]
+>        [[[Schaltuhr]]]
+>            type=dict
+>            uzsu_item=eg.Treppe.B.An_Aus
+>            cache=True
+>            visu_acl=rw
+>        [[[B]]]
+>            [[[[An_Aus]]]]
+>                type = bool
 
 
 ##Plugin-Dokumentation
