@@ -1,3 +1,4 @@
+### Intro
 No image compatible with B+ is available.
 Also, the ROT Extension is not compatible with B+
 
