@@ -62,3 +62,18 @@ einfügen.
 
 Weitere Dokumentation findet sich in der widget_uzsu.html.
 
+## Erweiterte Optionen
+
+Die UZSU kann in drei Modi angezeigt werden:
+
+* default = '0', 
+* expert mode = '1'  (value, time, rrule direct input)
+* mixed mode = '2' features of '0' design of 1
+
+Dies wird als vierter Parameter übergeben, z.B.
+
+    {{ uzsu.uzsu_icon('IrgendeinName', 'eg.Treppe.Schaltuhr', 'NameDerUhr', '3') }}
+
+Will man statt boolische Werte einen Wert setzen, so muss man dies spezifizieren:
+
+    {{ uzsu.uzsu_icon('IrgendeinName', 'eg.Treppe.Schaltuhr', 'NameDerUhr','','','','num') }}
