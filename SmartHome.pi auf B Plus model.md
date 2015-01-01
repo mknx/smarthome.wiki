@@ -6,11 +6,8 @@ Also, the ROT Extension is not compatible with B+
 On a Raspi-B the image can be updated to be B+ compatible though:
 
 `sudo apt-get update
-
 sudo apt-get upgrade
-
 sudo apt-get install binutils curl
-
 sudo rpi-update`
 
 After this, the SD-Card runs in a B+.
