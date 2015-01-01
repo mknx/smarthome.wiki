@@ -12,6 +12,7 @@
 
 ## Konfiguration
 [Python](wiki/Python)
+
 [Logiken](wiki/Logiken)
 
 [FAQ](wiki/faq)
