@@ -1,0 +1,74 @@
+# Was benötigt man:
+
+    Grundkenntnisse: Wie bediene ich ssh/scp/vi und die allg. Dateistruktur von smartvisu
+
+>    PLUGIN
+>    PLUGIN einbinden
+>    VISU 
+>    widget_uzsu.html, visu.js
+ 
+
+
+## Das Plugin
+
+    https://github.com/mknx/smarthome/tree/develop/plugins/uzsu
+    
+    (in develop enthalten)
+
+    Datei __init__.py ins Verzeichnis /usr/smarthome/plugins/uzsu kopieren
+
+## Das Plugin einbinden
+
+    In der Datei vi /usr/smarthome/etc/plugin.conf
+
+    Am Ende der Datei, dies hier einfügen:
+
+        [uzsu]
+
+        class_name = UZSU
+
+        class_path = plugins.uzsu
+
+
+##Item anlegen
+[eg]
+
+    [[Treppe]]
+
+        [[[Schaltuhr]]]
+
+            type=dict
+
+            uzsu_item=eg.Treppe.B.An_Aus
+
+            cache=True
+
+            visu_acl=rw
+
+        [[[B]]]
+
+            [[[[An_Aus]]]]
+
+                type = bool
+
+##Plugin-Dokumentation
+[Dokumentation des Plugin](https://github.com/mknx/smarthome/tree/develop/plugins/uzsu)
+
+## Visu
+[Quelle](https://github.com/mworion/uzsu_widget)
+
+visu.js in eigene visu.js einfügen (falls schon eine vorhanden), oder ins eigene visu-Verzeichnis (pages/MeineVisu) kopieren.
+
+widget_uzsu.html ins eigene Visu-Verzeichnis kopieren.
+
+In einer Seite der Visu hinter
+
+`{% block content %}`
+
+`{% import "widget_uzsu.html" as uzsu %}`
+einfügen.
+
+`{{ uzsu.uzsu_icon('IrgendeinName', 'eg.Treppe.Schaltuhr', 'NameDerUhr') }}`
+
+Weitere Dokumentation findet sich in der widget_uzsu.html.
+
