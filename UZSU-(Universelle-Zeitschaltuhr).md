@@ -1,6 +1,4 @@
-# Was benötigt man:
-
-    Grundkenntnisse: Wie bediene ich ssh/scp/vi und die allg. Dateistruktur von smartvisu
+# Was benötigt man
 
 >    PLUGIN
 >    PLUGIN einbinden
