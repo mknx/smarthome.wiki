@@ -29,25 +29,18 @@
 
 
 ##Item anlegen
+
 [eg]
-
     [[Treppe]]
-
         [[[Schaltuhr]]]
-
             type=dict
-
             uzsu_item=eg.Treppe.B.An_Aus
-
             cache=True
-
             visu_acl=rw
-
         [[[B]]]
-
             [[[[An_Aus]]]]
-
                 type = bool
+
 
 ##Plugin-Dokumentation
 [Dokumentation des Plugin](https://github.com/mknx/smarthome/tree/develop/plugins/uzsu)
