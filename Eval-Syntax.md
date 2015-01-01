@@ -1,9 +1,10 @@
 # Eval Syntax
 ## Eval
 The Syntax of eval is a [conditional expression](https://www.python.org/dev/peps/pep-0308/) 
+
 Example:
 
-`value if value>0 else 0 `
+`eval=value if value>0 else 0 `
 
 ## Eval Trigger
 A common error is, to use the full python-path to a smarthome.py item in the Eval trigger.
