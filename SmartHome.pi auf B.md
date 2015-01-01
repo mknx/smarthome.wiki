@@ -1,10 +1,15 @@
 No image compatible with B+ is available.
+Also, the ROT Extension is not compatible with B+
 
 ### Makeing the Image compatible with B+ with the help of a B Model
 On a Raspi-B the image can be updated to be B+ compatible though:
+
 `sudo apt-get update
+
 sudo apt-get upgrade
+
 sudo apt-get install binutils curl
+
 sudo rpi-update`
 
 After this, the SD-Card runs in a B+.
