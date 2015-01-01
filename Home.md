@@ -17,4 +17,6 @@
 
 [Items und Eval](https://github.com/mknx/smarthome/wiki/Items-und-Eval)
 
+[UZSU (Universelle Zeitschaltuhr)](wiki/UZSU-(Universelle-Zeitschaltuhr))
+
 [FAQ](wiki/faq)
