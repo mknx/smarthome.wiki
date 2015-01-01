@@ -16,5 +16,6 @@ Correct is to use the Item-Name only, i.e. without the leading sh.:
 * eval_trigger= my.value|my.other.value
 
 (**incorrect**:
-eval=sh.my.value
-eval_trigger= **sh.**my.value|**sh.**my.other.value)
+`eval=sh.my.value`
+
+`eval_trigger= **sh.**my.value|**sh.**my.other.value)`
