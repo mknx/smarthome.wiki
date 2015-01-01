@@ -15,4 +15,6 @@
 
 [Logiken](wiki/Logiken)
 
+[Items und Eval](https://github.com/mknx/smarthome/wiki/Items-und-Eval)
+
 [FAQ](wiki/faq)
