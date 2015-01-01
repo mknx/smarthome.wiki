@@ -7,7 +7,8 @@ Mandatory:
             value = http://api.wunderground.com/api/13f6a0e88a00bfa5/conditions/forecast/astronomy/lang:DL/q/Germany/Bremen.xml
 
 The items are identified by an xml_string, e.g wind_degrees.
-Create an Item with a parameter xmlstring:
+Create an Item with a parameter xmlstring
+
     [Anything]
         [[Windrichtung]]
             type = num
