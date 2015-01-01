@@ -20,3 +20,9 @@
 [UZSU (Universelle Zeitschaltuhr)](wiki/UZSU-(Universelle-Zeitschaltuhr))
 
 [FAQ](wiki/faq)
+
+## Entwicklung
+
+[PyCharm zum Debuggen von Logiken un Plugins](wiki/Einrichtung-von-PyCharm--und-Smarthome.py)
+
+[Eclipse zum Debuggen von Logiken un Plugins](Logik-Programmierung-mit-Eclipse-und-Remote-Debug-auf-Smarthome.py)
