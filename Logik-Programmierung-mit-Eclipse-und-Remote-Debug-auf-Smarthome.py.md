@@ -165,6 +165,36 @@ ganz am Ende folgendes einfügen:
 export PYTHONPATH=$PYTHONPATH:/usr/local/lib/python3.2/dist-packages/pysrc
 ```
 
+Dann einmal die .bashrc neu sourcen:
+```
+. ~/.bashrc
+```
+
+* Prüfen ob der Pfad als python Pfad verfügbar ist:
+```
+python -c "import sys
+from pprint import pprint as pp
+pp(sys.path)"
+```
+Die Ausgabe sollte ungefähr so aussehen:
+```
+['',
+ '/usr/local/lib/python2.7/dist-packages/distribute-0.6.49-py2.7.egg',
+ '/usr/local/lib/python2.7/dist-packages/pyserial-2.7-py2.7.egg',
+ '/usr/local/lib/python2.7/dist-packages/Twisted-14.0.0-py2.7-linux-armv6l.egg',
+ '/usr/local/lib/python2.7/dist-packages/zope.interface-4.1.1-py2.7-linux-armv6l.egg',
+ '/usr/smarthome',
+ '/usr/local/lib/python3.2/dist-packages/pysrc',
+ '/usr/lib/python2.7',
+ '/usr/lib/python2.7/plat-linux2',
+ '/usr/lib/python2.7/lib-tk',
+ '/usr/lib/python2.7/lib-old',
+ '/usr/lib/python2.7/lib-dynload',
+ '/usr/local/lib/python2.7/dist-packages',
+ '/usr/local/lib/python2.7/dist-packages/setuptools-0.6c11-py2.7.egg-info',
+ '/usr/lib/python2.7/dist-packages']
+```
+
 * Ich empfehle für die Entwicklung der Logiken auf dem Smarthome ein separates Verzeichnis anzulegen und nicht im "logic" Folder zu arbeiten. Dieses Folder heißt bei mir "pydev" und liegt im root Verzeichnis von smarthome. Verzeichnis anlegen mit:
 ```
 mkdir /usr/smarthome/pydev
