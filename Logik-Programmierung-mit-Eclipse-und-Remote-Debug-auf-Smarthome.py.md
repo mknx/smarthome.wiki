@@ -150,7 +150,7 @@ sudo cp -R pysrc/* /usr/local/lib/python3.2/dist-packages/
 ```
 * Ich empfehle für die Entwicklung der Logiken auf dem Smarthome ein separates Verzeichnis anzulegen und nicht im "logic" Folder zu arbeiten. Dieses Folder heißt bei mir "pydev" und liegt im root Verzeichnis von smarthome. Verzeichnis anlegen mit:
 ```
-mkdir /usr/local/smarthome/pydev
+mkdir /usr/smarthome/pydev
 ```
 
 * Jetzt müssen wir dem Debuger noch dem Zusammenhang zwischen Eclipse und Smarthome klar machen. Dazu gibt es eine Variable "PATHS_FROM_ECLIPSE_TO_PYTHON" in der Datei "pydevd_file_utils.py". Datei mit einem Editor öffnen:
