@@ -144,23 +144,27 @@ Hierzu hab ich mich eigentlich weitestgehend an folgendes Tutorial gehalten:
 Da mich das dennoch mehrere Stunden gekostet hat, nachfolgend einige Kommentare:
 
 * Als erstes muss das komplette pysrc Folder welches den pydevd enthält, per WinSCP oder über die Samba Freigabe auf den Raspberry kopiert werden.
+
 * Am besten jetzt einen Ordner "pysrc" unter "/usr/local/lib/python3.2/dist-packages/" anlegen:
 ```
 sudo mkdir /usr/local/lib/python3.2/dist-packages/pysrc
 ```
+
 * Dann alles erst mal in das soeben erstellte Verzeichnis "pysrc" kopieren:
 ```
 sudo cp -R pysrc/* /usr/local/lib/python3.2/dist-packages/pysrc
 ```
+
 * Damit dieses Verzeichnis in Python bekannt ist, müssen wir jetzt noch die Variable "PYTHONPATH" anpassen, dazu erweitern wir den Pfad mit Hilfe der ~/.bashrc:
 ```
-sudo vim ~/.bashrc
+vim ~/.bashrc
 ```
 ganz am Ende folgendes einfügen:
 ```
 # update PYTHONPATH for smarthome remote python development and debugging with pydev
 export PYTHONPATH=$PYTHONPATH:/usr/local/lib/python3.2/dist-packages/pysrc
 ```
+
 * Ich empfehle für die Entwicklung der Logiken auf dem Smarthome ein separates Verzeichnis anzulegen und nicht im "logic" Folder zu arbeiten. Dieses Folder heißt bei mir "pydev" und liegt im root Verzeichnis von smarthome. Verzeichnis anlegen mit:
 ```
 mkdir /usr/smarthome/pydev
@@ -170,10 +174,12 @@ mkdir /usr/smarthome/pydev
 ```
 sudo vim /usr/local/lib/python3.2/dist-packages/pydevd_file_utils.py
 ```
+
 * und dann die Variable folgendermaßen setzen:
 ```
 PATHS_FROM_ECLIPSE_TO_PYTHON = [(r'C:\pfad\zum\eclipse\workspace\auf\windows', r'/usr/smarthome/pydev')]
 ```
+
 * Wie oben bereits erwähnt muss immer sichergestellt sein, dass sich die Skripte auf dem Eclipse Rechner und auf Smarthome exakt gleichen müssen, sonst läuft das Debugging nicht. Damit ich nicht immer synchronisiseren muss, hab ich mir auf dem Windowsrechner ein Netzlaufwerk eingerichtet, welches direkt auf das "pydev" Folder des Raspberrys zeigt. Dank der bereits eingerichteten Samba Freigabe ist das ja kein Problem mehr. Damit sieht meine Variable jetzt so aus:
 ```
 PATHS_FROM_ECLIPSE_TO_PYTHON = [(r'X:', r'/usr/smarthome/pydev')]
