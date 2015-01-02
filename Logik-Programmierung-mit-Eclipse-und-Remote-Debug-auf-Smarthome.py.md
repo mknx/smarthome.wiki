@@ -155,15 +155,15 @@ mkdir /usr/smarthome/pydev
 
 * Jetzt müssen wir dem Debuger noch dem Zusammenhang zwischen Eclipse und Smarthome klar machen. Dazu gibt es eine Variable "PATHS_FROM_ECLIPSE_TO_PYTHON" in der Datei "pydevd_file_utils.py". Datei mit einem Editor öffnen:
 ```
-vim /usr/local/lib/python3.4/dist-packages/pydevd_file_utils.py
+vim /usr/local/lib/python3.2/dist-packages/pydevd_file_utils.py
 ```
 * und dann die Variable folgendermaßen setzen:
 ```
-PATHS_FROM_ECLIPSE_TO_PYTHON = [(r'C:\pfad\zum\eclipse\workspace\auf\windows', r'/usr/local/smarthome/pydev')]
+PATHS_FROM_ECLIPSE_TO_PYTHON = [(r'C:\pfad\zum\eclipse\workspace\auf\windows', r'/usr/smarthome/pydev')]
 ```
 * Wie oben bereits erwähnt muss immer sichergestellt sein, dass sich die Skripte auf dem Eclipse Rechner und auf Smarthome exakt gleichen müssen, sonst läuft das Debugging nicht. Damit ich nicht immer synchronisiseren muss, hab ich mir auf dem Windowsrechner ein Netzlaufwerk eingerichtet, welches direkt auf das "pydev" Folder des Raspberrys zeigt. Dank der bereits eingerichteten Samba Freigabe ist das ja kein Problem mehr. Damit sieht meine Variable jetzt so aus:
 ```
-PATHS_FROM_ECLIPSE_TO_PYTHON = [(r'X:\', r'/usr/local/smarthome/pydev')]
+PATHS_FROM_ECLIPSE_TO_PYTHON = [(r'X:\', r'/usr/smarthome/pydev')]
 ```
 * Dann muss logischer Weise noch ein neuer Eclipse Workspace wie oben beschrieben im Laufwerk "X:\" erstellt werden. Somit sollten jetzt alle neuen Python Scripte die mit Eclipse erstellt werden, automatisch bereits auf dem Raspberry liegen.
 
@@ -194,7 +194,7 @@ for item in sh :
 * Als erstes den Debug Server starten. Hierzu in Eclipse in die Debug Perspektive wechseln und dann unter "Pydev"-->"Start Debug Server" den Server Starten. Der Server startet und hört auf Port 5678.
 * Als nächstes müssen wir Smarthome noch das erstelle Logikscript zugänglich machen. Dazu erstellen wir einen symbolischen Link im "logics" Ordner:
 ```
-cd /usr/local/smarthome/logics
+cd /usr/smarthome/logics
 ln -s ../pydev/logic_develop.py logic_develop.py
 ```
 * Als nächstes Smarthome stoppen und im Debug Modus neu starten damit das Logikscript eingelesen wird. Wie man eine Logik unter smarthome.py definiert und triggert erspare ich mir jetzt. Hierzu bitte die smarthome.py Doku konsultieren.
