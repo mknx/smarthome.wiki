@@ -144,9 +144,22 @@ Hierzu hab ich mich eigentlich weitestgehend an folgendes Tutorial gehalten:
 Da mich das dennoch mehrere Stunden gekostet hat, nachfolgend einige Kommentare:
 
 * Als erstes muss das komplette pysrc Folder welches den pydevd enthält, per WinSCP oder über die Samba Freigabe auf den Raspberry kopiert werden.
-* Dann alles erst mal ins dist-packages verzeichnis kopieren:
+* Am besten jetzt einen Ordner "pysrc" unter "/usr/local/lib/python3.2/dist-packages/" anlegen:
 ```
-sudo cp -R pysrc/* /usr/local/lib/python3.2/dist-packages/
+sudo mkdir /usr/local/lib/python3.2/dist-packages/pysrc
+```
+* Dann alles erst mal in das soeben erstellte Verzeichnis "pysrc" kopieren:
+```
+sudo cp -R pysrc/* /usr/local/lib/python3.2/dist-packages/pysrc
+```
+* Damit dieses Verzeichnis in Python bekannt ist, müssen wir jetzt noch die Variable "PYTHONPATH" anpassen, dazu erweitern wir den Pfad mit Hilfe der ~/.bashrc:
+```
+sudo vim ~/.bashrc
+```
+ganz am Ende folgendes einfügen:
+```
+# update PYTHONPATH for smarthome remote python development and debugging with pydev
+export PYTHONPATH=$PYTHONPATH:/usr/local/lib/python3.2/dist-packages/pysrc
 ```
 * Ich empfehle für die Entwicklung der Logiken auf dem Smarthome ein separates Verzeichnis anzulegen und nicht im "logic" Folder zu arbeiten. Dieses Folder heißt bei mir "pydev" und liegt im root Verzeichnis von smarthome. Verzeichnis anlegen mit:
 ```
@@ -155,7 +168,7 @@ mkdir /usr/smarthome/pydev
 
 * Jetzt müssen wir dem Debugger noch dem Zusammenhang zwischen Eclipse und Smarthome klar machen. Dazu gibt es eine Variable "PATHS_FROM_ECLIPSE_TO_PYTHON" in der Datei "pydevd_file_utils.py". Datei mit einem Editor öffnen:
 ```
-vim /usr/local/lib/python3.2/dist-packages/pydevd_file_utils.py
+sudo vim /usr/local/lib/python3.2/dist-packages/pydevd_file_utils.py
 ```
 * und dann die Variable folgendermaßen setzen:
 ```
