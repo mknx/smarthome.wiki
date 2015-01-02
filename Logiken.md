@@ -13,4 +13,4 @@ Auch die Migration von linknx oder wiregate Plugins sollte mit dieser Seite unte
 * [Szenen](https://github.com/mknx/smarthome/wiki/Einfachen-Szenensteuerung-f%C3%BCr-SmartHome.py-smartVISU)
 * [Zirkulationspumpe](https://github.com/mknx/smarthome/wiki/Logik-Zirkulation-Anwesend-Warmwasser-Pulsweite)
 * [Add Snom Phonebook Entryp](https://github.com/mknx/smarthome/wiki/Phonebook)
-* [Wheather-Underground (wunderground)](Wheather-Underground-(wunderground))
+* [Weather-Underground (wunderground)](Weather-Underground-(wunderground))
