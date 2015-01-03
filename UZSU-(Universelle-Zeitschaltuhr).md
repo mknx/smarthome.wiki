@@ -74,7 +74,7 @@ Die UZSU kann in drei Modi angezeigt werden:
 
 Dies wird als vierter Parameter übergeben, z.B.
 
-    {{ uzsu.uzsu_icon('IrgendeinName', 'eg.Treppe.Schaltuhr', 'NameDerUhr', '3') }}
+    {{ uzsu.uzsu_icon('IrgendeinName', 'eg.Treppe.Schaltuhr', 'NameDerUhr', '2') }}
 
 Will man statt boolische Werte einen Wert setzen, so muss man dies spezifizieren:
 
