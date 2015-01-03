@@ -14,6 +14,7 @@ https://github.com/mknx/smarthome/tree/develop/plugins/uzsu
 (in develop enthalten)
 
 Datei __ _init_ __.py" ins Verzeichnis /usr/smarthome/plugins/uzsu kopieren
+("2 x underline"!)
 
 ## Das Plugin einbinden
 
