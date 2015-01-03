@@ -13,7 +13,7 @@ https://github.com/mknx/smarthome/tree/develop/plugins/uzsu
     
 (in develop enthalten)
 
-Datei "__init__.py" ins Verzeichnis /usr/smarthome/plugins/uzsu kopieren
+Datei _ _init_ _.py" ins Verzeichnis /usr/smarthome/plugins/uzsu kopieren
 
 ## Das Plugin einbinden
 
