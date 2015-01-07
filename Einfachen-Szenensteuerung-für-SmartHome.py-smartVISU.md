@@ -80,3 +80,35 @@ die auszuführenden Befehlen können dann [auf SmartHome art](http://mknx.github
 
 enforce_updates wird nur gebraucht, wenn die Szene 0 verwendet wird.
 
+## Vereinfachung
+Wer zu faul ist für jeden Raum die Einträge in logig.conf einzutragen, kann vereinfachen in dem er mit eine logik die szenen für alle Räume behandelt:
+
+### Alternative logics/szenen.py (eine für alle)
+
+```
+#!/usr/bin/env python                                                                                                              
+                                                                          
+szenen_name = str(trigger['source'])[:-3]
+szenen_item = sh.match_items(szenen_name)[0]
+
+if trigger['value'] == True:
+    szenen_item(int(trigger['source'][-1:]))
+
+    for item in sh.match_items(str(szenen_name + ".*")):
+        if str(item) != trigger['source']:
+            item('Off')
+        else:
+            item.timer(1, 'Off')
+```
+
+und nur einen Eintrag in logic.conf
+
+```
+[szenen]
+    filename = szenen.py
+    watch_item = *.szenen.*
+```
+
+Dabei darf natürlich kein unbeteiligten item das Suchmuster \*.szenen.\* erfüllen.
+
+
