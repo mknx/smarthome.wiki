@@ -2,7 +2,7 @@ Im Allgemeinen wird der nicht ganz so versierte Linux-Nutzer lieber eine Neuinst
 
 Sollte das nicht möglich ein, so sind beim Upgrade einige Kleinigkeiten zu berücksichtigen:
 
-Das übliche Vorgehen beim Upgrade findet sich z.B. [hier](http://www.cyberciti.biz/faq/howto-upgrade-to-ubuntu-14-04-from-ubuntu-13-10-or-12-04/)]
+Das übliche Vorgehen beim Upgrade findet sich z.B. [hier(http://www.cyberciti.biz/faq/howto-upgrade-to-ubuntu-14-04-from-ubuntu-13-10-or-12-04/)]
 
     $ sudo apt-get update
     $ sudo apt-get install update-manager-core
