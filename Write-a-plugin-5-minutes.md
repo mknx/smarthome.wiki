@@ -27,3 +27,43 @@ You can add several parameters to the init file that are passed to your plugin d
 ##The file plugins/myplugin/__init__.py:
 The next thing you need is the plugin itself. The main code is in the file …/plugins/myplugin/__init__.py. All plugins have the same structure. There are several functions that need to exist which are called by smarthome.py at certain events. For ease of use you can find a skeleton at …/plugnis/skeleton. 
 In addition you need to write your own functions for the plugin. Normally those functions are executed by the sharthome.py scheduler. You can program the scheduler to call your functions at specified times or cycles. See chapter “The Scheduler” for more information.
+
+    #!/usr/bin/env python3
+
+    import logging
+    from datetime import datetime, timedelta
+
+    logger = logging.getLogger('')
+
+    class Myplugin():
+
+    def __init__(self, smarthome, Paraeter1= False):
+    logger.info('Init MyPlugin')
+	self._sh=smarthome
+	…
+
+    def run(self):
+        self.alive = True
+
+    def stop(self):
+        self.alive = False
+
+    def parse_item(self, item):
+        if 'my_parameter' in item.conf:
+            value = item.conf['my_parameter']
+            return self.update_item
+        else:
+            return None
+
+    def parse_logic(self, logic):
+        if 'xxx' in logic.conf:
+            # self.function(logic['name'])
+            pass
+
+    def update_item(self, item, caller=None, source=None, dest=None):
+	…
+
+    def bla(self):
+        logger.info("bla")
+
+First you import certain things you need and get acess to the logger. The logger allows you to log output of your plugin into the smarthome.log file. Then you start you class. The classname has to match the classname parameter in the plugin.conf file. Afterwards you define the required functions.
