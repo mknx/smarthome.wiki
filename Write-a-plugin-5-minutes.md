@@ -12,16 +12,20 @@ The file plugin.conf is normally located in the directory /usr/smarthome/etc. It
 
 Let's look at the parameters:
 
-    [myplugin]
+`[myplugin]`
+
 This is the name you give to the plugin. You can choose whatever you like. 
 
-    class_name
+`class_name`
+
 The Parameter class_name is of course the class name you give to the new python class in the plugin. It has to match the class name in your python code as described in the following section.
 
-    class_path
+`class_path`
+
 The class_path parameter tells smarthome.py where to find the python code of the plugin. The example in the box means that your code is in the file /usr/smarthome/plugins/myplugin/__init__.py
 
-    Parameter1
+`Parameter1`
+
 You can add several parameters to the init file that are passed to your plugin during initialization. You can use them to set it up in a proper way.
 
 ##The file plugins/myplugin/__init__.py:
@@ -68,18 +72,22 @@ In addition you need to write your own functions for the plugin. Normally those 
 
 First you import certain things you need and get acess to the logger. The logger allows you to log output of your plugin into the smarthome.log file. Then you start you class. The classname has to match the classname parameter in the plugin.conf file. Afterwards you define the required functions.
 
-    def __init__(self, smarthome, Parameter1 = False):
+`def __init__(self, smarthome, Parameter1 = False):`
+
 The function __init__ is called once when smarthome.py initializes before the items are loaded. Here you place the code that is needed to initialize you plugin. For example you can open a serial port if you need to communicate to an external device, open files, initialize other variables you need and so on.
 The function receives the parameter “smarthome” which gives access to the smarthome.py functions. You should save the value in a variable for later use like in the example above.
 Other parameter values are received from the file plugin.conf. You can default values for the case that the parameter is not defined in the plugin.conf file. It is a good practice to log your plugin name to the smarthome.log file.
 
-    def run(self):
+`def run(self):`
+
 The function run is called once when smarthome.py starts. Run is executed after all items are loaded. You need to set the variable self.alive=True here.
 
-    def stop(self):
+`def stop(self):`
+
 This is called when smarthome.py shuts down. This is the right place to close files and data connections. You need to set the variable self.alive=False here.
 
-    def parse_item(self, item):
+`def parse_item(self, item):`
+
 The function parse_item is called for each item during startup when smarthome.py reads the item.conf file. You can access item parameters and start according action here. For example you have the following item defined in …/items/smarthome.conf
 
     [upstairs]
@@ -101,19 +109,23 @@ You can access the parameter ivalue using the following code:
 Here you check if the parameter ivalue is defined in the item. It case it is, the variable ad is set to the parameter value and the function update_item is returned. By that the function update_item is called each time when the item changes. Each time the lamp is switched on or off by KNX or something else, the function update_item is called.
 If the parameter ivalue is not in the item definition, nothing is done and a change of the item does not affect you plugin at all.
 
-    def parse_logic(self, logic):
-No description here so far.
+`def parse_logic(self, logic):`
 
-    def update_item(self, item, caller=None, source=None, dest=None):
+No description here so far. Someone else may write this :-)
+
+`def update_item(self, item, caller=None, source=None, dest=None):`
+
 This function is called each time an item changes. It receives several parameters:
 
-    caller
+`caller`
+
 This is a string that identifies the one who changed the item. It’s value is e.g. KNX if the item has been changed by the KNX plugin.
 
-    source
+`source`
+
 …
 
-    dest
+`dest`
 …
 
 Besides those pre-defined functions you can define additional functions that are needed for your plugin.
@@ -134,19 +146,24 @@ The scheduler is one of the most important functions of smarthome.py. It is the 
 
 scheduler.add adds an entry to the scheduler. You need to call it with at least three parameters, the name, object and one timing parameter. 
 
-    name=string
+`name=string`
+
 This is a string value which is the name you give to the scheduler entry. You need the name in case you want to remove the entry from the scheduler.
 
-    obj=function
+`obj=function`
+
 Obj is a function that has been defined in your plugin. This function will be called by the scheduler. If you want to pass arguments to the function use **kwargs (see description of parameter value below).
 
-    cron
+`cron`
+
 …
 
-    cycle=int
+`cycle=int`
+
 Cycle is an integer value of seconds. It tells the scheduler to call your function defined by obj regularly. If you set cycles to 60 your function will be called each 60 seconds as long as long as smarthome.py is up.
 
-    value
+`value`
+
 The parameter value allows you to pass parameters to the function that is called be the scheduler. You can use a keyworded variable list of parameters. Define you function in the following way:
 
     _bla(self, **kwargs):
@@ -163,10 +180,12 @@ In that case you should call the scheduler with a value list:
 
 ****Warning: Passing values via the scheduler only woks when the scheduler is called with one single trigger time using the “next” parameter. When the scheduler is called with cycle, no parameters are passed to the called function.
 
-    offset=int
+`offset=int`
+
 Offset is a value in seconds that works together with cycle. It defines the delay of the first trigger after the plugin is initialized. For example: You set offset to 20 and cycle to 10. The scheduler will trigger the first time 20 seconds after initialization and then each 10 seconds. If you do not define offset or set it to none, smartzhome.py will choose a random value between 10 and 15 seconds.
 
-    next=dateobject
+`next=dateobject`
+
 Next is a time object that tells the scheduler to trigger once at a specified time. It is a date object that you create e.g. using datetime like here:
 
     nd=datetime.strptime('Jan 14 2015 8:09PM','%b %d %Y %I:%M%p').replace(tzinfo=self._sh.tzinfo())
@@ -176,7 +195,8 @@ Important: It is important to include the time zone info in the object. Otherwis
     self._sh.scheduler.remove(name)
 The function remove removes an entry from the scheduler.
 
-    Name=string
+`Name=string`
+
 Name is a string value with the name of the entry.
 
 ##Modifying Items
@@ -184,14 +204,15 @@ Name is a string value with the name of the entry.
 
 Return_item allows you to modify an item by its name.
 
-    Item=string
+`Item=string`
+
 Name of the item e.g. Floor1.Room1.Lamp1
 
-    value=boolean
+`value=boolean`
+
 The value that the item is set to. For a binary item is it True or False
 
-    Caller=string
-A name you choose the names the one who made the change to the item. This is passed caller argument of the function update_item.
+`Caller=string`
 
-#Summary
+A name you choose the names the one who made the change to the item. This is passed caller argument of the function update_item.
 
