@@ -9,3 +9,17 @@ The file plugin.conf is normally located in the directory /usr/smarthome/etc. It
         class_name = Myplugin
         class_path = plugins.myplugin
         Parameter1 = 42
+
+Let's look at the parameters:
+
+    [myplugin]
+This is the name you give to the plugin. You can choose whatever you like. 
+
+    class_name
+The Parameter class_name is of course the class name you give to the new python class in the plugin. It has to match the class name in your python code as described in the following section.
+
+    class_path
+The class_path parameter tells smarthome.py where to find the python code of the plugin. The example in the box means that your code is in the file /usr/smarthome/plugins/myplugin/__init__.py
+
+    Parameter1
+You can add several parameters to the init file that are passed to your plugin during initialization. You can use them to set it up in a proper way.
