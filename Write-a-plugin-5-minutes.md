@@ -4,3 +4,8 @@ Plugins are additions to the smarthome.py code that enable additional functions.
 
 ##The plugin configuration file
 The file plugin.conf is normally located in the directory /usr/smarthome/etc. It tells smarthome.py which plugins to load and where to find them. The following box is a typical entry for your new plugin in that file.
+
+    [myplugin]
+        class_name = Myplugin
+        class_path = plugins.myplugin
+	Parameter1 = 42
