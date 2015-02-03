@@ -17,6 +17,7 @@ Let's look at the parameters:
 This is the name you give to the plugin. You can choose whatever you like. 
 
 `class_name`
+
 The Parameter class_name is of course the class name you give to the new python class in the plugin. It has to match the class name in your python code as described in the following section.
 
 `class_path`
