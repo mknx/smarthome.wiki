@@ -83,12 +83,12 @@ This is called when smarthome.py shuts down. This is the right place to close fi
 The function parse_item is called for each item during startup when smarthome.py reads the item.conf file. You can access item parameters and start according action here. For example you have the following item defined in …/items/smarthome.conf
 
     [upstairs]
-      [[lamp]]
-	 type = bool
-         visu_acl = rw
-         ivalue = 1
-         knx_dpt = 1
-         …
+        [[lamp]]
+            type = bool
+            visu_acl = rw
+            ivalue = 1
+            knx_dpt = 1
+            …
 
 You can access the parameter ivalue using the following code:
 
@@ -149,3 +149,22 @@ Cycle is an integer value of seconds. It tells the scheduler to call your functi
     value
 The parameter value allows you to pass parameters to the function that is called be the scheduler. You can use a keyworded variable list of parameters. Define you function in the following way:
 
+    _bla(self, **kwargs):
+        if 'heinz' in kwargs:
+            logger.info("found")
+            em = kwargs['heinz']
+
+In that case you should call the scheduler with a value list:
+
+    self._sh.scheduler.add('name',
+                           self._bla,
+                           value={'heinz': bla, 'tom': 10},
+                           next=_ndate)
+
+****Warning: Passing values via the scheduler only woks when the scheduler is called with one single trigger time using the “next” parameter. When the scheduler is called with cycle, no parameters are passed to the called function.
+
+    offset=int
+Offset is a value in seconds that works together with cycle. It defines the delay of the first trigger after the plugin is initialized. For example: You set offset to 20 and cycle to 10. The scheduler will trigger the first time 20 seconds after initialization and then each 10 seconds. If you do not define offset or set it to none, smartzhome.py will choose a random value between 10 and 15 seconds.
+
+    next=dateobject
+Next is a time object that tells the scheduler to trigger once at a specified time. It is a date object that you create e.g. using datetime like here:
