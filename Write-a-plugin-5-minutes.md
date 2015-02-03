@@ -38,7 +38,7 @@ In addition you need to write your own functions for the plugin. Normally those 
     class Myplugin():
 
     def __init__(self, smarthome, Paraeter1= False):
-    logger.info('Init MyPlugin')
+        logger.info('Init MyPlugin')
 	self._sh=smarthome
 	…
 
@@ -67,3 +67,85 @@ In addition you need to write your own functions for the plugin. Normally those 
         logger.info("bla")
 
 First you import certain things you need and get acess to the logger. The logger allows you to log output of your plugin into the smarthome.log file. Then you start you class. The classname has to match the classname parameter in the plugin.conf file. Afterwards you define the required functions.
+
+    def __init__(self, smarthome, Parameter1 = False):
+The function __init__ is called once when smarthome.py initializes before the items are loaded. Here you place the code that is needed to initialize you plugin. For example you can open a serial port if you need to communicate to an external device, open files, initialize other variables you need and so on.
+The function receives the parameter “smarthome” which gives access to the smarthome.py functions. You should save the value in a variable for later use like in the example above.
+Other parameter values are received from the file plugin.conf. You can default values for the case that the parameter is not defined in the plugin.conf file. It is a good practice to log your plugin name to the smarthome.log file.
+
+    def run(self):
+The function run is called once when smarthome.py starts. Run is executed after all items are loaded. You need to set the variable self.alive=True here.
+
+    def stop(self):
+This is called when smarthome.py shuts down. This is the right place to close files and data connections. You need to set the variable self.alive=False here.
+
+    def parse_item(self, item):
+The function parse_item is called for each item during startup when smarthome.py reads the item.conf file. You can access item parameters and start according action here. For example you have the following item defined in …/items/smarthome.conf
+
+    [upstairs]
+      [[lamp]]
+	 type = bool
+         visu_acl = rw
+         ivalue = 1
+         knx_dpt = 1
+         …
+
+You can access the parameter ivalue using the following code:
+
+    if 'ivalue' in item.conf:
+        ad=item.conf['ivalue']
+        return self.update_item
+    else:
+        return None
+
+Here you check if the parameter ivalue is defined in the item. It case it is, the variable ad is set to the parameter value and the function update_item is returned. By that the function update_item is called each time when the item changes. Each time the lamp is switched on or off by KNX or something else, the function update_item is called.
+If the parameter ivalue is not in the item definition, nothing is done and a change of the item does not affect you plugin at all.
+
+    def parse_logic(self, logic):
+No description here so far.
+
+    def update_item(self, item, caller=None, source=None, dest=None):
+This function is called each time an item changes. It receives several parameters:
+
+    caller
+This is a string that identifies the one who changed the item. It’s value is e.g. KNX if the item has been changed by the KNX plugin.
+
+    source
+…
+
+    dest
+…
+
+Besides those pre-defined functions you can define additional functions that are needed for your plugin.
+
+#Smarthome.py functions
+##The Scheduler
+The scheduler is one of the most important functions of smarthome.py. It is the main time machine that starts functions at specified times. In order for your own functions to be executed you need to propagate them to the scheduler. You do this by calling certain scheduler functions. The scheduler is part of smarthome.py, so you need to access it using the variable you defined in the __init__ function. The most important function is add:
+
+
+    self._sh.scheduler.add(name,
+                           obj,
+                           prio=3,
+                           cron=None,
+                           cycle=None,
+                           value=None,
+                           offset=None,
+                           next=None)
+
+scheduler.add adds an entry to the scheduler. You need to call it with at least three parameters, the name, object and one timing parameter. 
+
+    name=string
+This is a string value which is the name you give to the scheduler entry. You need the name in case you want to remove the entry from the scheduler.
+
+    obj=function
+Obj is a function that has been defined in your plugin. This function will be called by the scheduler. If you want to pass arguments to the function use **kwargs (see description of parameter value below).
+
+    cron
+…
+
+    cycle=int
+Cycle is an integer value of seconds. It tells the scheduler to call your function defined by obj regularly. If you set cycles to 60 your function will be called each 60 seconds as long as long as smarthome.py is up.
+
+    value
+The parameter value allows you to pass parameters to the function that is called be the scheduler. You can use a keyworded variable list of parameters. Define you function in the following way:
+
