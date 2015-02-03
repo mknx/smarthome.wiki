@@ -23,3 +23,7 @@ The class_path parameter tells smarthome.py where to find the python code of the
 
     Parameter1
 You can add several parameters to the init file that are passed to your plugin during initialization. You can use them to set it up in a proper way.
+
+##The file plugins/myplugin/__init__.py:
+The next thing you need is the plugin itself. The main code is in the file …/plugins/myplugin/__init__.py. All plugins have the same structure. There are several functions that need to exist which are called by smarthome.py at certain events. For ease of use you can find a skeleton at …/plugnis/skeleton. 
+In addition you need to write your own functions for the plugin. Normally those functions are executed by the sharthome.py scheduler. You can program the scheduler to call your functions at specified times or cycles. See chapter “The Scheduler” for more information.
