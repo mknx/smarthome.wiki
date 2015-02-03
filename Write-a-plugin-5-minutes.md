@@ -122,7 +122,7 @@ Besides those pre-defined functions you can define additional functions that are
 ##The Scheduler
 The scheduler is one of the most important functions of smarthome.py. It is the main time machine that starts functions at specified times. In order for your own functions to be executed you need to propagate them to the scheduler. You do this by calling certain scheduler functions. The scheduler is part of smarthome.py, so you need to access it using the variable you defined in the __init__ function. The most important function is add:
 
-
+###Add
     self._sh.scheduler.add(name,
                            obj,
                            prio=3,
@@ -168,3 +168,30 @@ Offset is a value in seconds that works together with cycle. It defines the dela
 
     next=dateobject
 Next is a time object that tells the scheduler to trigger once at a specified time. It is a date object that you create e.g. using datetime like here:
+
+    nd=datetime.strptime('Jan 14 2015 8:09PM','%b %d %Y %I:%M%p').replace(tzinfo=self._sh.tzinfo())
+Important: It is important to include the time zone info in the object. Otherwise the scheduler will crash. Here we use the time zone info from smarthome.py.
+
+###Remove
+    self._sh.scheduler.remove(name)
+The function remove removes an entry from the scheduler.
+
+    Name=string
+Name is a string value with the name of the entry.
+
+##Modifying Items
+    sh.return_item(item)(value, caller)
+
+Return_item allows you to modify an item by its name.
+
+    Item=string
+Name of the item e.g. Floor1.Room1.Lamp1
+
+    value=boolean
+The value that the item is set to. For a binary item is it True or False
+
+    Caller=string
+A name you choose the names the one who made the change to the item. This is passed caller argument of the function update_item.
+
+#Summary
+
