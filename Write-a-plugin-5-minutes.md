@@ -8,4 +8,4 @@ The file plugin.conf is normally located in the directory /usr/smarthome/etc. It
     [myplugin]
         class_name = Myplugin
         class_path = plugins.myplugin
-	Parameter1 = 42
+        Parameter1 = 42
