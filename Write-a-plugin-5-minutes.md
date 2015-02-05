@@ -106,7 +106,9 @@ You can access the parameter ivalue using the following code:
     else:
         return None
 
-Here you check if the parameter ivalue is defined in the item. It case it is, the variable ad is set to the parameter value and the function update_item is returned. By that the function update_item is called each time when the item changes. Each time the lamp is switched on or off by KNX or something else, the function update_item is called.
+Here you check if the parameter ivalue is defined in the item. It case it is, the variable ad is set to the parameter value and the function update_item is returned. The function update_item is called each time when the item changes. Each time the lamp is switched on or off by KNX or something else, the function update_item is called.
+The paramter values are always string values. Even if you set ivalue=1 in the plugin.conv your code
+will receive the string '1'. If you need a number you must convert it on your own.
 If the parameter ivalue is not in the item definition, nothing is done and a change of the item does not affect you plugin at all.
 
 `def parse_logic(self, logic):`
