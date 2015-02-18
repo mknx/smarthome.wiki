@@ -201,20 +201,27 @@ The function remove removes an entry from the scheduler.
 
 Name is a string value with the name of the entry.
 
-##Modifying Items
-    sh.return_item(item)(value, caller)
+##Finding Items
+    sh.return_item(item_path)
 
-Return_item allows you to modify an item by its name.
+Return_item allows you to find an item by its name.
 
-`Item=string`
+`item_path=string`
 
-Name of the item e.g. Floor1.Room1.Lamp1
+The path of the item as defined in the items configuration file e.g. Floor1.Room1.Lamp1.
+The function returns the item object which can be called to modify the value or access other
+properties.
 
-`value=boolean`
+##Modifiy Items
+An item can be modified by calling it like a function.
 
-The value that the item is set to. For a binary item is it True or False
+`item(value, caller)`
 
-`Caller=string`
+`value`
+
+The value that the item is set to. For a binary item is it True or False. 
+
+`caller=string`
 
 A name you choose the names the one who made the change to the item. This is passed caller argument of the function update_item.
 
