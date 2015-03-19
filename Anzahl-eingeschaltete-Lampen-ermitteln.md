@@ -1,5 +1,5 @@
 ### Ziel ###
-Ermittlung der Anzahl der eingeschalteten Lampen ermitteln.
+Anzahl und Position der eingeschalteten Lampen ermitteln und visualisieren.
 
 ### Logik ###
 Es werden alle Lichter gesucht, die nicht auf Taster oder Level enden und die nicht in Zentral definiert sind. Die eingeschalteten Lichter werden als Link zum Ausschalten gespeichert, so dass sie bequem später ausgeschaltet werden können.
