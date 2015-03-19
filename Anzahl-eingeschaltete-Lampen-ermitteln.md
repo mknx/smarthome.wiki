@@ -3,7 +3,8 @@ Ermittlung der Anzahl der eingeschalteten Lampen ermitteln.
 
 ### Logik ###
 Es werden alle Lichter gesucht, die nicht auf Taster oder Level enden und die nicht in Zentral definiert sind. Die eingeschalteten Lichter werden als Link zum Ausschalten gespeichert, so dass sie bequem später ausgeschaltet werden können.
-####light.conf####
+
+####/usr/local/smarthome/logics/light.py#### 
 ```
 #!/usr/bin/env python
 
@@ -37,8 +38,19 @@ sh.zentral.zaehler.licht.namen(namen.strip())
 # Logging
 logger.info("Es sind {0} Lichter an. ( {1})".format(str(sh.zentral.zaehler.licht.anzahl()), sh.zentral.zaehler.licht.namen()))
 ```
-In der Zentral.config habe ich Elemente definiert, die die ermittelten Werte aufnehmen.
-####Zentral.conf####
+
+Die Logik aktiviert man unter etc/logic.conf mit dem Eintrag von:
+
+####/usr/local/smarthome/etc/logic.conf####
+```
+[lichter]
+    filename = light.py
+    watch_item = *.licht.*
+```
+
+
+In der Zentral.conf habe ich Elemente definiert, die die ermittelten Werte aufnehmen.
+####/usr/local/smarthome/items/Zentral.conf####
 ```
 # /usr/local/smarthome/items/Zentral.conf
 [zentral]
