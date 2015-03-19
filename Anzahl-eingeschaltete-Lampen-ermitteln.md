@@ -4,7 +4,7 @@ Ermittlung der Anzahl der eingeschalteten Lampen ermitteln.
 ### Logik ###
 Es werden alle Lichter gesucht, die nicht auf Taster oder Level enden und die nicht in Zentral definiert sind. Die eingeschalteten Lichter werden als Link zum Ausschalten gespeichert, so dass sie bequem später ausgeschaltet werden können.
 
-####/usr/local/smarthome/logics/light.py#### 
+#### /usr/local/smarthome/logics/light.py ####
 ```
 #!/usr/bin/env python
 
@@ -41,7 +41,7 @@ logger.info("Es sind {0} Lichter an. ( {1})".format(str(sh.zentral.zaehler.licht
 
 Die Logik aktiviert man unter etc/logic.conf mit dem Eintrag von:
 
-####/usr/local/smarthome/etc/logic.conf####
+#### /usr/local/smarthome/etc/logic.conf ####
 ```
 [lichter]
     filename = light.py
@@ -50,7 +50,7 @@ Die Logik aktiviert man unter etc/logic.conf mit dem Eintrag von:
 
 
 In der Zentral.conf habe ich Elemente definiert, die die ermittelten Werte aufnehmen.
-####/usr/local/smarthome/items/Zentral.conf####
+#### /usr/local/smarthome/items/Zentral.conf ####
 ```
 # /usr/local/smarthome/items/Zentral.conf
 [zentral]
@@ -73,8 +73,9 @@ In der Zentral.conf habe ich Elemente definiert, die die ermittelten Werte aufne
 ```
 ### Items ###
 Folgende Items werden benötigt.
+
+#### /usr/local/smarthome/items/OG.conf ####
 ```
-# /usr/local/smarthome/items/OG.conf
 [eg]
 	name = Erdgeschoß
 	[[flur]]
@@ -97,7 +98,7 @@ Folgende Items werden benötigt.
 ### HTML-Seite ###
 Die ermittelten Werte können nun in einer HTML-Seite wie folgt angezeigt werden
 ```
-			Es sind <strong>{{ basic.value('zentral.zaehler.licht.anzahl.1', 'zentral.zaehler.licht.anzahl', '', '') }}</strong> Lichter an
-			<br/>
-			( {{ basic.value('zentral.zaehler.licht.namen.1', 'zentral.zaehler.licht.namen', '', '') }} )
+Es sind <strong>{{ basic.value('zentral.zaehler.licht.anzahl.1', 'zentral.zaehler.licht.anzahl', '', '') }}</strong> Lichter an
+<br/>
+( {{ basic.value('zentral.zaehler.licht.namen.1', 'zentral.zaehler.licht.namen', '', '') }} )
 ```
