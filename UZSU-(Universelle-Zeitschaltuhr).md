@@ -48,7 +48,8 @@ Am Ende der Datei, dies hier einfügen:
 [Dokumentation des Plugin](https://github.com/mknx/smarthome/tree/develop/plugins/uzsu)
 
 ## Visu
-[Quelle](https://github.com/mworion/uzsu_widget)
+[Quelle](https://github.com/mworion/uzsu_widget). Stable auf master, develop ist develop !
+Aktuell Stand v2.0 auf master
 
 visu.js in eigene visu.js einfügen (falls schon eine vorhanden), oder ins eigene visu-Verzeichnis (pages/MeineVisu) kopieren.
 
