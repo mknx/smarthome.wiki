@@ -4,6 +4,8 @@ Nachdimmen von Lampen auf einen bestimmten Wert um das Licht nachts gedimmt einz
 ### Logik ###
 Die Logik pürft ob globale oder lokale Voraussetzungen für das Nachdimmen gegeben sind. Wenn ja wird gedimmt, ansonsten nichts gemacht. 
 Das lokale Item überschreibt dabei das globale Item, somit lassen sich Lampen einzeln auf Uhrzeiten etc. konfigurieren, alle zentral oder auch gemischt nachdimmen. 
+Nur wenn beim Item das "nachdimm_wert"  Attribut konfiguriert ist, wird durch die Logik nachgedimmt.
+
 
 Die Logik wird unter logics/nachdimmen.py gespeichert.
 #### /usr/local/smarthome/logics/nachdimmen.py ####
