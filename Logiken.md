@@ -14,4 +14,4 @@ Auch die Migration von linknx oder wiregate Plugins sollte mit dieser Seite unte
 * [Zirkulationspumpe](https://github.com/mknx/smarthome/wiki/Logik-Zirkulation-Anwesend-Warmwasser-Pulsweite)
 * [Add Snom Phonebook Entryp](https://github.com/mknx/smarthome/wiki/Phonebook)
 * [Weather-Underground (wunderground)](Weather-Underground-(wunderground))
-* [Nachdimmen] von Licht ab einer bestimmten Uhrzeit
+* [Nachdimmen von Licht ab einer bestimmten Uhrzeit](Nachdimmen)
