@@ -54,3 +54,60 @@ Die Logik aktiviert man unter etc/logic.conf mit dem Eintrag von:
 ```
 
 ### Items ###
+#### items/zentral.conf ####
+```
+[zentral]
+   [[nachdimmen]]
+      type = bool
+      knx_dpt = 1
+      visu_acl = rw
+      knx_send = 1/0/3
+      knx_cache = 1/0/3
+      [[[uzsu]]]
+         type=dict
+         uzsu_item=zentral.nachdimmen
+         cache=True
+         visu_acl=rw
+```
+#### items/nachdimm_test.conf ####
+``` 
+[test]
+   [[testlichtB]]
+      type = bool
+      knx_dpt = 1
+      visu_acl = rw
+      knx_send = 7/7/5
+      knx_cache = 7/7/5
+      nachdimm_wert = 20
+      [[[helligkeit]]]
+            type = num
+            visu_acl = rw
+            knx_dpt = 5
+            knx_cache = 7/7/95
+            enforce_updates = yes
+            knx_send = 7/7/93
+
+   [[testlicht]]
+      type = bool
+      knx_dpt = 1
+      visu_acl = rw
+      knx_send = 7/7/1
+      knx_cache = 7/7/2
+      nachdimm_wert = 45
+      [[[nachdimmen]]]
+         type = bool
+         visu_acl = rw
+      [[[helligkeit]]]
+            type = num
+            visu_acl = rw
+            knx_dpt = 5
+            knx_cache = 7/7/85
+            enforce_updates = yes
+            knx_send = 7/7/83
+
+      [[[uszu]]]
+         type=dict
+         uzsu_item=test.testlicht.nachdimmen
+         cache=True
+         visu_acl=rw
+```
