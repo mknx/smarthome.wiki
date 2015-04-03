@@ -72,6 +72,7 @@ Die UZSU kann in drei Modi angezeigt werden (bis v2.0)
 * default = '0', 
 * profi mode = '1'  (value, time, rrule direct input)
 * mixed mode = '2' features of '0' design of 1
+
 Ab Version 3 entfällt der mixed mode zugunsten einer einblendbaren Expertenzeile
 
 Dies wird als vierter Parameter übergeben, z.B.
