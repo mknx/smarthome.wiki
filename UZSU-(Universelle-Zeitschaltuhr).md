@@ -34,14 +34,13 @@ Am Ende der Datei, dies hier einfügen:
 
     [eg]
         [[Treppe]]
-            [[[Schaltuhr]]]
-                type=dict
-                uzsu_item=eg.Treppe.B.An_Aus
-                cache=True
-                visu_acl=rw
-            [[[B]]]
-                [[[[An_Aus]]]]
-                    type = bool
+            [[[An_Aus]]]
+                type = bool
+                [[[[Schaltuhr]]]]
+                    type=dict
+                    uzsu_item=eg.Treppe.An_Aus
+                    cache=True
+                    visu_acl=rw
 
 
 ##Plugin-Dokumentation
@@ -49,7 +48,9 @@ Am Ende der Datei, dies hier einfügen:
 
 ## Visu
 [Quelle](https://github.com/mworion/uzsu_widget). Stable auf master, develop ist develop !
-Aktuell Stand v2.0 auf master
+Aktuell Stand: 
+master branch: v2.01
+develop branch v3 RC1
 
 visu.js in eigene visu.js einfügen (falls schon eine vorhanden), oder ins eigene visu-Verzeichnis (pages/MeineVisu) kopieren.
 
@@ -67,11 +68,11 @@ Weitere Dokumentation findet sich in der widget_uzsu.html.
 
 ## Erweiterte Optionen
 
-Die UZSU kann in drei Modi angezeigt werden:
-
+Die UZSU kann in drei Modi angezeigt werden (bis v2.0)
 * default = '0', 
-* expert mode = '1'  (value, time, rrule direct input)
+* profi mode = '1'  (value, time, rrule direct input)
 * mixed mode = '2' features of '0' design of 1
+Ab Version 3 entfällt der mixed mode zugunsten einer einblendbaren Expertenzeile
 
 Dies wird als vierter Parameter übergeben, z.B.
 
