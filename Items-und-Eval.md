@@ -1,4 +1,4 @@
-[Min/Max Werte](wiki/Max---Min-Werte-von-Temperaturen)
+[Min/Max Werte](Max---Min-Werte-von-Temperaturen)
 
 [Tag/Nacht](wiki/Tag-Nacht)
 
