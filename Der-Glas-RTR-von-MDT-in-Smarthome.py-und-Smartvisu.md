@@ -143,12 +143,12 @@ Unten rechts gibt es jetzt einen Shifter welcher ein Heizungsicon abhängig vom 
 anzeigt. Somit wird das Icon abhängig vom Stellwert immer roter. 
 
     /**
-     * Standard RTR (Room Temperatur Regulator) (MDT)
+     * MDT Glass RTR (Room Temperatur Regulator)
      *
      */
     {% macro rtr(id, gad_actual, gad_set_value, gad_set, gad_status, gad_heat_value, gad_uzsu, step) %}
-        {% import "basic.html" as basic %}
-        {% import "widget_uzsu.html" as uzsu %}
+    {% import "basic.html" as basic %}
+    {% import "widget_uzsu.html" as uzsu %}
 
     <div id="{{ uid(page, id) }}" data-widget="device.rtr" data-step="{{ step|default(0.5) }}" class="rtr">
 
