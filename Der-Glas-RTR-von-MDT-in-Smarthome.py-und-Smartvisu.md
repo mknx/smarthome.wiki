@@ -59,41 +59,41 @@ Form. Daher werden sie hier nicht verwendet.
 Zu den Gruppenadressen bauen wir uns jetzt die Items:
 
     [OG]
-  [[Tobias]]
-    [[[FensterAuf]]]
-       type = bool
-       visu_acl = r
-       knx_dpt = 1
-       knx_listen = 0/1/0
-       knx_init = 0/1/0
-    [[[DachfensterAuf]]]
-       type = bool
-       visu_acl = r
-       knx_dpt = 1
-       knx_listen = 0/1/2
-       knx_init = 0/1/2
-    [[[Heizung]]]
-      [[[[ist]]]]
-	type = num
-	visu_acl = rw
-	knx_dpt = 9
-	knx_init = 0/4/0
-	knx_listen = 0/4/0
-	sqlite = yes
-      [[[[soll]]]]
-	type = num
-	visu_acl = rw
-	knx_dpt = 9
-	knx_init = 0/4/1
-	knx_listen = 0/4/1
-	sqlite = yes
-      [[[[sollwertverschiebung]]]]
-	type = num
-	visu_acl = rw
-	knx_dpt = 9
-	knx_init = 0/4/2
-	knx_listen = 0/4/2
-	knx_send = 0/4/2
+      [[Tobias]]
+        [[[FensterAuf]]]
+          type = bool
+          visu_acl = r
+          knx_dpt = 1
+          knx_listen = 0/1/0
+          knx_init = 0/1/0
+        [[[DachfensterAuf]]]
+          type = bool
+          visu_acl = r
+          knx_dpt = 1
+          knx_listen= 0/1/2
+          knx_init = 0/1/2
+        [[[Heizung]]]
+          [[[[ist]]]]
+            type = num
+            visu_acl = rw
+            knx_dpt = 9
+            knx_init = 0/4/0
+            knx_listen = 0/4/0
+            sqlite = yes
+            [[[[soll]]]]
+              type = num
+              visu_acl = rw
+              knx_dpt = 9
+              knx_init = 0/4/1
+              knx_listen = 0/4/1
+              sqlite = yes
+            [[[[sollwertverschiebung]]]]
+              type = num
+              visu_acl = rw
+              knx_dpt = 9
+              knx_init = 0/4/2
+              knx_listen = 0/4/2
+              knx_send = 0/4/2
       [[[[stellwert]]]]
         type = num
 	visu = true
