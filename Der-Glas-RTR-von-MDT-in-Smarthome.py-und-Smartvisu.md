@@ -15,7 +15,7 @@ und dargestellt.
 Dazu müssen etliche Einstellungen zueinander passen. Fangen wir zunächst 
 mit dem RTR an.
 
-# Den RTR parametrieren:
+## Den RTR parametrieren:
 In der ETS vergibt man sechs Gruppenadressen wie in folgendem Bild:
 
 ![Screenshot](http://www.buchmann.ruhr/smarthome/ets2.png)
@@ -55,7 +55,7 @@ gesendet wird (siehe oben). Daher ist die Visu immer mit dem RTR synchron.
 Die RTR Objekte 25 und 30 senden zwar auch den Status, aber in anderer 
 Form. Daher werden sie hier nicht verwendet.
 
-# Die Items:
+## Die Items:
 Zu den Gruppenadressen bauen wir uns jetzt die Items:
 
     [OG]
@@ -136,7 +136,7 @@ So geht der RTR immer auf frost wenn eines der beiden Fenster geöffnet ist
 und nur dann wieder zurück wenn beide Fenster geschlossen sind. 
 Kommen wir jetzt zur Visu.
 
-#Die Visu
+##Die Visu
 Hier wurde das RTR Widget welches in der Smartvisu bereits vorhanden ist etwas angepasst.
 Ich habe alles rausgenommen was nicht notwendig ist und die UZSU hinzugefügt. 
 Unten rechts gibt es jetzt einen Shifter welcher ein Heizungsicon abhängig vom Stellwert
