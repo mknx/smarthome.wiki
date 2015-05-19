@@ -58,8 +58,7 @@ Form. Daher werden sie hier nicht verwendet.
 # Die Items:
 Zu den Gruppenadressen bauen wir uns jetzt die Items:
 
-`
-[OG]
+    [OG]
   [[Tobias]]
     [[[FensterAuf]]]
        type = bool
@@ -121,7 +120,7 @@ Zu den Gruppenadressen bauen wir uns jetzt die Items:
            uzsu_item = OG.Tobias.Heizung.status
            visu_acl = rw
            cache = True
-    `
+    
 Hier ist jeder der oben genannten Gruppenadresse ein Item zugeordnet. Zusätzlich liegt
 auf dem Status eine Uhr damit z.B. Nachtmodus zeitgesteuert erfolgen kann. 
 Die beiden Items für die beiden Fenster steuern über eine Logik das Item frost:
