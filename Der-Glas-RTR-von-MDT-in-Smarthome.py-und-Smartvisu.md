@@ -18,7 +18,7 @@ mit dem RTR an.
 # Den RTR parametrieren:
 In der ETS vergibt man sechs Gruppenadressen wie in folgendem Bild:
 
-Bild
+![Screenshot](http://www.buchmann.ruhr/smarthome/ets2.png)
 
 Temperaturmesswert ist die aktuell im Raume gemessene Temperatur. 
 Die Sollwertverschiebung bezeichnet die manuell (am RTR oder in der Visu)
@@ -32,10 +32,10 @@ Anwesend, Abwesend, Nacht. Das ist sozusagen eine Zusammenfassung der Objekte 11
 und 13 in einem Byte. Daher benötigen wir die Objekte 11 und 12 hier nicht.
 Dieser Status hat folgende Werte:
 
-Frost: 04
-Nacht: 03
-Anwesend: 01
-Abwesend: 02
+  Frost: 04
+  Nacht: 03
+  Anwesend: 01
+  Abwesend: 02
 
 Der Oberste Zustand hat jeweils Priorität heißt: Frost und Nacht 
 gleichzeitig geht nicht. Es bleibt nur Frost übrig. 
@@ -45,7 +45,7 @@ den Status stets zurück. Das ist wichtig für die Anzeige in der Visu.
 Stellwert Heizen ist schliesslich der Wert welcher zum Ventil geht.
 Neben den Gruppenadressen sind folgende Parameter wichtig:
 
-Bild
+![Screenshot](http://www.buchmann.ruhr/smarthome/ets1.png)
 
 Sollwertänderungen senden sorgt dafür das Änderungen welche durch die
 Tasten am RTR vorgenummen werden auch in der Visu sichtbar werden.
