@@ -6,7 +6,7 @@ Diskussionen verteilt und man muss sich alles mühsam zusammensuchen.
 Daher hier mal der Versuch einer kompletten Zusammenfassung des
 Themas. Das Ergebnis sieht in der Smartvisu am Ende so aus:
 
-Bild
+![Screenshot](www.buchmann.ruhr/smarthome/screenshot.png)
 
 Alle Knöpfe liefern die entsprechende Funktion an den RTR 
 der diese auch auf seinem Display richtig anzeigt. Umgekehrt werden 
