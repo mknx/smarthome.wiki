@@ -177,15 +177,15 @@ anzeigt. Somit wird das Icon abhängig vom Stellwert immer roter.
 Die png Dateien für orange gibt es hier. Dort findet sich auch die svg Datei womit ich sie
 erzeugt habe. 
 Zum Schluss wird das Widget in die html Seite eingebunden:
-`
-<div class="block">
-  <div class="set-2" data-role="collapsible-set" data-theme="c" data-content-theme="a" data-mini="true">
-    <div data-role="collapsible" data-collapsed="false">
-      <h3>Heizung</h3>
-      {% import "widget_ext.html" as ext %}
-      {{ ext.rtr('OG.Tobias.Heizung', 'OG.Tobias.Heizung.ist', 'OG.Tobias.Heizung.soll', 'OG.Tobias.Heizung.sollwertverschiebung', 'OG.Tobias.Heizung.status', 'OG.Tobias.Heizung.stellwert','OG.Tobias.Heizung.status.uzsu',0.2) }}
+
+    <div class="block">
+      <div class="set-2" data-role="collapsible-set" data-theme="c" data-content-theme="a" data-mini="true">
+        <div data-role="collapsible" data-collapsed="false">
+          <h3>Heizung</h3>
+          {% import "widget_ext.html" as ext %}
+          {{ ext.rtr('OG.Tobias.Heizung', 'OG.Tobias.Heizung.ist', 'OG.Tobias.Heizung.soll', 'OG.Tobias.Heizung.sollwertverschiebung', 'OG.Tobias.Heizung.status', 'OG.Tobias.Heizung.stellwert','OG.Tobias.Heizung.status.uzsu',0.2) }}
+        </div>
+      </div>
     </div>
-  </div>
-</div>
-`
+
 Das sollte dann so ausschauen wie in dem Beispiel oben. Wenn nicht ist irgendwas falsch. 
