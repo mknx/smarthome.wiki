@@ -226,4 +226,4 @@ The value that the item is set to. For a binary item is it True or False.
 A name you choose the names the one who made the change to the item. This is passed caller argument of the function update_item.
 
 #Summary
-![Summary](http://www.harz-ferienhaus-mohnblume.de/smarthome/plugin1.png)
+![Summary](http://www.harz-ferienhaus-mohnblume.de/smarthome/plugin.png)
