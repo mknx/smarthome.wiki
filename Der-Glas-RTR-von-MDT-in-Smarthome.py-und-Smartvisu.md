@@ -121,36 +121,35 @@ Zu den Gruppenadressen bauen wir uns jetzt die Items:
            uzsu_item = OG.Tobias.Heizung.status
            visu_acl = rw
            cache = True
-`
+    `
 Hier ist jeder der oben genannten Gruppenadresse ein Item zugeordnet. Zusätzlich liegt
 auf dem Status eine Uhr damit z.B. Nachtmodus zeitgesteuert erfolgen kann. 
 Die beiden Items für die beiden Fenster steuern über eine Logik das Item frost:
 
-#!/usr/bin/env python
-#
-
-if (sh.OG.Tobias.FensterAuf()==0) or (sh.OG.Tobias.DachfensterAuf()==0):
-    sh.OG.Tobias.Heizung.frost(1)
-if (sh.OG.Tobias.FensterAuf()==1) and (sh.OG.Tobias.DachfensterAuf()==1):
-    sh.OG.Tobias.Heizung.frost(0)
+    !/usr/bin/env python
+    
+    if (sh.OG.Tobias.FensterAuf()==0) or (sh.OG.Tobias.DachfensterAuf()==0):
+        sh.OG.Tobias.Heizung.frost(1)
+    if (sh.OG.Tobias.FensterAuf()==1) and (sh.OG.Tobias.DachfensterAuf()==1):
+        sh.OG.Tobias.Heizung.frost(0)
 
 So geht der RTR immer auf frost wenn eines der beiden Fenster geöffnet ist
 und nur dann wieder zurück wenn beide Fenster geschlossen sind. 
 Kommen wir jetzt zur Visu.
 
-Die Visu
+#Die Visu
 Hier wurde das RTR Widget welches in der Smartvisu bereits vorhanden ist etwas angepasst.
 Ich habe alles rausgenommen was nicht notwendig ist und die UZSU hinzugefügt. 
 Unten rechts gibt es jetzt einen Shifter welcher ein Heizungsicon abhängig vom Stellwert
 anzeigt. Somit wird das Icon abhängig vom Stellwert immer roter. 
 
-/**
- * Standard RTR (Room Temperatur Regulator) (MDT)
- *
- */
-{% macro rtr(id, gad_actual, gad_set_value, gad_set, gad_status, gad_heat_value, gad_uzsu, step) %}
-    {% import "basic.html" as basic %}
-    {% import "widget_uzsu.html" as uzsu %}
+    /**
+     * Standard RTR (Room Temperatur Regulator) (MDT)
+     *
+     */
+    {% macro rtr(id, gad_actual, gad_set_value, gad_set, gad_status, gad_heat_value, gad_uzsu, step) %}
+        {% import "basic.html" as basic %}
+        {% import "widget_uzsu.html" as uzsu %}
 
     <div id="{{ uid(page, id) }}" data-widget="device.rtr" data-step="{{ step|default(0.5) }}" class="rtr">
 
@@ -179,7 +178,7 @@ anzeigt. Somit wird das Icon abhängig vom Stellwert immer roter.
 Die png Dateien für orange gibt es hier. Dort findet sich auch die svg Datei womit ich sie
 erzeugt habe. 
 Zum Schluss wird das Widget in die html Seite eingebunden:
-
+`
 <div class="block">
   <div class="set-2" data-role="collapsible-set" data-theme="c" data-content-theme="a" data-mini="true">
     <div data-role="collapsible" data-collapsed="false">
@@ -189,5 +188,5 @@ Zum Schluss wird das Widget in die html Seite eingebunden:
     </div>
   </div>
 </div>
-
+`
 Das sollte dann so ausschauen wie in dem Beispiel oben. Wenn nicht ist irgendwas falsch. 
