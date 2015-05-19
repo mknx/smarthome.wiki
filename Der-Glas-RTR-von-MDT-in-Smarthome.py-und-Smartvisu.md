@@ -32,10 +32,10 @@ Anwesend, Abwesend, Nacht. Das ist sozusagen eine Zusammenfassung der Objekte 11
 und 13 in einem Byte. Daher benötigen wir die Objekte 11 und 12 hier nicht.
 Dieser Status hat folgende Werte:
 
-  Frost: 04
-  Nacht: 03
-  Anwesend: 01
-  Abwesend: 02
+    Frost: 04
+    Nacht: 03
+    Anwesend: 01
+    Abwesend: 02
 
 Der Oberste Zustand hat jeweils Priorität heißt: Frost und Nacht 
 gleichzeitig geht nicht. Es bleibt nur Frost übrig. 
