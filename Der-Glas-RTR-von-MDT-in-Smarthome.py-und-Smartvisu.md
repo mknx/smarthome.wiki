@@ -171,7 +171,7 @@ anzeigt. Somit wird das Icon abhängig vom Stellwert immer roter.
             {{ basic.shifter(id~'shift', '', gad_heat_value, icon1~'sani_heating_series_00.png', icon0~'sani_heating_series_00.png',0,90 ) }}
         </div>
     </div>
-{% endmacro %}
+    {% endmacro %}
 
 
 Die png Dateien für orange gibt es hier. Dort findet sich auch die svg Datei womit ich sie
