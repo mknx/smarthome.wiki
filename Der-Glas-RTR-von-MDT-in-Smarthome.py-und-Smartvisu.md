@@ -37,7 +37,7 @@ Dieser Status hat folgende Werte:
     Anwesend: 01
     Abwesend: 02
 
-Der Oberste Zustand hat jeweils Priorität heißt: Frost und Nacht 
+Der oberste Zustand hat jeweils Priorität heißt: Frost und Nacht 
 gleichzeitig geht nicht. Es bleibt nur Frost übrig. 
 Wird der RTR richtig parametriert (nächster Absatz) so meldet er
 den Status stets zurück. Das ist wichtig für die Anzeige in der Visu.
