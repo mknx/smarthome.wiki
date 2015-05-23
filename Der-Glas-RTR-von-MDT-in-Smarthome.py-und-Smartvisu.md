@@ -60,13 +60,13 @@ Zu den Gruppenadressen bauen wir uns jetzt die Items:
 
     [OG]
       [[Tobias]]
-        [[[FensterAuf]]]
+        [[[FensterZu]]]
           type = bool
           visu_acl = r
           knx_dpt = 1
           knx_listen = 0/1/0
           knx_init = 0/1/0
-        [[[DachfensterAuf]]]
+        [[[DachfensterZu]]]
           type = bool
           visu_acl = r
           knx_dpt = 1
@@ -127,9 +127,9 @@ Die beiden Items für die beiden Fenster steuern über eine Logik das Item frost
 
     !/usr/bin/env python
     
-    if (sh.OG.Tobias.FensterAuf()==0) or (sh.OG.Tobias.DachfensterAuf()==0):
+    if (sh.OG.Tobias.FensterZu()==0) or (sh.OG.Tobias.DachfensterZu()==0):
         sh.OG.Tobias.Heizung.frost(1)
-    if (sh.OG.Tobias.FensterAuf()==1) and (sh.OG.Tobias.DachfensterAuf()==1):
+    if (sh.OG.Tobias.FensterZu()==1) and (sh.OG.Tobias.DachfensterZu()==1):
         sh.OG.Tobias.Heizung.frost(0)
 
 So geht der RTR immer auf frost wenn eines der beiden Fenster geöffnet ist
