@@ -174,7 +174,9 @@ anzeigt. Somit wird das Icon abhängig vom Stellwert immer roter.
     {% endmacro %}
 
 
-Die png Dateien für orange gibt es hier. Dort findet sich auch die svg Datei womit ich sie
+Die png Dateien für orange gibt es 
+[hier](http://www.buchmann.ruhr/smarthome/sani_heating_series.zip). 
+Dort findet sich auch die svg Datei womit ich sie
 erzeugt habe. 
 Zum Schluss wird das Widget in die html Seite eingebunden:
 
