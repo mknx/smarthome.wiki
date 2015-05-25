@@ -1,6 +1,12 @@
 # Ziel
 Raffstores sollen flexibel und unabhängig gesteuert werden. Dabei sollen verschiedene Parameter berücksichtigt werden. Zudem soll eine automatische Nachführung des Lamellenwinkels auf Basis des Sonnenstands möglich sein.
-# Lösung
+
+# Neue Lösung
+Mit einer Logik muss bei einer Steuerung der Raffstores vieles mehrfach berechnet/ermittelt werden. Ein Plugin hat diese Nachteile nicht und bietet zudem noch viele weitere Vorteile. Daher wurde die unten beschriebene Logik mittlerweile zu einem Plugin weiterentwickelt. Details zum Plugin finden sich unter https://github.com/i-am-offline/smarthome.plugin.autoblind
+
+Die Logik-Lösung soll hier aber weiterhin stehen bleiben:
+
+# Alte Lösung
 Zu jedem Raffstore-Item werden in der Item-Konfiguration bestimmte Positionen festgelegt und mit Bedingungen versehen. Eine Logik prüft in regelmäßigen Abständen die Items ab und wählt für jeden Raffstore die erste Position aus, bei der alle Bedingungen erfüllt sind. Diese Position wird angesteuert.
 # Konfiguration
 ## Voraussetzungen
