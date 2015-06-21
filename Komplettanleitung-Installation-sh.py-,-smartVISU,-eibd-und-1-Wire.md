@@ -220,6 +220,8 @@ insserv smarthome
 SmartVISU web Dateien installieren. Beim Erstellen dieser Anleitung war SmartVISU 2.7b gerade aktuell.
 Vor dem Installieren [auf der Projektseite](http://code.google.com/p/smartvisu/downloads/list) nachschauen und den Pfad gegebenfalls anpassen.
 
+Achtung: Ab Ubuntu 14.04 muss die Installation in /var/www/html erfolgen! Also ist die erste Zeile entsprechend zu ändern.
+
 ```
 cd /var/www
 rm index.html
@@ -227,6 +229,7 @@ wget http://smartvisu.de/download/smartVISU_2.7.zip
 unzip smartVISU_2.7.zip
 rm smartVISU_2.7.zip
 ```
+
 Rechte und Benutzer richtig setzen
 ```
 chown -R www-data:www-data smartVISU
