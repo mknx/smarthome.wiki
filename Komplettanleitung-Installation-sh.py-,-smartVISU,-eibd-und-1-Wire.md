@@ -279,7 +279,7 @@ nano /etc/default/eibd
 ```
 Folgenden Inhalt reinpasten und mit ctrl-x speichern. Natürlich <ip-des-knx-ip-modules> durch die IP des KNX IP Busadapters tauschen.
 Ausführliche Informationen zur eibd Einrichtung gibt es [hier](http://blog-en.openalfa.com/eibd-installation-and-usage/).
-Manche KNX Schnittstellen benötigen bei EIB_ARGS="..." noch die Option "--no-tunnel-client-queuing" dazu um keine Telegramme zu verlieren.
+Manche KNX Schnittstellen benötigen bei EIB_ARGS="..." noch die Option "--no-tunnel-client-queuing" dazu um keine Telegramme zu verlieren (z.B. [Weinzierl IP 730](http://sourceforge.net/p/bcusdk/mailman/message/27302316/) und baugleiche Schnittstellen (MDT,Eibmarkt)).
 ```
 EIB_ARGS="--daemon --Server --Tunnelling --Discovery --GroupCache --listen-tcp"
 EIB_ADDR="0.0.1"
