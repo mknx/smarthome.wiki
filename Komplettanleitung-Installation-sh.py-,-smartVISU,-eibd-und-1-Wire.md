@@ -51,7 +51,7 @@ Einfach direkt als root einloggen.
 Alle nötigen Pakete für smarthome.py installieren
 ```bash
 apt-get update
-apt-get -y install openssh-server apache2 php5 php5-json openntpd python3 python3-dev python3-setuptools git unzip wget libawl-php php5-curl
+apt-get -y install dialog openssh-server apache2 php5 php5-json openntpd python3 python3-dev python3-setuptools git-core unzip wget libawl-php php5-curl build-essential
 easy_install3 pip
 pip install ephem
 ```
