@@ -309,7 +309,7 @@ EIB_ARGS="--daemon --Server --Tunnelling --Discovery --GroupCache --listen-tcp"
 EIB_UID="smarthome"
 
 PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
-DAEMON=/usr/bin/$NAME
+DAEMON=/usr/local/bin/$NAME
 PIDFILE=/var/run/$NAME.pid
 SCRIPTNAME=/etc/init.d/$NAME
 
