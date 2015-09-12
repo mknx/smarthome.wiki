@@ -309,6 +309,8 @@ EIB_ARGS="--daemon --Server --Tunnelling --Discovery --GroupCache --listen-tcp"
 EIB_UID="smarthome"
 
 PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
+#Ubuntu: DAEMON=/usr/bin/$NAME
+#Debian: DAEMON=/usr/local/bin/$NAME
 DAEMON=/usr/local/bin/$NAME
 PIDFILE=/var/run/$NAME.pid
 SCRIPTNAME=/etc/init.d/$NAME
@@ -374,6 +376,7 @@ case "$1" in
 esac
 exit 0
 ```
+Eventuell noch den Pfad des Daemon anpassen, das hängt von Eurem System ab.
 Dateirechte richtig setzen
 ```
 chmod 755 eibd
