@@ -1,12 +1,16 @@
 #Allgemeine Hinweise
 ##Ziel dieses Handbuchs
-Diese Anleitung beschreibt ein komplettes Installieren von Smarthome.py inklusive eibd, 1-Wire und SmartVISU. Getestet wurde unter Debian 7.3 64bit, Ubuntu 13.10 64bit und Ubuntu 14.04.1 Server.
+Diese Anleitung beschreibt ein komplettes Installieren von Smarthome.py inklusive eibd, 1-Wire und SmartVISU. Getestet wurde unter 
+* Debian 7.3 64bit, 
+* Ubuntu 13.10 64bit 
+* Ubuntu Server Version 14.04.1 32 Bit und 14.04.3 64 Bit
+Es empfiehlt sich eine 64 Bit Version zu nehmen, weil es mittlerweile einige Zusatzpaket gibt, zu denen keine 32 Bit Installation out-of-the-box existiert (z.B. InfluxDB/Grafana Kombination)
 ##Installieren des Betriebsystemes
 Die genaue Step-by-Step Installation des Betriebsystemes wird hier nicht beschrieben, das hier ist der falsche Ort dafür. Jedoch werden als Referenz die Paketauswahlen während der Installation hier beschrieben.
 ### Debian
 Unter Debian folgende Pakete während der Installation auswählen
 * Web Server
-* SSH Server
+* SSH Server (wird für SSH z.B. via PuTTY oder Bitvise SSH client benötigt)
 * File Server
 * Standard system utilities
 
@@ -15,9 +19,12 @@ Unter Ubuntu folgende Pakete während der Installation auswählen:
 * Samba File Server
 * Open SSH Server (wird für SSH z.B. via PuTTY oder Bitvise SSH client benötigt)
 
+Ihr könnt bei der Installation schon einen user "smarthome" anlegen und weiter unten bei der Installation benutzen
+
 ## Netzwerk Konfiguration
 Es würde den Rahmen dieses Dokumentes sprengen, jede mögliche Netzwerkkonfiguration hier zu erklären. Am besten während dem Installieren des Linux OS schon die richtigen Einstellungen vornehmen (DHCP, statische IP, ...).
 Als Referenz sei jedoch [auf diese Seite verwiesen](https://wiki.debian.org/NetworkConfiguration)
+Beim Installieren als VM solltet Ihr darauf achten, das die neue VM auch eine IP aus dem internen Netzwerk bekommt. Bei VirtualBox geht das z.B. über den Verbindungsmodus "bridged".
 ## Schreibfehler, Grammatikfehler oder "schlechtes Deutsch"
 Da Deutsch für mich eine Fremdsprache ist, bin ich dankbar für jede Korrektur. Auch sonstige Anregungen oder Hinweise auf Fehler sind erwünscht. Gerne auch hier das Wiki direkt verbessern. Ich werde diese Anleitung nach und nach anpassen. 
 
@@ -25,25 +32,25 @@ Da Deutsch für mich eine Fremdsprache ist, bin ich dankbar für jede Korrektur.
 Am besten sich mit einem SSH Client auf dem SmartHome Server einzuloggen und die folgenden Befehle per copy & paste einzuspielen.
 Unter OSX dazu einfach eine Kommandozeile öffnen und folgendes eintippen: `ssh <ip_des_servers>`.  
 Unter Linux genau das gleiche, Kommandozeile öffnen und folgendes eintippen: `ssh <ip_des_servers>`.  
-Unter Windows empfehle ich Putty als SSH Client, [download hier](http://the.earth.li/~sgtatham/putty/latest/x86/putty.exe).  
+Unter Windows empfehle ich Putty als SSH Client, [download hier](http://the.earth.li/~sgtatham/putty/latest/x86/putty.exe). Noch komfortabler ist [Kitty](http://www.9bis.net/kitty/?page=Download). Einfach zunächst Putty installieren und umbenennen in Putty.exe.bak. Dann Kitty ins Verzeichnis vom Putty schreiben und umbenennen als Putty.exe.
 Natürlich `<ip_des_servers>` ersetzen durch die IP Adresse oder den DNS Namen deines Servers.
 Da diese Anleitung für Debian und Ubuntu funktionieren soll, und diese Anleitung so einfach wie möglich bleiben soll, werden wir auf `sudo` verzichten und unter root arbeiten. Unter Debian müssten wir `sudo` ansonsten noch installieren und parametrieren.
 ##Ubuntu
-Einfach den User benutzen, den ihr während der Linux Installation angelegt habt. 
-###Alternative 1 
-Ein Password für root setzen mit
-```bash
-passwd root
-```
-Dann zu root wechseln mit
-```bash
-su root
-```
-###Alternative 2
-Als Alternative kann man auch einfach eine root shell öffnen mit
+Einfach den User benutzen, den ihr während der Linux Installation angelegt habt, z.B. "smarthome".
+###Zugriff als root erlangen:
+Eine root shell öffnet ihr mit
 ```
 sudo -i
 ```
+alternativ könnt Ihr auch ein Passwort für root setzen mit
+```bash
+passwd root
+```
+und dann zu root wechseln mit
+```bash
+su root
+```
+Diese Vorgehensweise wird jedoch für Ubuntu nicht empfohlen. [root bei Ubuntu](https://help.ubuntu.com/community/RootSudo)
 ##Debian
 Einfach direkt als root einloggen.
 #smarthome.py installieren
