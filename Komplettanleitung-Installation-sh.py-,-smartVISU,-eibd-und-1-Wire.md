@@ -403,8 +403,8 @@ Daemon starten
 ```
 /etc/init.d/eibd start
 ```
-#Installation 1-Wire
-1-Wire Pakete installieren. Damit diese von smarthome.py erkannt werden, müsst ihr natürlich in der plugin.conf den Paragraphen für [ow] eingefügt haben (siehe weiter oben in dieser Anleitung)
+#Installation Onewire
+Damit Onewire von smarthome.py genutzt werden kann müsst ihr in der plugin.conf den Paragraphen für [ow] eingefügt haben (siehe weiter oben in dieser Anleitung) und die benötigten Komponenten nachinstallieren:
 ```
 apt-get -y install owhttpd owserver
 ```
@@ -412,6 +412,44 @@ Evtl. muss die owfs Konfigurationsdatei noch auf den verwendeten Adapter angepas
 ```
 nano /etc/owfs.conf
 ```
+Eine Beispieldatei für einen USB-Adapter wie den weit verbreiteten DS9490R kann z.B. so aussehen:
+```
+######################## SOURCES ########################
+#
+# With this setup, any client (but owserver) uses owserver on the
+# local machine...
+! server: server = 127.0.0.1:4304
+#
+# ...and owserver uses the real hardware, by default fake devices
+# This part must be changed on real installation
+#server: FAKE = DS18S20,DS2405
+#
+# USB device: DS9490
+server: usb = all
+#
+# Serial port: DS9097
+#server: device = /dev/ttyS1
+#
+# owserver tcp address
+#server: server = 192.168.10.1:3131
+#
+# random simulated device
+#server: FAKE = DS18S20,DS2405
+#
+######################### OWFS ##########################
+#
+mountpoint = /mnt/1wire
+allow_other
+#
+####################### OWHTTPD #########################
+http: port = 2121
+####################### OWFTPD ##########################
+ftp: port = 2120
+####################### OWSERVER ########################
+server: port = 127.0.0.1:4304
+```
+Wichtig dabei ist vor allem bei den neueren Ubuntu-Versionen, das in der Config nicht localhost steht sondern 127.0.0.1 explizit angegeben wird. Dadurch wird eine Bindung des Ports 4304 an eine normale IP erreicht und nicht an tcp6 wie es sonst der Fall wäre. Mit tcp6 wiederum könnte das Smarthome.py derzeit nichts anfangen.
+
 jetzt die Dienste starten
 ```
 /etc/init.d/owserver start
