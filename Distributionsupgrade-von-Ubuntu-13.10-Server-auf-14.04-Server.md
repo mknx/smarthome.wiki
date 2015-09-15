@@ -18,6 +18,6 @@ Danach muß nachinstalliert werden, sonst gibt es Probleme mit den Astro-Funktio
     $ pip install ephem
 
 Dann im Apache noch den Document Root anpassen. Wie in der Installationsanleitung bereits angegeben, benutzt Ubuntu 14.x den Pfad /var/www/html für die Webseiten. Insofern sollte man alles von /var/www/smartVISU nach /var/www/html/smartVISU verschieben.
-Sollten die Zugriffsrechte nicht mehr stimmen, so kann man sich die wieder anpassen. (Siehe Installationsanleitung)
+Sollten die Zugriffsrechte nicht mehr stimmen, so kann man sich die wieder anpassen. (Siehe [Installationsanleitung](https://github.com/mknx/smarthome/wiki/Komplettanleitung-Installation-sh.py-,-smartVISU,-eibd-und-1-Wire))
 
 Dann den Apache2 neu starten und es sollte wieder laufen.
