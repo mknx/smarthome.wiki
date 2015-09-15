@@ -3,9 +3,9 @@
 Diese Anleitung beschreibt ein komplettes Installieren von Smarthome.py inklusive eibd, 1-Wire und SmartVISU. Getestet wurde unter 
 * Debian 7.3 64bit, 
 * Ubuntu 13.10 64bit 
-* Ubuntu Server Version 14.04.1 32 Bit und 14.04.3 64 Bit
+* Ubuntu Server Version 14.04.1 32 Bit und 14.04.3 64 Bit (LTS)
 
-Es empfiehlt sich eine 64 Bit Version zu nehmen, weil es mittlerweile einige Zusatzpaket gibt, zu denen keine 32 Bit Installation out-of-the-box existiert (z.B. InfluxDB/Grafana Kombination)
+Es empfiehlt sich eine 64 Bit Version als LTS (Long Term Support) zu nehmen, weil es mittlerweile einige Zusatzpaket gibt, zu denen keine 32 Bit Installation out-of-the-box existiert (z.B. InfluxDB/Grafana Kombination) und das Basis-System so eine für IT Verhältnisse lange Zeit unterstütz wird.
 
 ##Installieren des Betriebsystemes
 Die genaue Step-by-Step Installation des Betriebsystemes wird hier nicht beschrieben, das hier ist der falsche Ort dafür. Jedoch werden als Referenz die Paketauswahlen während der Installation hier beschrieben.
