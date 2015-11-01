@@ -1,4 +1,4 @@
-Möchte man die Max- und Min-Werte zu einem Item bestimmen, ist dies mit smarthome.py einfach möglich. Vorraussetzung ist, dass die Werte zu dem Item aufgezeichnet werden. Dazu wird ien eintrag in der Datei  /etc/plugin.conf benötigt:
+Möchte man die Min und Max-Werte zu einem Item bestimmen, ist dies mit smarthome.py einfach möglich. Vorraussetzung ist, dass die Werte zu dem Item aufgezeichnet werden. Dazu wird ein Eintrag in der Datei  /etc/plugin.conf benötigt:
 ```
 [sql]
     class_name = SQL
