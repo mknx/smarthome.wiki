@@ -1,4 +1,6 @@
 # SmartHome.py wiki!
+## Download
+[Download letztes offizielles Image für den Raspberry Pi B vom 16.11.2013](http://sourceforge.net/projects/smarthome/files/latest/download?source=files)
 
 ## Installation
 [Raspberry Pi (deutsch)](wiki/Installation-SmartHome.pi)
