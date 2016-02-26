@@ -1,11 +1,16 @@
 #Allgemeine Hinweise
 ##Ziel dieses Handbuchs
 Diese Anleitung beschreibt ein komplettes Installieren von Smarthome.py inklusive eibd, 1-Wire und SmartVISU. Getestet wurde unter 
-* Debian 7.3 64bit, 
+* Debian 7.3 64bit (Wheezy), 
 * Ubuntu 13.10 64bit 
 * Ubuntu Server Version 14.04.1 32 Bit und 14.04.3 64 Bit (LTS)
 
-Es empfiehlt sich eine 64 Bit Version als LTS (Long Term Support) zu nehmen, weil es mittlerweile einige Zusatzpaket gibt, zu denen keine 32 Bit Installation out-of-the-box existiert (z.B. InfluxDB/Grafana Kombination) und das Basis-System so eine für IT Verhältnisse lange Zeit unterstütz wird.
+Es empfiehlt sich eine 64 Bit Version als LTS (Long Term Support) zu nehmen, weil es mittlerweile einige Zusatzpaket gibt, zu denen keine 32 Bit Installation out-of-the-box existiert (z.B. InfluxDB/Grafana Kombination) und das Basis-System so eine für IT Verhältnisse lange Zeit unterstützt wird.
+
+###Achtung bei neueren Betriebssystemen:
+Debian 8.x (Jessie) und auch Ubuntu ab 15.04 nutzen nicht mehr das alte System-V init System oder wie im Falle von Ubuntu Upstart sondern Systemd. Das hat den Effekt, das die Scripte zum Start der Services wegfallen und stattdessen nur Konfig-Dateien genutzt werden. In dieser Anleitung ist derzeit nur die Installation entsprechend dem alten Verfahren beschrieben.
+###eibd vs knxd
+Es scheint so, als ob der Download der eibd Komponenten nicht (mehr bzw. immer) funktioniert. Als Alternative bietet sich der [knxd](https://github.com/knxd/knxd) an. 
 
 ##Installieren des Betriebsystemes
 Die genaue Step-by-Step Installation des Betriebsystemes wird hier nicht beschrieben, das hier ist der falsche Ort dafür. Jedoch werden als Referenz die Paketauswahlen während der Installation hier beschrieben.
