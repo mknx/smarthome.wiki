@@ -1,5 +1,5 @@
 #Allgemeine Hinweise
-##Ziel dieses Handbuchs
+##Ziel dieser Anleitung
 Diese Anleitung beschreibt ein komplettes Installieren von Smarthome.py inklusive eibd, 1-Wire und SmartVISU. Getestet wurde unter 
 * Debian 7.3 64bit (Wheezy), 
 * Ubuntu 13.10 64bit 
