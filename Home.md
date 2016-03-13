@@ -10,7 +10,7 @@
 
 [Standard Debian System](wiki/Standard-Debian)
 
-[Komplettanleitung Installation smarthome.py, smartVISU, eibd und 1-Wire](wiki/Komplettanleitung-Installation-smarthome.py,-smartVISU,-eibd-und-Onewire-auf-Debian--7.x-oder-Ubuntu---14.04)
+[Komplettanleitung Installation smarthome.py, smartVISU, eibd und 1-Wire (Debian 7.x oder Ubuntu 14.x)](wiki/Komplettanleitung-Installation-smarthome.py,-smartVISU,-eibd-und-Onewire-auf-Debian--7.x-oder-Ubuntu---14.04)
 
 ## Konfiguration
 [Python](wiki/Python)
